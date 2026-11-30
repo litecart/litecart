@@ -706,7 +706,8 @@ c9dc583e13b20fed4053f27f59a4a300	install/upgrade_patches/2.7.1.inc.php
 eef07d3d13709134c7beaf78a6c6ccc8	install/upgrade_patches/2.7.1.sql
 5bbd72e68f06b2ae37ab4b6488fa8c66	install/upgrade_patches/2.7.2.inc.php
 762611a67fc16fdee1488b06becaa82f	install/upgrade_patches/2.7.2.sql
-7c03e5bf283c4105a0c33c03bad9e739	install/upgrade_patches/2.7.3.sql
+0814f9f48aa9ac53ba2fde77ce08cda8	install/upgrade_patches/2.7.3.inc.php
+413bc4a6ef317a820e32fde7c0d87150	install/upgrade_patches/2.7.3.sql
 62bac9360222fee7de79173307177c9e	logs/.htaccess
 d41d8cd98f00b204e9800998ecf8427e	logs/index.html
 70df41f74e6b15be767a8052f14b4036	pages/ajax/cart.json.inc.php
