@@ -530,7 +530,7 @@ e91ca8d7fecea621c974247ffe14d28d	includes/templates/default.catalog/views/box_si
 d41d8cd98f00b204e9800998ecf8427e	includes/templates/default.catalog/views/index.html
 a8c4bad7dcc5f0ee18b0f1b960140304	includes/templates/default.catalog/views/listing_category.inc.php
 743038ee720878f73dce441573c0df25	includes/templates/default.catalog/views/listing_product.inc.php
-9e0854d2d5b5a4762b1f7b5a02d035cf	includes/templates/default.catalog/views/notices.inc.php
+4a324f4c04dfa844b51388b970617929	includes/templates/default.catalog/views/notices.inc.php
 3abee986a224a60b1d4848a8d84c9012	includes/templates/default.catalog/views/pagination.inc.php
 d41d8cd98f00b204e9800998ecf8427e	includes/templates/index.html
 d41d8cd98f00b204e9800998ecf8427e	includes/wrappers/index.html
