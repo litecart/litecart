@@ -209,7 +209,7 @@ d41d8cd98f00b204e9800998ecf8427e	images/slides/index.html
 17fd4de7d9e88047254c3fdd7371afa3	includes/abstracts/abs_module.inc.php
 d41d8cd98f00b204e9800998ecf8427e	includes/abstracts/index.html
 4969c7e1b350c43c5ce661cb8cfd524a	includes/app_footer.inc.php
-db15d2a469e533e3ce5f2f281b4d0427	includes/app_header.inc.php
+8dd73eb86aa273d627c38314894cfd3a	includes/app_header.inc.php
 b993799879c0d8ae32ab6c51ca3e7d4b	includes/autoloader.inc.php
 3762e4cb2077d20baa72f956c45735b6	includes/boxes/box_account_links.inc.php
 1261bb2e9890d2b077b7943070c7981a	includes/boxes/box_also_purchased_products.inc.php
@@ -367,7 +367,7 @@ a79bf692657992ca7058080d50363ce4	includes/templates/default.admin/layouts/defaul
 d41d8cd98f00b204e9800998ecf8427e	includes/templates/default.admin/layouts/index.html
 c4d3c6986dd5bb9a5aae143cbf3d6898	includes/templates/default.admin/layouts/login.inc.php
 89db1610757e0b780ad1c131ef78fdf8	includes/templates/default.admin/layouts/printable.inc.php
-33d8abd8dfd23b37ba27fd03e8d453e7	includes/templates/default.admin/less/app.less
+623b4d24ce387025720bd535bd4cc7f9	includes/templates/default.admin/less/app.less
 8c616837bd48da65e081e2cab9a5bee8	includes/templates/default.admin/less/framework.less
 279107f00bc99d3e19629782eb9ab0f0	includes/templates/default.admin/less/framework/animations.less
 5ea23628afdf6ef97c8058c57e788e1b	includes/templates/default.admin/less/framework/base.less
