@@ -96,13 +96,23 @@
           if (isset($row[$field])) $customer->data[$field] = $row[$field];
         }
 
-        if (!empty($row['new_password'])) $customer->set_password($row['new_password']);
+        if (!empty($row['new_password'])) {
+
+          $customer->set_password($row['new_password']);
+
+          $customer->data['date_expire_sessions'] = date('Y-m-d H:i:s');
+
+          // Keep the acting admin logged in when signed in as the same customer
+          if (!empty(session::$data['customer']['id']) && session::$data['customer']['id'] == $customer->data['id']) {
+            session::$data['customer_security_timestamp'] = strtotime($customer->data['date_expire_sessions']);
+          }
+        }
 
         $customer->save();
       }
 
-      notices::add($updated ? 'success' : 'notice', strtr(language::translate('success_updated_n_existing_entries', 'Updated %n existing entries'), ['%n' => $updated]));
-      notices::add($inserted ? 'success' : 'notice', strtr(language::translate('success_insert_n_new_entries', 'Inserted %n new entries'), ['%n' => $inserted]));
+      notices::add($updated ? 'success' : 'notices', strtr(language::translate('success_updated_n_existing_entries', 'Updated %n existing entries'), ['%n' => $updated]));
+      notices::add($inserted ? 'success' : 'notices', strtr(language::translate('success_insert_n_new_entries', 'Inserted %n new entries'), ['%n' => $inserted]));
 
       header('Location: '. document::link(WS_DIR_ADMIN, ['app' => $_GET['app'], 'doc' => $_GET['doc']]));
       exit;

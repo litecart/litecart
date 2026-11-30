@@ -11,7 +11,7 @@
   if ($_SERVER['SERVER_SOFTWARE'] == 'CLI') { // Don't rely on php_sapi_name()
 
     if (!isset($argv[1]) || $argv[1] == 'help' || $argv[1] == '-h' || $argv[1] == '--help' || $argv[1] == '/?') {
-      echo "\nLiteCart® 2.7.2\n"
+      echo "\nLiteCart® 2.7.3\n"
       . "Copyright (c) ". date('Y') ." LiteCart AB\n"
       . "https://www.litecart.net/\n"
       . "Usage: php ". basename(__FILE__) ." [options]\n\n"
@@ -108,7 +108,7 @@
   $supported_versions = ['1.0'];
 
   foreach (glob(__DIR__ . '/upgrade_patches/*') as $file) {
-    if (preg_match('#/([^/]+)\.(inc\.php|sql)$#', $file, $matches)) {
+    if (preg_match('#/([^/]+).(inc\.php|sql)$#', $file, $matches)) {
       $supported_versions[] = $matches[1];
     }
   }
@@ -222,13 +222,20 @@
         $client = new wrap_http();
 
         $update_file = function($file) use ($client) {
+
           $local_file = preg_replace('#^admin/#', BACKEND_ALIAS.'/', $file);
           $response = $client->call('GET', 'https://raw.githubusercontent.com/litecart/litecart/'. PLATFORM_VERSION .'/public_html/'. $file);
+
           if (empty($client->last_response['status_code']) || $client->last_response['status_code'] != 200) return false;
+
           if (!is_dir(dirname(FS_DIR_APP . $local_file))) {
             mkdir(dirname(FS_DIR_APP . $local_file), 0777, true);
           }
-          file_put_contents(FS_DIR_APP . $local_file, $response);
+
+          if (@file_put_contents(FS_DIR_APP . $local_file, $response) === false) {
+            return false;
+          }
+
           return true;
         };
 
@@ -403,7 +410,7 @@
       #############################################
 
       echo '<h2>Complete</h2>' . PHP_EOL . PHP_EOL
-         . '<p style="font-weight: bold;">Upgrade complete! Please delete the <strong>~/install/</strong> folder.</p>' . PHP_EOL . PHP_EOL;
+          . '<p style="font-weight: bold;">Upgrade complete! Please delete the <strong>~/install/</strong> folder.</p>' . PHP_EOL . PHP_EOL;
 
       if (!empty($_REQUEST['redirect'])) {
         header('Location: '. $_REQUEST['redirect']);

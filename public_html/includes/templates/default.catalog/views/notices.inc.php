@@ -39,18 +39,14 @@
 
 <script>
   setTimeout(function(){
-    $('#notices .alert').not('.alert-danger');
+    $('#notices .alert').not('.alert-danger').slideUp('fast');
   }, 20000);
 
-  $('#notices .alert').on('mouseout', function() {
-    $(this).stop().fadeTo(15e3, 0, function(){
-      $(this).slideUp('fast', function(){
-        $(this).remove();
-      });
-    });
+  $('#notices .alert-danger').on('mouseout', function() {
+    $(this).stop().fadeTo(15000, 0.15);
   }).trigger('mouseout');
 
-  $('#notices .alert').on('mouseover', function() {
+  $('#notices .alert-danger').on('mouseover', function() {
     $(this).stop().fadeTo(200, 1);
   });
 </script>
