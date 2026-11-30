@@ -60,10 +60,10 @@ h1 {
       <div class="row">
         <div class="col-xs-6">
           <div class="label"><?php echo language::translate('title_shipping_option', 'Shipping Option'); ?></div>
-          <div class="value"><?php echo !empty($order['shipping_option']['name']) ? $order['shipping_option']['name'] : '-'; ?></div>
+          <div class="value"><?php echo !empty($order['shipping_option']['name']) ? functions::escape_html($order['shipping_option']['name']) : '-'; ?></div>
 
           <div class="label"><?php echo language::translate('title_shipping_tracking_id', 'Shipping Tracking ID'); ?></div>
-          <div class="value"><?php echo !empty($order['shipping_tracking_id']) ? $order['shipping_tracking_id'] : '-'; ?></div>
+          <div class="value"><?php echo !empty($order['shipping_tracking_id']) ? functions::escape_html($order['shipping_tracking_id']) : '-'; ?></div>
 
           <div class="label"><?php echo language::translate('title_shipping_weight', 'Shipping Weight'); ?></div>
           <div class="value"><?php echo !empty($order['weight_total']) ? weight::format($order['weight_total'], $order['weight_class'])  : '-'; ?></div>
@@ -96,21 +96,21 @@ h1 {
         <?php foreach ($order['items'] as $item) { ?>
         <tr>
           <td><?php echo ($item['quantity'] > 1) ? '<strong>'. (float)$item['quantity'].'</strong>' : (float)$item['quantity']; ?></td>
-          <td><?php echo $item['sku']; ?></td>
-          <td style="white-space: normal;"><?php echo $item['name']; ?>
+          <td><?php echo functions::escape_html($item['sku']); ?></td>
+          <td style="white-space: normal;"><?php echo functions::escape_html($item['name']); ?>
 <?php
     if (!empty($item['options'])) {
       foreach ($item['options'] as $key => $value) {
         if (is_array($value)) {
-          echo '<br>- '.$key .': ';
+          echo '<br>- '. functions::escape_html($key) .': ';
           $use_comma = false;
           foreach ($value as $v) {
             if ($use_comma) echo ', ';
-            echo $v;
+            echo functions::escape_html($v);
             $use_comma = true;
           }
         } else {
-          echo '<br>- '.$key .': '. $value;
+          echo '<br>- '. functions::escape_html($key) .': '. functions::escape_html($value);
         }
       }
     }
@@ -125,8 +125,8 @@ h1 {
     <h2><?php echo language::translate('title_comments', 'Comments'); ?></h2>
 
     <ul class="comments list-unstyled">
-      <?php foreach ($order['comments'] as $comment) { ?>
-      <li><?php echo date(language::$selected['raw_date'], strtotime($comment['date_created'])); ?>: <?php echo $comment['text']; ?></li>
+      <?php foreach ($comments as $comment) { ?>
+      <li><?php echo date(language::$selected['raw_date'], strtotime($comment['date_created'])); ?>: <?php echo functions::escape_html($comment['text']); ?></li>
       <?php } ?>
     </ul>
     <?php } ?>

@@ -82,28 +82,28 @@ h1 {
 
       <div class="col-xs-3">
         <div class="label"><?php echo language::translate('title_shipping_option', 'Shipping Option'); ?></div>
-        <div class="value"><?php echo !empty($order['shipping_option']['name']) ? $order['shipping_option']['name'] : '-'; ?></div>
+        <div class="value"><?php echo !empty($order['shipping_option']['name']) ? functions::escape_html($order['shipping_option']['name']) : '-'; ?></div>
 
         <div class="label"><?php echo language::translate('title_shipping_tracking_id', 'Shipping Tracking ID'); ?></div>
-        <div class="value"><?php echo !empty($order['shipping_tracking_id']) ? $order['shipping_tracking_id'] : '-'; ?></div>
+        <div class="value"><?php echo !empty($order['shipping_tracking_id']) ? functions::escape_html($order['shipping_tracking_id']) : '-'; ?></div>
       </div>
 
       <div class="col-xs-3">
         <div class="label"><?php echo language::translate('title_payment_option', 'Payment Option'); ?></div>
-        <div class="value"><?php echo !empty($order['payment_option']['name']) ? $order['payment_option']['name'] : '-'; ?></div>
+        <div class="value"><?php echo !empty($order['payment_option']['name']) ? functions::escape_html($order['payment_option']['name']) : '-'; ?></div>
 
         <div class="label"><?php echo language::translate('title_transaction_number', 'Transaction Number'); ?></div>
-        <div class="value"><?php echo !empty($order['payment_transaction_id']) ? $order['payment_transaction_id'] : '-'; ?></div>
+        <div class="value"><?php echo !empty($order['payment_transaction_id']) ? functions::escape_html($order['payment_transaction_id']) : '-'; ?></div>
       </div>
 
       <div class="col-xs-6">
         <div class="label"><?php echo language::translate('title_email', 'Email Address'); ?></div>
-        <div class="value"><?php echo $order['customer']['email']; ?></div>
+        <div class="value"><?php echo functions::escape_html($order['customer']['email']); ?></div>
 
         <div class="row" style="margin-bottom: 0;">
           <div class="col-md-6">
             <div class="label"><?php echo language::translate('title_phone_number', 'Phone Number'); ?></div>
-            <div class="value"><?php echo $order['customer']['phone']; ?></div>
+            <div class="value"><?php echo functions::escape_html($order['customer']['phone']); ?></div>
           </div>
 
           <div class="col-md-6">
@@ -131,21 +131,21 @@ h1 {
       <tbody>
         <?php foreach ($order['items'] as $item) { ?>
         <tr>
-          <td><?php echo $item['sku']; ?></td>
-          <td style="white-space: normal;"><?php echo $item['name']; ?>
+          <td><?php echo functions::escape_html($item['sku']); ?></td>
+          <td style="white-space: normal;"><?php echo functions::escape_html($item['name']); ?>
 <?php
     if (!empty($item['options'])) {
       foreach ($item['options'] as $key => $value) {
         if (is_array($value)) {
-          echo '<br>- '.$key .': ';
+          echo '<br>- '. functions::escape_html($key) .': ';
           $use_comma = false;
           foreach ($value as $v) {
             if ($use_comma) echo ', ';
-            echo $v;
+            echo functions::escape_html($v);
             $use_comma = true;
           }
         } else {
-          echo '<br>- '.$key .': '. $value;
+          echo '<br>- '. functions::escape_html($key) .': '. functions::escape_html($value);
         }
       }
     }
@@ -166,7 +166,7 @@ h1 {
       <tbody>
         <?php foreach ($order['order_total'] as $ot_row) { ?>
         <tr>
-          <td class="text-end"><?php echo $ot_row['title']; ?>:</td>
+          <td class="text-end"><?php echo functions::escape_html($ot_row['title']); ?>:</td>
           <td class="text-end"><?php echo currency::format($order['display_prices_including_tax'] ? $ot_row['value'] + $ot_row['tax'] : $ot_row['value'], false, $order['currency_code'], $order['currency_value']); ?></td>
         </tr>
         <?php } ?>
