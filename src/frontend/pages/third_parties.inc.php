@@ -24,6 +24,9 @@
 		return $party;
 	});
 
+	// This page may render externally hosted images
+	document::add_csp('img-src', ["https:"]);
+
 	$_page = new ent_view('app://frontend/templates/'.settings::get('template').'/pages/third_parties.inc.php', [
 		'third_parties' => $third_parties,
 	]);

@@ -187,7 +187,7 @@
 			}
 
 			foreach (array_keys($_FILES['files']['tmp_name']) as $key) {
-				$new_file = 'storage://' . ltrim($_GET['path'], '/') . f::file_strip_path($_POST['paths'][$key]);
+				$new_file = 'storage://' . ltrim($_GET['path'], '/') . ltrim(f::file_resolve_path($_POST['paths'][$key]), '/');
 				if (!is_dir(dirname($new_file))) {
 					mkdir(dirname($new_file), 2775, true);
 				}

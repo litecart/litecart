@@ -9,7 +9,7 @@ on:
 
 env:
   INSTALLER_CMD: |
-    php src/install/index.php install \
+    echo y | php src/install/install.php install \
       --db_server=127.0.0.1 \
       --db_username=litecart \
       --db_password=litecart \
@@ -205,8 +205,7 @@ jobs:
             -e "SELECT COUNT(*) as tables FROM information_schema.tables WHERE table_schema='litecart' AND table_name LIKE 'lc_%';"
 
       - name: Run platform tests
-        continue-on-error: true
-        run: php .git-hooks/pre-commit.d/platform_tests.php
+        run: php tools/run_tests.php
 
   e2e-tests:
     name: E2E Tests (Playwright)

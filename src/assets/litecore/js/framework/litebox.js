@@ -149,7 +149,11 @@ waitFor('jQuery', ($) => {
 				jquery: {
 					regex: /^[#.]\w/,
 					test: function (el) { return (el instanceof $ && el); },
-					process: function (el) { return this.persist ? $(el) : $(el).clone(true); }
+					process: function (el) {
+						const $el = $(el);
+						if ($el.is('template')) return $($el[0].content.childNodes).clone(true);
+						return this.persist ? $el : $el.clone(true);
+					}
 				},
 				image: {
 					regex: /\.(a?png|avif|bmp|gif|ico|jpe?g|jp2|svg|tiff?|webp)(\?\S*)?$/i,

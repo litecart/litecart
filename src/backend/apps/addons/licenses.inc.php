@@ -11,8 +11,16 @@
 	$installed_marketplace_addons = [];
 
 	foreach (f::file_search('storage://addons/*/vmod.xml') as $file) {
-		$dom = new DOMDocument();
-		$dom->load($file);
+
+		$dom = new DOMDocument('1.0', 'UTF-8');
+
+		// DOMDocument::load() cannot open a stream wrapper, so the contents are read first
+		$xml = file_get_contents($file);
+
+		if (!$xml || !@$dom->loadXML($xml)) {
+			trigger_error('Could not parse vMod file ('. $file .')', E_USER_WARNING);
+			continue;
+		}
 
 		if ($dom->getElementsByTagName('marketplace')->length) {
 			$addon_id = $dom->getElementsByTagName('marketplace')->item(0)->getElementsByTagName('addon_id')->item(0)->textContent;

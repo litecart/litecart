@@ -2,8 +2,6 @@
 
 	administrator::require_login();
 
-	document::add_csp('img-src', ["'self'", 'data:', 'https://*.litecart.net/']);
-	document::add_csp('img-src', ["'self'", 'data:', 'https://*.libravatar.org']);
 
 	document::$title[] = t('title_marketplace');
 
@@ -17,6 +15,8 @@
 		[['', '-- ' . t('title_all_categories', 'All Categories') . ' --']],
 		array_column($marketplace['categories'], 'name')
 	);
+
+	document::add_csp('img-src', ['https://*.litecart.net', 'https://*.libravatar.org']);
 
 ?>
 <style>
