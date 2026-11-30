@@ -488,8 +488,8 @@ c0f5c1ff53e975aa273a70170db1827d	includes/templates/default.catalog/pages/manufa
 3a9e588067e2e0f29886ddfd5d48ef2d	includes/templates/default.catalog/pages/order_history.inc.php
 c58e3cf0dda42a1057ecaa460e5f6570	includes/templates/default.catalog/pages/order_success.inc.php
 947192a1b4b9af2818081425fe553aaa	includes/templates/default.catalog/pages/page.inc.php
-0cec815c7fd980822d6d7a558218983c	includes/templates/default.catalog/pages/printable_order_copy.inc.php
-b0264335d556827f85bbcb92a0865461	includes/templates/default.catalog/pages/printable_packing_slip.inc.php
+06e9b5a1e0210a057180f1225cf88757	includes/templates/default.catalog/pages/printable_order_copy.inc.php
+b652259ce921e1f2bdc63fcb0f5e90d2	includes/templates/default.catalog/pages/printable_packing_slip.inc.php
 800f31f477f86dfbe60992e92c619913	includes/templates/default.catalog/pages/product.ajax.inc.php
 e760c75c85a4c6b9aed9015d78e4f2d7	includes/templates/default.catalog/pages/product.inc.php
 8a9ffc6bf742e4d8ffe69ea276d6e670	includes/templates/default.catalog/pages/regional_settings.inc.php
