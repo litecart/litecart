@@ -185,7 +185,7 @@ gulp.task('scss-frontend', function() {
 });
 
 gulp.task('js-frontend', function() {
-	return gulp.src('src/frontend/templates/default/js/components/*.js')
+	return gulp.src('src/frontend/templates/default/js/app/*.js')
 		.pipe(concat('app.js', {'newLine': '\r\n\r\n'}))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(gulp.dest('src/frontend/templates/default/js/', { overwrite: true }))
@@ -263,9 +263,9 @@ gulp.task('watch', function() {
 	gulp.watch('src/assets/trumbowyg/trumbowyg.js', gulp.series('js-trumbowyg'))
 	gulp.watch('src/assets/trumbowyg/**/*.scss', gulp.series('scss-trumbowyg'))
 	gulp.watch('src/backend/template/scss/**/*.scss', gulp.series('scss-backend'))
-	gulp.watch('src/backend/template/js/components/*.js', gulp.series('js-backend'))
+	gulp.watch('src/backend/template/js/app/*.js', gulp.series('js-backend'))
 	gulp.watch('src/frontend/templates/default/scss/**/*.scss', gulp.series('scss-frontend'))
-	gulp.watch('src/frontend/templates/default/js/components/*.js', gulp.series('js-frontend'))
+	gulp.watch('src/frontend/templates/default/js/app/*.js', gulp.series('js-frontend'))
 });
 
 // Task aliases
