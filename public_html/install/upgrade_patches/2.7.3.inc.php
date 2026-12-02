@@ -1,5 +1,9 @@
 <?php
 
+  perform_action('delete', [
+    FS_DIR_APP . 'ext/jquery/jquery-4.0.0.min.js',
+  ]);
+
 // Convert any order item options left serialized by the 2.7.1 patch
   database::query(
     "select id, options

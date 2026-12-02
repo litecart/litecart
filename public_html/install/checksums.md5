@@ -147,7 +147,7 @@ d41d8cd98f00b204e9800998ecf8427e	data/index.html
 aacf274db0520d79711283626beaae60	ext/fontawesome/font-awesome.min.css
 ad211c14d3f1e0e44198408c6fde7473	ext/fontawesome/fontawesome-webfont.woff2
 d41d8cd98f00b204e9800998ecf8427e	ext/index.html
-a8e7cabd4d49dfaf0146678ee147dfc5	ext/jquery/jquery-4.0.0.min.js
+6c9a85e8025aa64e9c64c3c8a7fedf3d	ext/jquery/jquery-4.1.0.min.js
 ad8606c8267f88d7cdabc0b203002ba9	ext/trumbowyg/LICENSE
 f872d0b88582aacd1bba70c67d3c614b	ext/trumbowyg/langs/ar.min.js
 9aea9ab11bcb16b99dab87463592ceed	ext/trumbowyg/langs/bg.min.js
@@ -286,7 +286,7 @@ d41d8cd98f00b204e9800998ecf8427e	includes/library/index.html
 0f14dd8a55acb482677c6ec16535d7b3	includes/library/lib_currency.inc.php
 cf02980ef3c17c290547a6e1772e5cc2	includes/library/lib_customer.inc.php
 628913b44b5e95b94f7370e8816620e7	includes/library/lib_database.inc.php
-bf277d36742c5ce780265179dd12728d	includes/library/lib_document.inc.php
+b641ceb3b781bac7d965804bfaff4d98	includes/library/lib_document.inc.php
 b4401ef3e46e288212dfc2fd3eb1d165	includes/library/lib_event.inc.php
 ea8d7ddb2524ec3236c7099e10854816	includes/library/lib_functions.inc.php
 d368ce57615d2d7a9a5223c73f5468a4	includes/library/lib_language.inc.php
@@ -582,7 +582,7 @@ aff67b5448743b29ad814db1494faf13	install/htaccess
 5ce62c13340c52070b1f99ff16a9a850	install/includes/footer.inc.php
 7d79bdc9fd709e4d9b1eb8cb7a62f6ec	install/includes/functions.inc.php
 a37bf7b37ad3919a13f46de67748afed	install/includes/header.inc.php
-3beae456b7daa4a2bf36beda1b17b23e	install/index.php
+1c32402610e51349fa170bb5afe6b072	install/index.php
 42be1b7067a15841f2693092d98158a2	install/install.php
 689f4247cd558fed7503ecc894c7b156	install/structure.sql
 f38b4f7a318f1a4fff5ecaa0f0cc5435	install/upgrade.php
@@ -706,7 +706,7 @@ c9dc583e13b20fed4053f27f59a4a300	install/upgrade_patches/2.7.1.inc.php
 eef07d3d13709134c7beaf78a6c6ccc8	install/upgrade_patches/2.7.1.sql
 5bbd72e68f06b2ae37ab4b6488fa8c66	install/upgrade_patches/2.7.2.inc.php
 762611a67fc16fdee1488b06becaa82f	install/upgrade_patches/2.7.2.sql
-0814f9f48aa9ac53ba2fde77ce08cda8	install/upgrade_patches/2.7.3.inc.php
+8beb76b4335297196bc5d4d3485aa264	install/upgrade_patches/2.7.3.inc.php
 413bc4a6ef317a820e32fde7c0d87150	install/upgrade_patches/2.7.3.sql
 62bac9360222fee7de79173307177c9e	logs/.htaccess
 d41d8cd98f00b204e9800998ecf8427e	logs/index.html
