@@ -278,7 +278,10 @@ h2 {
 
 								<?php if ($error) { ?>
 								<div class="notices" role="alert">
-									<div class="notice notice-danger"><?= f::escape_html($error) ?></div>
+									<div class="notice notice-danger" role="alert">
+										<button type="button" class="close" data-dismiss="notice" aria-label="<?= f::escape_attr(t('title_close', 'Close')) ?>"><?= f::draw_fonticon('icon-times', 'aria-hidden="true"') ?></button>
+										<?= f::escape_html($error) ?>
+									</div>
 								</div>
 								<?php } ?>
 

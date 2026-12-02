@@ -24,7 +24,7 @@ defaults,"{""en"":""Default Display Prices Including Tax""}","{""en"":""Display 
 defaults,"{""en"":""Default Quantity Unit""}","{""en"":""The default quantity unit,if not otherwise set.""}",default_quantity_unit_id,1,number,quantity_unit(),0,16,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
 defaults,"{""en"":""Default Sold Out Status""}","{""en"":""The default sold-out status,if not otherwise set.""}",default_sold_out_status_id,1,number,sold_out_status(),0,17,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
 defaults,"{""en"":""Default Delivery Status""}","{""en"":""The default delivery status,if not otherwise set.""}",default_delivery_status_id,1,number,delivery_status(),0,18,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
-defaults,"{""en"":""Default Incoterm""}","{""en"":""Default Incoterm for new orders if nothing else is set.""}",default_incoterm,EXW,string,incoterms(),0,19,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
+defaults,"{""en"":""Default Incoterm""}","{""en"":""Default Incoterm for new orders if nothing else is set.""}",default_incoterm,EXW,string,incoterm(),0,19,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
 defaults,"{""en"":""Default Order Status""}","{""en"":""Default order status for new orders if nothing else is set.""}",default_order_status_id,1,number,order_status(),0,20,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
 defaults,"{""en"":""Default Print Paper Size""}","{""en"":""Default paper size used for printing.""}",default_print_paper_size,A4,string,"select(""A5"",""A5R"",""A4"",""A4R"",""US-Letter"")",0,30,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP
 email,"{""en"":""Send Emails""}","{""en"":""Whether or not the platform should deliver outgoing emails.""}",email_status,1,bool,"toggle(""e/d"")",0,9,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP

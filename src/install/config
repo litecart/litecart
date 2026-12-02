@@ -27,13 +27,7 @@
 	define('DB_DATABASE', '{DB_DATABASE}');
 	define('DB_COLLATION', '{DB_COLLATION}');
 	define('DB_PREFIX', '{DB_PREFIX}');
-
-	######################################################################
-	## Security ##########################################################
-	######################################################################
-
-	// HMAC signing keys (auto-generated during installation)
-	define('HMAC_KEY_REMEMBER_ME', '{HMAC_KEY_REMEMBER_ME}');
+	define('DB_PERSISTENT_CONNECTIONS', '{DB_PERSISTENT_CONNECTIONS}');
 
 	######################################################################
 	## System ############################################################
@@ -41,7 +35,6 @@
 
 	// Character Set Encoding
 	mb_internal_encoding('UTF-8');
-	mb_regex_encoding('UTF-8');
 
 	// Errors
 	error_reporting(E_ALL);
@@ -80,4 +73,8 @@
 	## Application #######################################################
 	######################################################################
 
+	// Debug Mode
 	define('DEBUG', false);
+
+	// HMAC signing security
+	define('HMAC_KEY_REMEMBER_ME', '{HMAC_KEY_REMEMBER_ME}');

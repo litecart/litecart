@@ -22,7 +22,7 @@
 			if (!empty(administrator::$data['permissions']['apps']) && empty(administrator::$data['permissions']['apps'][$app]['status'])) continue;
 
 			$results = (function($app, $file, $query) {
-				return include 'app://backend/apps/' . $app .'/' . $file;
+				return include stream_app::resolve('app://backend/apps/' . $app .'/' . $file);
 			})($app, $file, $_GET['query']);
 
 			if (!$results) continue;

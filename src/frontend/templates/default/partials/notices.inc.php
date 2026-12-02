@@ -46,6 +46,31 @@
 
 <script>
 	setTimeout(function() {
-		$('.notices').fadeOut('slow');
+		$('.notices').each(function() {
+			const $bar = $(this);
+			const $dismiss = $bar.find('.notice:not(.notice-danger)');
+			// Nothing to dismiss, drop an empty bar
+			if (!$dismiss.length) {
+				if (!$bar.find('.notice').length) {
+					$bar.fadeOut('slow', function() {
+						$(this).remove();
+					});
+				}
+				return;
+			}
+			// Dismiss everything but the error notices
+			let pending = $dismiss.length;
+			$dismiss.each(function() {
+				$(this).fadeOut('slow', function() {
+					$(this).remove();
+					if (--pending) return;
+					// The bar stays as long as it holds a notice
+					if ($bar.find('.notice').length) return;
+					$bar.fadeOut('slow', function() {
+						$(this).remove();
+					});
+				});
+			});
+		});
 	}, 20000);
 </script>

@@ -41,6 +41,16 @@
 
 	function perform_action($action, $payload, $on_error='skip') {
 
+		// The core: prefix marks app code and app defaults, which are skipped in SaaS mode
+		if (strpos($action, 'core:') === 0) {
+
+			if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+				return;
+			}
+
+			$action = substr($action, 5);
+		}
+
 		switch ($action) {
 
 			case 'copy':
@@ -50,7 +60,7 @@
 					$source = file_realpath($source);
 					$target = file_realpath($target);
 
-					if (defined('DISABLE_FILE_MIGRATIONS') && filter_var(DISABLE_FILE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+					if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
 						if (!preg_match('#^'. preg_quote(FS_DIR_STORAGE, '#') .'#', $target)) continue;
 					}
 
@@ -82,7 +92,7 @@
 
 				foreach ($payload as $source => $operations) {
 
-					if (defined('DISABLE_FILE_MIGRATIONS') && filter_var(DISABLE_FILE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+					if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
 						if (!preg_match('#^'. preg_quote(FS_DIR_STORAGE, '#') .'#', $source)) continue;
 					}
 
@@ -91,7 +101,6 @@
 					if (!$files = file_search($source)) {
 						$results[] = false;
 					}
-
 
 					foreach ($files as $file) {
 
@@ -134,7 +143,7 @@
 
 				foreach ($payload as $source) {
 
-					if (defined('DISABLE_FILE_MIGRATIONS') && filter_var(DISABLE_FILE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+					if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
 						if (!preg_match('#^'. preg_quote(FS_DIR_STORAGE, '#') .'#', $source)) continue;
 					}
 
@@ -168,7 +177,7 @@
 
 				foreach ($payload as $source => $target) {
 
-					if (defined('DISABLE_FILE_MIGRATIONS') && filter_var(DISABLE_FILE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+					if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
 						if (!preg_match('#^'. preg_quote(FS_DIR_STORAGE, '#') .'#', $source)) continue;
 					}
 
@@ -208,7 +217,7 @@
 
 					foreach ($payload as $source => $operations) {
 
-						if (defined('DISABLE_FILE_MIGRATIONS') && filter_var(DISABLE_FILE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
+						if (defined('DISABLE_CORE_MIGRATIONS') && filter_var(DISABLE_CORE_MIGRATIONS, FILTER_VALIDATE_BOOLEAN)) {
 							if (!preg_match('#^'. preg_quote(FS_DIR_STORAGE, '#') .'#', $source)) continue;
 						}
 
@@ -274,7 +283,8 @@
 	// Terminate the request if an existing installation is detected
 	function install_reject_locked() {
 
-		if (is_cli() && in_array('--force', $argv)) {
+		// $argv is not visible in function scope, the global copy is
+		if (is_cli() && in_array('--force', $GLOBALS['argv'] ?? [])) {
 			return;
 		}
 

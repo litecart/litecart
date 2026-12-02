@@ -68,3 +68,6 @@
 
 		$current_version = $version;
 	}
+
+	// The cached table schemas are no longer valid after a migration
+	database::clear_schema_cache();

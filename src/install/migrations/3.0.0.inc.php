@@ -569,6 +569,7 @@
 			['search' => '{DB_DATABASE}', 'replace' => DB_DATABASE],
 			['search' => '{DB_COLLATION}', 'replace' => 'utf8mb4_general_ci'],
 			['search' => '{DB_PREFIX}', 'replace' => DB_PREFIX],
+			['search' => '{DB_PERSISTENT_CONNECTIONS}', 'replace' => 'false'],
 			['search' => '{CLIENT_IP}', 'replace' => $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'],
 			['search' => '{STORE_TIME_ZONE}', 'replace' => $timezone],
 		],
@@ -1563,6 +1564,8 @@
 	});
 
 	// Step through collections
+	database::query("set session group_concat_max_len = 1048576;");
+
 	foreach ($collections as $collection) {
 
 		// Get all columns in main table

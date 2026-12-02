@@ -1033,7 +1033,11 @@ waitFor('jQuery', ($) => {
 				jquery: {
 					regex: /^[#.]\w/,
 					test: function (el) { return (el instanceof $ && el); },
-					process: function (el) { return this.persist ? $(el) : $(el).clone(true); }
+					process: function (el) {
+						const $el = $(el);
+						if ($el.is('template')) return $($el[0].content.childNodes).clone(true);
+						return this.persist ? $el : $el.clone(true);
+					}
 				},
 				image: {
 					regex: /\.(a?png|avif|bmp|gif|ico|jpe?g|jp2|svg|tiff?|webp)(\?\S*)?$/i,
@@ -1388,10 +1392,33 @@ waitFor('jQuery', ($) => {
 
 waitFor('jQuery', ($) => {
 
-	// Auto-dismiss after 20s
+	// Auto-dismiss after 20s, error notices stay until the user dismisses them
 	window._noticesTimeoutId = window.setTimeout(function() {
-		$('.notices').fadeOut('slow', function() {
-			$(this).remove();
+		$('.notices').each(function() {
+			const $bar = $(this);
+			const $dismiss = $bar.find('.notice:not(.notice-danger)');
+			// Nothing to dismiss, drop an empty bar
+			if (!$dismiss.length) {
+				if (!$bar.find('.notice').length) {
+					$bar.fadeOut('slow', function() {
+						$(this).remove();
+					});
+				}
+				return;
+			}
+			// Dismiss everything but the error notices
+			let pending = $dismiss.length;
+			$dismiss.each(function() {
+				$(this).fadeOut('slow', function() {
+					$(this).remove();
+					if (--pending) return;
+					// The bar stays as long as it holds a notice
+					if ($bar.find('.notice').length) return;
+					$bar.fadeOut('slow', function() {
+						$(this).remove();
+					});
+				});
+			});
 		});
 	}, 20000);
 
