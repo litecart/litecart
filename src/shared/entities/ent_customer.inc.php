@@ -81,21 +81,27 @@
 			)->num_rows ? 1 : 0;
 
 			// Outstanding balance on sales orders not yet paid
-			$this->data['credit_usage'] = (float)database::query(
+			$this->data['credit_usage'] = $this->credit_usage();
+
+			// The credit limit is a decimal column, keep it numeric
+			$this->data['credit_limit'] = (float)($this->data['credit_limit'] ?? 0);
+
+			$this->previous = $this->data;
+		}
+
+		// Outstanding credit on credit account orders that are not yet paid
+		public function credit_usage(int|null $exclude_order_id=null): float {
+			return (float)database::query(
 				"select sum(total) as credit_usage from ". DB_PREFIX ."orders
 				where customer_id = ". (int)$this->data['id'] ."
 				and order_status_id in (
 					select id from ". DB_PREFIX ."order_statuses
 					where is_sale
 				)
+				and payment_option_id like 'pm_credit_account:%'
 				and paid_at is null"
 				. (!empty($exclude_order_id) ? " and id != ". (int)$exclude_order_id : "") .";"
 			)->fetch('credit_usage');
-
-			// The credit limit is a decimal column, keep it numeric
-			$this->data['credit_limit'] = (float)($this->data['credit_limit'] ?? 0);
-
-			$this->previous = $this->data;
 		}
 
 		public function save(): void {

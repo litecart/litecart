@@ -3,6 +3,39 @@
 		<div class="col-md-3">
 			<div id="sidebar">
 				<?php include stream_app::resolve('app://frontend/partials/box_account_links.inc.php'); ?>
+
+				<?php if (!empty($credit['limit'])) { ?>
+				<section id="box-credit" class="card" aria-label="<?= f::escape_attr(t('title_credit', 'Credit')) ?>">
+					<div class="card-header">
+						<h2 class="card-title"><?= t('title_credit', 'Credit') ?></h2>
+					</div>
+
+					<div class="card-body">
+						<p>
+							<?= f::escape_html(strtr(t('text_credit_available_of_limit', '{available} available of {limit}'), [
+								'{available}' => currency::format($credit['available']),
+								'{limit}' => currency::format($credit['limit']),
+							])) ?>
+						</p>
+
+						<?= f::draw_element('meter', [
+							'min' => 0,
+							'max' => $credit['max'],
+							'low' => $credit['low'],
+							'high' => $credit['high'],
+							'optimum' => 0,
+							'value' => $credit['value'],
+						], currency::format($credit['usage'])) ?>
+
+						<p class="text-muted">
+							<?= f::escape_html(strtr(t('text_credit_used_of_limit', '{used} used of {limit}'), [
+								'{used}' => currency::format($credit['usage']),
+								'{limit}' => currency::format($credit['limit']),
+							])) ?>
+						</p>
+					</div>
+				</section>
+				<?php } ?>
 			</div>
 		</div>
 

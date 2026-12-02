@@ -434,6 +434,7 @@
 				"shipping_zone_code": { "type": "VARCHAR", "length": 8, "default": "''" },
 				"shipping_phone": { "type": "VARCHAR", "length": 16, "default": "''" },
 				"shipping_email": { "type": "VARCHAR", "length": 64, "default": "''" },
+				"credit_limit": { "type": "DECIMAL", "length": "10,4", "default": 0 },
 				"language_code": { "type": "CHAR", "length": 2, "nullable": true },
 				"about": { "type": "TEXT" },
 				"tags": { "type": "VARCHAR", "length": 255, "default": "''" },

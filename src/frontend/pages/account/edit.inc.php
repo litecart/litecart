@@ -309,6 +309,10 @@
 
 	$_page = new ent_view('app://frontend/templates/'. settings::get('template') .'/pages/account/edit.inc.php');
 
+	$credit_limit = (float)$customer->data['credit_limit'];
+	$credit_usage = (float)$customer->data['credit_usage'];
+	$credit_max = $credit_limit > 0 ? $credit_limit : 1;
+
 	$_page->snippets = [
 		'id' => $customer->data['id'],
 		'email' => $customer->data['email'],
@@ -326,6 +330,15 @@
 		'different_shipping_address' => $customer->data['different_shipping_address'],
 		'newsletter' => $customer->data['newsletter'],
 		'shipping_address' => $customer->data['shipping_address'],
+		'credit' => [
+			'limit' => $credit_limit,
+			'usage' => $credit_usage,
+			'available' => max(0, $credit_limit - $credit_usage),
+			'max' => $credit_max,
+			'low' => min($credit_limit * 0.5, $credit_max),
+			'high' => min($credit_limit * 0.75, $credit_max),
+			'value' => min(max($credit_usage, 0), $credit_max),
+		],
 	];
 
 	// Headless requests

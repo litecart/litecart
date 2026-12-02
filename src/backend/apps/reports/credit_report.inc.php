@@ -34,7 +34,7 @@
 			select id from ". DB_PREFIX ."order_statuses
 			where is_sale
 		)
-		and payment_transaction_id = '### CREDIT ACCOUNT - Pending ###'
+		and payment_option_id like 'pm_credit_account:%'
 		and paid_at is null
 		". ($_GET['date_from'] !== '' ? "and created_at >= '". database::input(date('Y-m-d 00:00:00', strtotime($_GET['date_from']))) ."'" : "") ."
 		". (!empty($_GET['date_to']) ? "and created_at <= '". database::input(date('Y-m-d 23:59:59', strtotime($_GET['date_to']))) ."'" : "") ."

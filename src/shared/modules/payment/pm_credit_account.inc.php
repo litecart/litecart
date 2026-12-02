@@ -89,7 +89,7 @@
 		public function verify(ent_order $order): array {
 			return [
 				'order_status_id' => $this->settings['order_status_id'],
-				'payment_transaction_id' => '### CREDIT ACCOUNT - Pending ###',
+				'transaction_id' => '### CREDIT ACCOUNT ###',
 				'errors' => '',
 			];
 		}
