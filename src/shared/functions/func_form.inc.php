@@ -466,7 +466,7 @@
 		return f::draw_element('input', ['class' => 'form-input', 'type' => 'month', 'name' => $name, 'value' => $input, 'maxlength' => 7, 'pattern' => '\d{4}-\d{2}', 'placeholder' => 'YYYY-MM', ...$attributes]);
 	}
 
-	function form_input_money(string $name, ?string $currency_code=null, bool|string $input=true, array|string $attributes=[]): string {
+	function form_input_money(string $name, ?string $currency_code=null, bool|string|type_money $input=true, array|string $attributes=[]): string {
 
 		if ($input instanceof type_money) {
 			$currency_code = $currency_code ?: $input->currency_code;

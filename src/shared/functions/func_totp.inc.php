@@ -43,12 +43,10 @@
 
 	function totp_build_uri(string $secret, string $account, string $issuer): string {
 
+		// Algorithm, digits and period are optional in the Key URI format and default to these values
 		return 'otpauth://totp/' . rawurlencode($issuer) . ':' . rawurlencode($account) .'?'. http_build_query([
 			'secret' => $secret,
 			'issuer' => $issuer,
-			'algorithm' => 'SHA1',
-			'digits' => 6,
-			'period' => 30,
 		]);
 	}
 

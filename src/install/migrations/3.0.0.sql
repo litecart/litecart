@@ -97,17 +97,20 @@ CREATE TABLE `lc_orders_items` (
 	`id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
 	`order_id` INT(10) UNSIGNED NOT NULL,
 	`product_id` INT(10) UNSIGNED NULL,
+	`stock_option_id` INT(10) UNSIGNED NULL,
 	`code` VARCHAR(32) NULL,
 	`name` VARCHAR(128) NOT NULL DEFAULT '',
-	`customizations` VARCHAR(4096) NOT NULL DEFAULT '{}',
+	`image` VARCHAR(250) NULL,
+	`userdata` VARCHAR(2048) NOT NULL DEFAULT '{}',
 	`quantity` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
-	`price` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
-	`discount` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
+	`regular_price` DECIMAL(20,6) NOT NULL DEFAULT '0.000000',
+	`final_price` DECIMAL(20,6) NOT NULL DEFAULT '0.000000',
 	`tax_class_id` INT(10) UNSIGNED NULL,
-	`tax_rate` DECIMAL(6,4) NOT NULL DEFAULT '0.0000',
-	`tax` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
-	`sum` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
-	`sum_tax` DECIMAL(11,4) NOT NULL DEFAULT '0.0000',
+	`tax_rate` FLOAT(4,2) UNSIGNED NULL,
+	`discount` FLOAT(11,4) NOT NULL DEFAULT '0.0000',
+	`sum` FLOAT(11,4) NOT NULL DEFAULT '0.0000',
+	`sum_tax` FLOAT(11,4) NOT NULL DEFAULT '0.0000',
+	`priority` INT(11) NOT NULL DEFAULT '0',
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `order_id` (`order_id`) USING BTREE,
 	INDEX `order_item_to_tax_class` (`tax_class_id`) USING BTREE,
@@ -480,18 +483,18 @@ CHANGE COLUMN `starred` `starred` TINYINT(1) UNSIGNED,
 CHANGE COLUMN `unread` `unread` TINYINT(1) UNSIGNED,
 CHANGE COLUMN `order_status_id` `order_status_id` INT(10) UNSIGNED NULL,
 CHANGE COLUMN `customer_id` `customer_id` INT(10) UNSIGNED NULL,
-CHANGE COLUMN `customer_email` `customer_email` VARCHAR(64) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_tax_id` `customer_tax_id` VARCHAR(24) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_company` `customer_company` VARCHAR(32) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_firstname` `customer_firstname` VARCHAR(32) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_lastname` `customer_lastname` VARCHAR(32) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_address1` `customer_address1` VARCHAR(32) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_address2` `customer_address2` VARCHAR(32) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_email` `customer_email` VARCHAR(128) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_tax_id` `customer_tax_id` VARCHAR(32) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_company` `customer_company` VARCHAR(64) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_firstname` `customer_firstname` VARCHAR(64) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_lastname` `customer_lastname` VARCHAR(64) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_address1` `customer_address1` VARCHAR(64) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_address2` `customer_address2` VARCHAR(64) NOT NULL DEFAULT '',
 CHANGE COLUMN `customer_city` `customer_city` VARCHAR(32) NOT NULL DEFAULT '',
 CHANGE COLUMN `customer_postcode` `customer_postcode` VARCHAR(8) NOT NULL DEFAULT '',
 CHANGE COLUMN `customer_country_code` `customer_country_code` CHAR(2) NOT NULL DEFAULT '',
 CHANGE COLUMN `customer_zone_code` `customer_zone_code` VARCHAR(8) NOT NULL DEFAULT '',
-CHANGE COLUMN `customer_phone` `customer_phone` VARCHAR(16) NOT NULL DEFAULT '',
+CHANGE COLUMN `customer_phone` `customer_phone` VARCHAR(24) NOT NULL DEFAULT '',
 CHANGE COLUMN `shipping_company` `shipping_company` VARCHAR(32) NOT NULL DEFAULT '',
 CHANGE COLUMN `shipping_firstname` `shipping_firstname` VARCHAR(32) NOT NULL DEFAULT '',
 CHANGE COLUMN `shipping_lastname` `shipping_lastname` VARCHAR(32) NOT NULL DEFAULT '',
@@ -547,7 +550,11 @@ CHANGE COLUMN `dim_z` `height` DECIMAL(11,4) NOT NULL DEFAULT '0',
 CHANGE COLUMN `dim_class` `length_unit` VARCHAR(2) NOT NULL DEFAULT '',
 CHANGE COLUMN `options` `userdata` VARCHAR(2048) NULL AFTER `name`,
 CHANGE COLUMN `option_stock_combination` `attributes` VARCHAR(32) NOT NULL DEFAULT '',
-CHANGE COLUMN `priority` `priority` INT NOT NULL DEFAULT '0';
+CHANGE COLUMN `priority` `priority` INT NOT NULL DEFAULT '0',
+ADD COLUMN `item_id` INT(10) UNSIGNED NOT NULL DEFAULT '0' AFTER `order_id`,
+ADD COLUMN `stock_item_id` INT(10) UNSIGNED NULL AFTER `item_id`,
+ADD COLUMN `serial_number` VARCHAR(32) NOT NULL DEFAULT '' AFTER `name`,
+ADD COLUMN `downloads` INT(10) UNSIGNED NOT NULL DEFAULT '0' AFTER `weight_unit`;
 -- -----
 ALTER TABLE `lc_orders_totals`
 CHANGE COLUMN `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -596,7 +603,7 @@ CHANGE COLUMN `supplier_id` `supplier_id` INT(10) UNSIGNED NULL,
 CHANGE COLUMN `delivery_status_id` `delivery_status_id` INT(10) UNSIGNED NULL,
 CHANGE COLUMN `sold_out_status_id` `sold_out_status_id` INT(10) UNSIGNED NULL,
 CHANGE COLUMN `default_category_id` `default_category_id` INT(10) UNSIGNED NULL,
-CHANGE COLUMN `tags` `tags` VARCHAR(248) NOT NULL DEFAULT '',
+CHANGE COLUMN `keywords` `tags` VARCHAR(248) NOT NULL DEFAULT '',
 CHANGE COLUMN `image` `default_image` VARCHAR(128) NOT NULL DEFAULT '',
 CHANGE COLUMN `quantity_min` `quantity_min` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '1.0000',
 CHANGE COLUMN `quantity_max` `quantity_max` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '0.0000',
@@ -620,9 +627,9 @@ ADD COLUMN `synonyms` TEXT NOT NULL DEFAULT '{}' AFTER `description`,
 ADD COLUMN `head_title` TEXT NOT NULL DEFAULT '{}' AFTER `synonyms`,
 ADD COLUMN `meta_description` TEXT NOT NULL DEFAULT '{}' AFTER `head_title`,
 ADD COLUMN `stock_option_type` ENUM('variants','bundle') NOT NULL DEFAULT 'variants' AFTER `tags`,
-ADD COLUMN `video_url` VARCHAR(255) NOT NULL DEFAULT '' AFTER `image`,
-ADD COLUMN `valid_from` TIMESTAMP NULL AFTER `purchases`,
-ADD COLUMN `valid_to` TIMESTAMP NULL AFTER `valid_from`,
+ADD COLUMN `video_url` VARCHAR(255) NOT NULL DEFAULT '' AFTER `default_image`,
+CHANGE COLUMN `date_valid_from` `valid_from` TIMESTAMP NULL,
+CHANGE COLUMN `date_valid_to` `valid_to` TIMESTAMP NULL,
 DROP COLUMN `views`,
 DROP COLUMN `purchases`,
 DROP INDEX `manufacturer_id`,
@@ -652,7 +659,7 @@ CHANGE COLUMN `product_id` `product_id` INT(10) UNSIGNED NOT NULL;
 -- -----
 ALTER TABLE `lc_products_customizations_values`
 CHANGE COLUMN `price_operator` `price_modifier` CHAR(1) NOT NULL DEFAULT '+',
-ADD COLUMN `price_adjustment` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '0' AFTER `price_modifier`;
+ADD COLUMN `price_adjustment` VARCHAR(512) NOT NULL DEFAULT '{}' AFTER `price_modifier`;
 -- -----
 ALTER TABLE `lc_products_images`
 CHANGE COLUMN `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -690,7 +697,7 @@ CHANGE COLUMN `dim_z` `height` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `dim_class` `length_unit` VARCHAR(2) NOT NULL DEFAULT '',
 ADD COLUMN `stock_item_id` INT(10) UNSIGNED NULL AFTER `product_id`,
 ADD COLUMN `price_modifier` ENUM('+','%','*','=') NOT NULL DEFAULT '+' AFTER `length_unit`,
-ADD COLUMN `price_adjustment` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '0' AFTER `price_modifier`,
+ADD COLUMN `price_adjustment` VARCHAR(512) NOT NULL DEFAULT '{}' AFTER `price_modifier`,
 ADD UNIQUE KEY `product_stock_option` (`product_id`, `attributes`),
 ADD INDEX `sku` (`sku`);
 -- -----
@@ -766,7 +773,7 @@ CHANGE COLUMN `html` `html` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `backend` `backend` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `frontend` `frontend` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `date_accessed` `last_accessed` TIMESTAMP NULL AFTER `frontend`,
-ADD COLUMN `text` TEXT NOT NULL DEFAULT '{}' COMMENT 'TYPE:JSON_TRANSLATIONS' AFTER `language_code`;
+ADD COLUMN `text` MEDIUMTEXT NOT NULL DEFAULT '{}' COMMENT 'TYPE:JSON_TRANSLATIONS' AFTER `code`;
 -- -----
 ALTER TABLE `lc_zones`
 CHANGE COLUMN `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1103,7 +1110,7 @@ WHERE not json_valid(`description`);
 -- -----
 UPDATE `lc_settings`
 SET `group_key` = 'security',
-	`key` = 'captcha';
+	`key` = 'captcha'
 WHERE `key` = 'captcha_enabled';
 -- -----
 UPDATE `lc_settings`
@@ -1196,14 +1203,6 @@ WHERE `group_id` NOT IN (
 	SELECT id from `lc_customer_groups`
 );
 -- -----
-DELETE FROM `lc_categories_info`
-WHERE category_id NOT IN (
-	SELECT code from `lc_categories`
-)
-OR language_code NOT IN (
-	SELECT code from `lc_languages`
-);
--- -----
 DELETE FROM `lc_categories_filters`
 WHERE category_id NOT IN (SELECT id from `lc_categories`)
 OR attribute_group_id NOT IN (SELECT id from `lc_attribute_groups`);
@@ -1245,7 +1244,7 @@ WHERE product_id NOT IN (SELECT id from `lc_products`)
 OR group_id NOT IN (SELECT id from `lc_attribute_groups`);
 -- -----
 DELETE FROM `lc_products_customizations_values`
-WHERE id NOT IN (SELECT id from `lc_products_customizations`)
+WHERE (product_id, group_id) NOT IN (SELECT product_id, group_id from `lc_products_customizations`)
 OR product_id NOT IN (SELECT id from `lc_products`)
 OR group_id NOT IN (SELECT id from `lc_attribute_groups`)
 OR value_id NOT IN (SELECT id from `lc_attribute_values`);

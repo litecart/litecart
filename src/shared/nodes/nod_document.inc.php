@@ -51,9 +51,10 @@
 
 			// Content-Security-Policy headers are generated after capture to allow dynamic additions
 			self::add_csp('default-src', ["'self'", "'unsafe-eval'", "data:"]);
-			self::add_csp('font-src', ["'self'"]);
-			self::add_csp('script-src', ["'self'", "'unsafe-inline'", "'nonce-". security::$data['nonce'] ."'"]);
+			self::add_csp('font-src', ["'self'", "data:"]); // Must match default-src, a directive replaces the fallback
+			self::add_csp('script-src', ["'self'", "'unsafe-eval'", "'nonce-". security::$data['nonce'] ."'"]); // A nonce makes 'unsafe-inline' inert, so it is not listed
 			self::add_csp('style-src', ["'self'", "'unsafe-inline'", "data:"]);
+			self::add_csp('img-src', ["'self'", "data:", "blob:"]); // Strict core, pages with external images widen it themselves
 			self::add_csp('frame-ancestors', ["'self'"]); // Clickjacking Protection
 			self::add_csp('report-uri', [self::ilink('f:ajax/csp_report')]); // CSP Violation Reporting
 
@@ -169,7 +170,7 @@
 
 			self::$jsenv['template']['url'] = match(route::$selected['endpoint'] ?? null) {
 				'backend' => WS_DIR_APP . 'backend/template/',
-				'frontend' => WS_DIR_APP . 'frontend/template/',
+				'frontend' => WS_DIR_APP . 'frontend/templates/'. settings::get('template') .'/',
 				default => WS_DIR_APP . 'frontend/templates/'. settings::get('template') .'/',
 			};
 
@@ -316,10 +317,20 @@
 			if ($javascript) {
 
 				// Convert to string
+				// The deferred script bundles are executed after the parsing, so the inline scripts must wait for the DOM ready event
 				$javascript = implode(PHP_EOL, [
-					'waitFor(\'jQuery\', function($) {',
+					'(function() {',
+					'	var run = function() {',
+					'		waitFor(\'jQuery\', function($) {',
 					implode(PHP_EOL . PHP_EOL, $javascript),
-					'});',
+					'		});',
+					'	};',
+					'	if (document.readyState == \'loading\') {',
+					'		document.addEventListener(\'DOMContentLoaded\', run);',
+					'	} else {',
+					'		run();',
+					'	}',
+					'})();',
 				]);
 
 				// Build integrity hash

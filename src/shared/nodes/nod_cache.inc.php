@@ -137,7 +137,7 @@
 						break;
 
 					case 'language':
-						$hash_string .= language::$selected['code'];
+						$hash_string .= language::$selected['code'] ?? '';
 						break;
 
 					case 'layout':

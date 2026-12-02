@@ -6,8 +6,11 @@
 			$parent_ids = [$parent_ids];
 		}
 
-		$language_code = database::input(language::$selected['code']);
-		$default_language_code = database::input(settings::get('default_language_code'));
+		$sql_language_column = function($column, $language_code=null, $default_language_code=null) {
+			if (!$language_code) $language_code = database::input(language::$selected['code']);
+			if (!$default_language_code) $default_language_code = database::input(settings::get('default_language_code'));
+			return "ifnull(nullif(json_value($column, '$.". database::input($language_code) ."'), ''), json_value($column, '$.". database::input($default_language_code) ."'))";
+		};
 
 		$statement = database::prepare(
 			"with recursive category_descendants as (
@@ -20,8 +23,8 @@
 			)
 
 			select c.id, c.parent_id, c.image, c.priority, c.updated_at, ctv.num_products, c2.num_subcategories,
-				ifnull(nullif(json_value(c.name, '$.". $language_code ."'), ''), json_value(c.name, '$.". $default_language_code ."')) as name,
-				ifnull(nullif(json_value(c.short_description, '$.". $language_code ."'), ''), json_value(c.short_description, '$.". $default_language_code ."')) as short_description
+				". $sql_language_column('c.name') ." as name,
+				". $sql_language_column('c.short_description') ." as short_description
 
 			from ". DB_PREFIX ."categories c
 
@@ -94,8 +97,8 @@
 		// Relevance is 0 without a search term, so the query returns no rows
 		$statement = (
 			"select c.id, c.parent_id, c.image, c.priority, c.updated_at,
-				json_value(c.name, '$.". database::input(language::$selected['code']) ."') as name,
-				json_value(c.short_description, '$.". database::input(language::$selected['code']) ."') as short_description,
+				". $sql_language_column('c.name') ." as name,
+				". $sql_language_column('c.short_description') ." as short_description,
 				(". implode(" + ", $sql_select_relevance ?: ["0"]) .") as relevance
 
 			from ". DB_PREFIX ."categories c
@@ -201,6 +204,18 @@
 
 		$sql_inner_where['status'] = "p.status";
 
+		$sql_language_column = function($column, $language_code=null, $default_language_code=null) {
+			if (!$language_code) $language_code = database::input(language::$selected['code']);
+			if (!$default_language_code) $default_language_code = database::input(settings::get('default_language_code'));
+			return "ifnull(nullif(json_value($column, '$.". database::input($language_code) ."'), ''), json_value($column, '$.". database::input($default_language_code) ."'))";
+		};
+
+		$sql_price_column = function($column) {
+			return "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
+				"if(json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') != 0, json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
+			)) . ")";
+		};
+
 		// Free text query, matched against name, description, product code and stock item identifiers
 		if (!empty($filter['query'])) {
 
@@ -208,9 +223,9 @@
 			$query_fulltext = addcslashes(database::input($filter['query']), '%_');
 
 			$sql_match = [
-				'name' => "json_value(p.name, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'",
-				'short_description' => "json_value(p.short_description, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'",
-				'description' => "json_value(p.description, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'",
+				'name' => $sql_language_column('p.name') ." like '%". $query_fulltext ."%'",
+				'short_description' => $sql_language_column('p.short_description') ." like '%". $query_fulltext ."%'",
+				'description' => $sql_language_column('p.description') ." like '%". $query_fulltext ."%'",
 				'code' => "p.code regexp '". database::input($code_regex) ."'",
 				'stock_item' => "p.id in (
 					select product_id from ". DB_PREFIX ."products_stock_options
@@ -275,11 +290,11 @@
 		}
 
 		if (!empty($filter['product_name'])) {
-			$sql_inner_where['product_name'] = "json_value(p.name, '$.". database::input(language::$selected['code']) ."') like '%". addcslashes(database::input($filter['product_name']), '%_') ."%'";
+			$sql_inner_where['product_name'] = $sql_language_column('p.name') ." like '%". addcslashes(database::input($filter['product_name']), '%_') ."%'";
 		}
 
 		if (!empty($filter['brands'])) {
-			$sql_inner_where['brands'] = "p.brand_id in ('". implode("', '", database::input($filter['brands'])) ."')";
+			$sql_inner_where['brands'] = $sql_language_column('p.brand_id') ." in ('". implode("', '", database::input($filter['brands'])) ."')";
 		}
 
 		if (!empty($filter['tags'])) {
@@ -296,10 +311,6 @@
 			$sql_inner_where['exclude_products'] = "p.id not in ('". implode("', '", database::input($filter['exclude_products'])) ."')";
 		}
 
-		$sql_column_price = "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
-			"if(json_value(price, '$.". database::input($currency['code']) ."') != 0, json_value(price, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
-		)) .")";
-
 		$statement = (
 			"select p.*, b.id as brand_id, b.name as brand_name,
 				pp.regular_price,
@@ -311,8 +322,8 @@
 			from (
 				select p.id, p.delivery_status_id, p.sold_out_status_id, p.code, p.brand_id, p.tags, p.default_image as image,
 					p.recommended_price, p.tax_class_id, p.quantity_unit_id, p.created_at,
-					json_value(p.name, '$.". database::input(language::$selected['code']) ."') as name,
-					json_value(p.short_description, '$.". database::input(language::$selected['code']) ."') as short_description
+					". $sql_language_column('p.name') ." as name,
+					". $sql_language_column('p.short_description') ." as short_description
 					". (!empty($sql_select_relevance) ? ",(". implode(" + ", $sql_select_relevance) .") as relevance" : "") ."
 
 				from ". DB_PREFIX ."products p
@@ -361,7 +372,7 @@
 			: "") ."
 
 			left join (
-				select product_id, max($sql_column_price) as regular_price, min($sql_column_price) as final_price
+				select product_id, max(". $sql_price_column('price') .") as regular_price, min(". $sql_price_column('price') .") as final_price
 				from ". DB_PREFIX ."products_prices
 				where (customer_group_id is null or customer_group_id = ". (int)customer::$data['group_id'] .")
 				and (geo_zone_id is null or geo_zone_id in (
@@ -452,6 +463,18 @@
 			"(p.valid_to is null or p.valid_to >= '". date('Y-m-d H:i:s') ."')",
 		];
 
+		$sql_language_column = function($column, $language_code=null, $default_language_code=null) {
+			if (!$language_code) $language_code = database::input(language::$selected['code']);
+			if (!$default_language_code) $default_language_code = database::input(settings::get('default_language_code'));
+			return "ifnull(nullif(json_value($column, '$.". database::input($language_code) ."'), ''), json_value($column, '$.". database::input($default_language_code) ."'))";
+		};
+
+		$sql_price_column = function($column) {
+			return "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
+				"if(json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') != 0, json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
+			)) . ")";
+		};
+
 		// Free text query
 		if (!empty($filter['query'])) {
 
@@ -459,9 +482,9 @@
 			$query_fulltext = addcslashes(database::input($filter['query']), '%_');
 
 			$sql_where[] = "(
-				json_value(p.name, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'
-				or json_value(p.short_description, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'
-				or json_value(p.description, '$.". database::input(language::$selected['code']) ."') like '%". $query_fulltext ."%'
+				". $sql_language_column('p.name') ." like '%". $query_fulltext ."%'
+				or ". $sql_language_column('p.short_description') ." like '%". $query_fulltext ."%'
+				or ". $sql_language_column('p.description') ." like '%". $query_fulltext ."%'
 				or p.code regexp '". database::input($code_regex) ."'
 				or p.id in (
 					select product_id from ". DB_PREFIX ."products_stock_options
@@ -501,11 +524,6 @@
 
 		// Price range
 		if (!empty($filter['price_range']['min']) || !empty($filter['price_range']['max'])) {
-
-			$sql_column_price = "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
-				"if(json_value(price, '$.". database::input($currency['code']) ."') != 0, json_value(price, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
-			)) .")";
-
 			$sql_where[] = "p.id in (
 				select product_id from ". DB_PREFIX ."products_prices
 				where (customer_group_id is null or customer_group_id = ". (int)customer::$data['group_id'] .")
@@ -515,7 +533,7 @@
 					and (zone_code = '' or zone_code is null or zone_code = '". database::input(customer::$data['zone_code']) ."')
 				))
 				group by product_id
-				having min(". $sql_column_price .") ". (!empty($filter['price_range']['min']) ? ">= ". (float)$filter['price_range']['min'] : "") ." ". (!empty($filter['price_range']['max']) ? "<= ". (float)$filter['price_range']['max'] : "") ."
+				having min(". $sql_price_column('price') .") ". (!empty($filter['price_range']['min']) ? ">= ". (float)$filter['price_range']['min'] : "") ." ". (!empty($filter['price_range']['max']) ? "<= ". (float)$filter['price_range']['max'] : "") ."
 			)";
 		}
 
@@ -630,6 +648,18 @@
 		$sql_outer_where = [];
 		$sql_order_by = "relevance desc";
 
+		$sql_language_column = function($column, $language_code=null, $default_language_code=null) {
+			if (!$language_code) $language_code = database::input(language::$selected['code']);
+			if (!$default_language_code) $default_language_code = database::input(settings::get('default_language_code'));
+			return "ifnull(nullif(json_value($column, '$.". database::input($language_code) ."'), ''), json_value($column, '$.". database::input($default_language_code) ."'))";
+		};
+
+		$sql_price_column = function($column) {
+			return "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
+				"if(json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') != 0, json_value(`". database::input($column) ."`, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
+			)) . ")";
+		};
+
 		if (!empty($filter['query'])) {
 
 			$code_regex = f::format_regex_code($filter['query']);
@@ -651,21 +681,21 @@
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(p.name, '$.". database::input(language::$selected['code']) ."') like '%". addcslashes(database::input($filter['query']), '%_') ."%', 3, 0)"
+				"if(". $sql_language_column('p.name') ." like '%". addcslashes(database::input($filter['query']), '%_') ."%', 3, 0)"
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(p.short_description, '$.". database::input(language::$selected['code']) ."') like '%". addcslashes(database::input($filter['query']), '%_') ."%', 2, 0)"
+				"if(". $sql_language_column('p.short_description') ." like '%". addcslashes(database::input($filter['query']), '%_') ."%', 2, 0)"
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(p.description, '$.". database::input(language::$selected['code']) ."') like '%". addcslashes(database::input($filter['query']), '%_') ."%', 1, 0)"
+				"if(". $sql_language_column('p.description') ." like '%". addcslashes(database::input($filter['query']), '%_') ."%', 1, 0)"
 			);
 		}
 
 		if (!empty($filter['product_name'])) {
 			$sql_select_relevance['product_name'] = (
-				"if(json_value(p.name, '$.". database::input(language::$selected['code']) ."') like '%". addcslashes(database::input($filter['product_name']), '%_') ."%', 1, 0)"
+				"if(". $sql_language_column('p.name') ." like '%". addcslashes(database::input($filter['product_name']), '%_') ."%', 1, 0)"
 			);
 		}
 
@@ -754,10 +784,6 @@
 			};
 		}
 
-		$sql_column_price = "coalesce(". implode(", ", f::array_each(currency::$currencies, fn($currency) =>
-			"if(json_value(price, '$.". database::input($currency['code']) ."') != 0, json_value(price, '$.". database::input($currency['code']) ."') * ". $currency['value'] .", null)"
-		)) . ")";
-
 		// Relevance is 0 without a search term, so the query returns no rows
 		$statement = (
 			"select p.*, b.name as brand_name, pp.regular_price, pp.final_price,
@@ -765,8 +791,8 @@
 
 			from (
 				select id, delivery_status_id, sold_out_status_id,code,	brand_id,	tags,	default_image as image, recommended_price, tax_class_id, quantity_unit_id, created_at,
-					json_value(name, '$.". database::input(language::$selected['code']) ."') as name,
-					json_value(short_description, '$.". database::input(language::$selected['code']) ."') as short_description,
+					". $sql_language_column('p.name') ." as name,
+					". $sql_language_column('p.short_description') ." as short_description,
 					(
 						". implode(" + ", $sql_select_relevance ?: ["0"]) ."
 					) as relevance
@@ -813,7 +839,7 @@
 			: "") ."
 
 			left join (
-				select product_id, max($sql_column_price) as regular_price, min($sql_column_price) as final_price
+				select product_id, max(". $sql_price_column('price') .") as regular_price, min(". $sql_price_column('price') .") as final_price
 				from ". DB_PREFIX ."products_prices
 				where (customer_group_id is null or customer_group_id = ". (int)customer::$data['group_id'] .")
 				and (geo_zone_id is null or geo_zone_id in (

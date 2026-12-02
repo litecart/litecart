@@ -48,11 +48,11 @@
 				'$target_url' => $banner['link'] ? document::href_link($banner['link']) : '',
 			];
 
-			$output = implode(PHP_EOL, [
-				'<div class="banner" data-id="'. $banner['id'] .'" data-name="'. $banner['name'] .'">',
-				'  '. strtr($banner['html'], $aliases),
-				'</div>',
-			]);
+			$output = draw_element('div', [
+				'class' => 'banner',
+				'data-id' => $banner['id'],
+				'data-name' => $banner['name'],
+			], strtr($banner['html'], $aliases));
 
 			$banners[$key]['output'] = $output;
 		}
@@ -337,13 +337,6 @@
 			limit 1;"
 		)->num_rows();
 
-		if (!empty($product['brand_id'])) {
-			$brand = [
-				'id' => $product['brand_id'],
-				'name' => $product['brand_name'],
-			];
-		}
-
 		$listing_product = new ent_view('app://frontend/templates/'.settings::get('template').'/partials/listing_product.inc.php', [
 			'product_id' => $product['id'],
 			'num_stock_options' => $product['num_stock_options'],
@@ -363,7 +356,7 @@
 				],
 			],
 			'sticker' => $sticker,
-			'brand' => $brand,
+			'brand' => null,
 			'short_description' => $product['short_description'],
 			'quantity' => $product['quantity'] ?? null,
 			'quantity_unit_id' => $product['quantity_unit_id'],
@@ -379,9 +372,17 @@
 			'rating' => $product['rating'] ?? null,
 		]);
 
+
+		if (!empty($product['brand_id'])) {
+			$listing_product->snippets['brand'] = [
+				'id' => $product['brand_id'],
+				'name' => $product['brand_name'],
+			];
+		}
+
 		// Watermark Original Image
-		if (settings::get('product_image_watermark')) {
-			$listing_product->snippets['image'] = f::image_process(FS_DIR_APP . $listing_product->snippets['image']['original'], ['watermark' => true]);
+		if (settings::get('product_image_watermark') && !empty($listing_product->snippets['image'])) {
+			$listing_product->snippets['image'] = f::image_process($listing_product->snippets['image'], ['watermark' => true]);
 		}
 
 		return $listing_product->render();
@@ -530,7 +531,7 @@
 				}
 			}
 
-			$pagination->snippets['items'][] = [
+			$items[] = [
 				'page' => $i,
 				'title' => $i,
 				'link' => document::link($_SERVER['REQUEST_URI'], ['page' => $i]),
