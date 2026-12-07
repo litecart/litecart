@@ -28,10 +28,15 @@
 				settings::get('store_language_code'),
 			]);
 
-			$this->_currency_codes = array_unique([
+			// Only active currencies can be converted, an unknown code breaks the price query
+			$this->_currency_codes = array_values(array_unique(array_filter([
 				$currency_code,
 				settings::get('store_currency_code'),
-			]);
+			], fn($code) => isset(currency::$currencies[$code]))));
+
+			if (!$this->_currency_codes) {
+				$this->_currency_codes = array_keys(currency::$currencies);
+			}
 
 			$this->_customer = $customer;
 		}
@@ -241,7 +246,7 @@
 						". (!empty($this->_customer['country_code']) ? "and (geo_zone_id is null or geo_zone_id in (
 							select geo_zone_id from ". DB_PREFIX ."zones_to_geo_zones
 							where country_code = '". database::input($this->_customer['country_code']) ."'
-							and (zone_code = '' or zone_code is null or zone_code = '". database::input($this->_customer['zone_code']) ."')
+							and (zone_code = '' or zone_code is null or zone_code = '". database::input($this->_customer['zone_code'] ?? '') ."')
 						))" : "") ."
 						and (campaign_id is null or campaign_id in (
 							select id from ". DB_PREFIX ."campaigns
@@ -478,7 +483,7 @@
 						and (geo_zone_id is null or geo_zone_id in (
 							select geo_zone_id from ". DB_PREFIX ."zones_to_geo_zones
 							where country_code = '". database::input($this->_customer['country_code']) ."'
-							and (zone_code = '' or zone_code is null or zone_code = '". database::input($this->_customer['zone_code']) ."')
+							and (zone_code = '' or zone_code is null or zone_code = '". database::input($this->_customer['zone_code'] ?? '') ."')
 						))
 						and (campaign_id is null or campaign_id in (
 							select id from ". DB_PREFIX ."campaigns

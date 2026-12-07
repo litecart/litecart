@@ -30,7 +30,7 @@
 
 		try {
 
-			foreach (array_keys($_POST['settings']) as $key) {
+			foreach (array_keys($_POST['settings'] ?? []) as $key) {
 
 				$setting = database::query(
 					"select * from ". DB_PREFIX ."settings
@@ -93,14 +93,19 @@
 				);
 
 				// Specific operations
-				switch ($key) {
-					case 'store_timezone':
-						$file = 'storage://config.inc.php';
-						$contents = file_get_contents($file);
-						$contents = preg_replace('#ini_set\(\'date.timezone\'\, [^\)]+\);#', 'ini_set(\'date.timezone\', \''. addcslashes($value)  .'\');', $contents);
-						file_put_contents($file, $contents);
-						break;
-				}
+				match($key) {
+
+					'store_timezone' => file_put_contents(
+						'storage://config.inc.php',
+						preg_replace(
+							'#ini_set\(\'date.timezone\'\, [^\)]+\);#',
+							'ini_set(\'date.timezone\', \''. addcslashes($value, '"\\\'') .'\');',
+							file_get_contents('storage://config.inc.php')
+						)
+					),
+
+					default => null,
+				};
 			}
 
 			notices::add('success', t('success_changes_saved', 'Changes saved'));
@@ -225,7 +230,7 @@
 
 			<tbody>
 				<?php foreach ($settings as $setting) { ?>
-				<?php if (isset($_GET['action']) && $_GET['action'] == 'edit' && $_GET['key'] == $setting['key']) { ?>
+				<?php if (isset($_GET['action']) && $_GET['action'] == 'edit' && ($_GET['key'] ?? '') == $setting['key']) { ?>
 				<tr>
 					<td>
 						<strong><?= $setting['title'] ?></strong><br>

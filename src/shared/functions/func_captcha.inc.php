@@ -36,7 +36,7 @@
 			}
 		}
 
-		$attributes = is_array($attributes) ? $attributes : form_attributes($attributes);
+		$attributes = is_array($attributes) ? $attributes : f::form_attributes($attributes);
 
 		if (extension_loaded('gd') && function_exists('imagecreatetruecolor') && function_exists('imagejpeg')) {
 
@@ -80,8 +80,8 @@
 			return implode(PHP_EOL, [
 				'<div class="input-group" style="width: '. ((int)$config['width'] * 2) .'px;">',
 				'  <input type="hidden" name="lc-captcha-id" value="'. f::escape_attr($id) .'">',
-				'  <img src="data:image/gif;base64,'. $base64_image .'" alt="" style="width: '. $config['width'] .'px; height: '. $config['height'] .'px; border-radius: var(--border-radius) var(--border-radius) 0 0;">',
-				'  ' . form_input_text('lc-captcha-response', '', ['required' => true, 'maxlength' => (int)$config['length'], 'autocomplete' => 'off', 'style' => 'font-size: '. round($config['font_size']) .'px; padding: 0; text-align: center;', ...$attributes]),
+				'  <img src="data:image/jpeg;base64,'. $base64_image .'" alt="" style="width: '. $config['width'] .'px; height: '. $config['height'] .'px; border-radius: var(--border-radius) var(--border-radius) 0 0;">',
+				'  ' . f::form_input_text('lc-captcha-response', '', ['required' => true, 'maxlength' => (int)$config['length'], 'autocomplete' => 'off', 'style' => 'font-size: '. round($config['font_size']) .'px; padding: 0; text-align: center;', ...$attributes]),
 				'</div>',
 			]);
 		}
@@ -90,44 +90,42 @@
 
 		$step = $config['width'] / ($config['length'] + 1);
 
-		$svg = f::draw_element('svg', [
-			'ns' => 'http://www.w3.org/2000/svg',
-			'width' => $config['width'],
-			'height' => $config['height'],
-			'viewBox' => '0 0 '.$config['width'].' '.$config['height'],
-		]);
+		$svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'. $config['width'].'" height="'. $config['height'].'" viewBox="0 0 '. $config['width'].' '. $config['height'].'">';
 
-	// Background
+		// Background
 		$svg .= f::draw_element('rect', [
 			'width' => '100%',
 			'height' => '100%',
-			'fill' => '#f0f0f0']
-		);
+			'fill' => '#f0f0f0',
+		]);
 
-	// Random dots in background
+		// Random dots in background
 		for ($i = 0; $i < round(($config['width'] * $config['height']) / 300); $i++) {
 			$svg .= f::draw_element('circle', [
 				'cx' => mt_rand(0, $config['width']),
 				'cy' => mt_rand(0, $config['height']),
-				'r'	=> '1',
+				'r' => '1',
 				'fill' => sprintf('#%06x', mt_rand(0x808080, 0xc0c0c0)),
 			]);
 		}
 
-	// Random lines in background
+		// Random lines in background
 		for ($i = 0; $i < round(($config['width'] * $config['height']) / 150); $i++) {
 			$svg .= f::draw_element('line', [
 				'x1' => mt_rand(0, $config['width']),
-				'y1' => sprintf('#%06x', mt_rand(0x808080, 0xc0c0c0)),
+				'y1' => mt_rand(0, $config['height']),
+				'x2' => mt_rand(0, $config['width']),
+				'y2' => mt_rand(0, $config['height']),
+				'stroke' => sprintf('#%06x', mt_rand(0x808080, 0xc0c0c0)),
 				'stroke-width' => '1',
 			]);
 		}
 
-	// The code characters, each with its own rotation and color
-		for ($i = 0; $i < $length; $i++) {
+		// The code characters, each with its own rotation and color
+		for ($i = 0; $i < $config['length']; $i++) {
 
 			$x = round($step * ($i + 1));
-			$y = mt_rand(round($height * 0.5), round($height * 0.8));
+			$y = mt_rand(round($config['height'] * 0.5), round($config['height'] * 0.8));
 			$rotation = mt_rand(-20, 20);
 
 			$svg .= f::draw_element('text', [
@@ -137,8 +135,8 @@
 				'font-family' => 'sans-serif',
 				'text-anchor' => 'middle',
 				'fill' => sprintf('#%06x', mt_rand(0, 0x666666)),
-				'content' => htmlspecialchars($code[$i], ENT_XML1),
-			]);
+				'transform' => 'rotate('. $rotation .' '. $x .' '. $y .')',
+			], htmlspecialchars($code[$i], ENT_XML1));
 		}
 
 		$svg .= '</svg>';
@@ -149,8 +147,8 @@
 		return implode(PHP_EOL, [
 			'<div class="input-group" style="width: '. ((int)$config['width'] * 2) .'px;">',
 			'  <input type="hidden" name="lc-captcha-id" value="'. f::escape_attr($id) .'">',
-			'  <img src="data:image/svg;base64,'. $base64_image .'" alt="" style="width: '. $config['width'] .'px; height: '. $config['height'] .'px; border-radius: var(--border-radius) var(--border-radius) 0 0;">',
-			'  ' . form_input_text('lc-captcha-response', '', ['required' => true, 'maxlength' => (int)$config['length'], 'autocomplete' => 'off', 'style' => 'font-size: '. round($config['font_size']) .'px; padding: 0; text-align: center;', ...$attributes]),
+			'  <img src="data:image/svg+xml;base64,'. $base64_image .'" alt="" style="width: '. $config['width'] .'px; height: '. $config['height'] .'px; border-radius: var(--border-radius) var(--border-radius) 0 0;">',
+			'  ' . f::form_input_text('lc-captcha-response', '', ['required' => true, 'maxlength' => (int)$config['length'], 'autocomplete' => 'off', 'style' => 'font-size: '. round($config['font_size']) .'px; padding: 0; text-align: center;', ...$attributes]),
 			'</div>',
 		]);
 	}

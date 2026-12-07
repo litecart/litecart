@@ -96,7 +96,7 @@
 		// Detects the endpoint from the request path, as the route is not resolved at this point
 		private static function detect_backend(): bool {
 
-			$path = $_SERVER['REQUEST_URI'] ?? '';
+			$path = strtok($_SERVER['REQUEST_URI'] ?? '', '?') ?: ''; // Don't rely on parse_url() as it can be spoofed
 
 			// Remove the path to the application directory
 			$path = preg_replace('#^'. preg_quote(WS_DIR_APP, '#') .'#', '', $path);
@@ -110,7 +110,7 @@
 			// Remove the index.php prefix
 			$path = preg_replace('#^(index\.php/)?#', '', $path);
 
-			return (bool)preg_match('#^'. preg_quote(BACKEND_ALIAS, '#') .'#', $path);
+			return (bool)preg_match('#^'. preg_quote(BACKEND_ALIAS, '#') .'(/|$)#', $path);
 		}
 
 		public static function load(): void {

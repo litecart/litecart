@@ -1,27 +1,29 @@
 
 @font-face {
-  font-display: auto;
-  font-family: "LiteCore";
-  font-style: normal;
-  font-weight: 400;
-  src: url("../fonts/fonticons.woff2?1795460934") format("woff2");
+	font-display: auto;
+	font-family: "LiteCore";
+	font-style: normal;
+	font-weight: 400;
+	src: url("../fonts/fonticons.woff2?1796221681") format("woff2");
 }
 
 [class^="icon-"], [class*=" icon-"] {
-  display: inline-block;
-  font-family: "LiteCore" !important;
-  font-weight: 400;
-  font-style: normal;
-  font-variant: normal;
-  text-rendering: auto;
-  text-align: center;
-  line-height: 1;
-  width: 1em;
-  height: 1em;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
+	display: inline-block;
+	font-family: "LiteCore" !important;
+	font-weight: 400;
+	font-style: normal;
+	font-variant: normal;
+	text-rendering: auto;
+	text-align: center;
+	width: 1em;
+	height: 1em;
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
 }
 
+.icon-lg {
+	font-size: 1.2em;
+}
 .icon-zoom-out:before { content: "\e000"; }
 .icon-zoom-in:before { content: "\e001"; }
 .icon-wallet:before { content: "\e002"; }
@@ -198,6 +200,7 @@
 .icon-display:before { content: "\e0ad"; }
 .icon-dictionary:before { content: "\e0ae"; }
 .icon-api:before { content: "\e0af"; }
+.icon-categories:before { content: "\e0b0"; }
 .icon-database:before { content: "\e0b1"; }
 .icon-dashboard_customize:before { content: "\e0b2"; }
 .icon-cube:before { content: "\e0b3"; }

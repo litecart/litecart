@@ -113,8 +113,9 @@ CREATE TABLE `lc_orders_items` (
 	`priority` INT(11) NOT NULL DEFAULT '0',
 	PRIMARY KEY (`id`) USING BTREE,
 	INDEX `order_id` (`order_id`) USING BTREE,
-	INDEX `order_item_to_tax_class` (`tax_class_id`) USING BTREE,
+	INDEX `tax_class_id` (`tax_class_id`) USING BTREE,
 	INDEX `product_id` (`product_id`) USING BTREE,
+	INDEX `stock_option_id` (`stock_option_id`) USING BTREE,
 	INDEX `code` (`code`) USING BTREE
 );
 -- -----
@@ -679,6 +680,7 @@ ADD COLUMN `customer_group_id` INT(10) UNSIGNED NULL AFTER `campaign_id`,
 ADD COLUMN `geo_zone_id` INT(10) UNSIGNED NULL AFTER `customer_group_id`,
 ADD COLUMN `min_quantity` DECIMAL(10,4) UNSIGNED NOT NULL DEFAULT '1' AFTER `geo_zone_id`,
 ADD COLUMN `price` VARCHAR(512) NOT NULL DEFAULT '{}' AFTER `min_quantity`,
+DROP INDEX `uniq_product_id`,
 ADD INDEX `customer_group_id` (`customer_group_id`),
 ADD INDEX `campaign_id` (`campaign_id`),
 ADD INDEX `geo_zone_id` (`geo_zone_id`),

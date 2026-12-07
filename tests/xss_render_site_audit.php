@@ -66,7 +66,7 @@
 			],
 
 			// XSS-003: search.js result-builder must use safe DOM APIs (no string-concat with untrusted data)
-			'backend/template/js/components/search.js' => [
+			'backend/template/js/app/search.js' => [
 				'#\'\<h3\>\'\s*\+\s*group\.name#'                          => 'XSS-003: group.name must not be string-concatenated into HTML — use .text()',
 				'#data-group="\'\s*\+\s*group\.name#'                      => 'XSS-003: group.name must not be string-concatenated into attribute — use .attr()',
 				'#\'\<div class="title"\>\'\s*\+\s*result\.title#'         => 'XSS-003: result.title must not be string-concatenated — use .text()',

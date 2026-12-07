@@ -102,6 +102,9 @@
 
 	document::$head_tags['canonical'] = '<link rel="canonical" href="'. document::href_ilink('product', ['product_id' => (int)$product->id], ['category_id']) .'">';
 
+	// This page may render externally hosted images
+	document::add_csp('img-src', ["https:"]);
+
 	if ($product->image) {
 		document::$head_tags[] = '<meta property="og:image" content="'. document::href_rlink('storage://images/' . $product->image) .'">';
 	}
@@ -251,13 +254,34 @@
 		];
 	}
 
-	if (!empty($_page->snippets['video_url'])) {
+	if (!empty($product->video_url)) {
+
 		$gallery[] = [
 			'type' => 'video',
 			'path' => $_page->snippets['image'],
-			'href' => document::href_rlink($_page->snippets['video_url']),
+			'href' => document::href_rlink($product->video_url),
 			'active' => false,
 		];
+
+		// Allow the video host to load in the litebox player
+		if (preg_match('#^(https?://)?(www\.)?(youtube\.com|youtube-nocookie\.com|youtu\.?be)/#i', $product->video_url)) {
+
+			// YouTube is embedded through the no-cookie domain
+			document::add_csp('frame-src', ["'self'", "data:", 'https://www.youtube-nocookie.com']);
+
+		} else {
+
+			$parts = parse_url($product->video_url);
+
+			if (!empty($parts['host'])) {
+
+				$origin = ($parts['scheme'] ?? 'https') .'://'. $parts['host'];
+
+				document::add_csp('frame-src', ["'self'", "data:", $origin]);
+				document::add_csp('media-src', ["'self'", "data:", $origin]);
+				document::add_csp('connect-src', ["'self'", "data:", $origin]);
+			}
+		}
 	}
 
 	$_page->snippets['gallery'] = $gallery;

@@ -2,7 +2,7 @@
 	<a class="link" href="<?= f::escape_html($link) ?>" aria-label="<?= f::escape_attr($name) ?>">
 
 		<div class="image-wrapper">
-			<?= f::draw_thumbnail($image, 320, 0, 'product', 'loading="lazy" alt="'. f::escape_attr($name) .'"') ?>
+			<?= f::draw_thumbnail($image['original'], 320, 0, 'product', 'loading="lazy" alt="'. f::escape_attr($name) .'"') ?>
 			<?= $sticker ?>
 		</div>
 

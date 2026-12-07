@@ -142,7 +142,10 @@ test('spindle all backend pages with no JS errors and no HTTP 4xx/5xx', async ({
 
   const collectLinks = async (pageUrl) => {
     const links = await page.$$eval('a[href]', (anchors) =>
-      anchors.map((a) => a.getAttribute('href')).filter(Boolean),
+      anchors
+        // Lightbox links open an AJAX-loaded modal fragment, not a page
+        .filter((a) => !a.hasAttribute('data-toggle') || a.getAttribute('data-toggle') !== 'lightbox')
+        .map((a) => a.getAttribute('href')).filter(Boolean),
     );
     const next = [];
     for (const href of links) {

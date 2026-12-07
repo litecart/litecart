@@ -111,7 +111,7 @@
 
 		if (expand || $row.data('stock_option')) {
 			callback = function(product){
-				$.litebox('<?= document::ilink(__APP__.'/product_picker_configure', ['callback' => @$_GET['callback']]) ?>&product_id='+ product.id);
+				$.litebox('<?= document::ilink(__APP__.'/product_picker_configure', ['callback' => $_GET['callback'] ?? ''], ['collect', 'customer']) ?>&product_id='+ product.id);
 			};
 		}
 

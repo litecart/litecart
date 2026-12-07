@@ -29,6 +29,9 @@
 		document::$title[] = $page->head_title ?: $page->title;
 		document::$description = $page->meta_description;
 
+		// This page may render externally hosted images
+		document::add_csp('img-src', ["https:"]);
+
 		//breadcrumbs::add(t('title_Pages', 'Pages'));
 		foreach (array_slice($page->path, 0, -1, true) as $crumb) {
 			breadcrumbs::add($crumb->title, document::ilink('page', ['page_id' => $crumb->id]));

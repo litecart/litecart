@@ -15,7 +15,7 @@
 		];
 
 		public static function init(): void {
-			event::register('shutdown', [__CLASS__, 'disconnect']);
+			register_shutdown_function([__CLASS__, 'disconnect']);
 		}
 
 		public static function connect(string $link='default', string $server=DB_SERVER, string $username=DB_USERNAME, string $password=DB_PASSWORD, string $database=DB_DATABASE, string $collation=DB_COLLATION): mysqli {

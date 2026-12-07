@@ -27,7 +27,7 @@
 		"build": "gulp build",
 		"build:watch": "gulp build:watch",
 		"changelog": "git log --oneline 'master'..'dev' > changelog.txt",
-		"hash": "php .git-hooks/pre-commit.d/calculate_checksums.php",
+		"hash": "php .git-hooks/post-commit.d/calculate_checksums.php",
 		"update:icons": "gulp update:icons",
 		"lint:js": "eslint \"src/**/*.{js,php,html}\"",
 		"lint:css": "stylelint \"src/**/*.{php,html}\" --fix --allow-empty-input --custom-syntax postcss-html",
@@ -42,7 +42,7 @@
 		"update": "bun update --latest"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.2",
+		"@playwright/test": "^1.65.1",
 		"@sequencemedia/gulp-clean-css": "^1.0.285",
 		"@sequencemedia/gulp-sourcemaps": "^1.0.301",
 		"editorconfig-checker": "^7.0.0",

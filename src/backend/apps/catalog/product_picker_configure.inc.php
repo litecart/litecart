@@ -22,16 +22,17 @@
 			$_GET['currency_code'] = settings::get('store_currency_code');
 		}
 
+		if (!isset(currency::$currencies[$_GET['currency_code']])) {
+			throw new Exception('Unsupported currency');
+		}
+
 		if (empty($_GET['currency_value'])) {
-			$_GET['currency_value'] = currency::$currencies[$_GET['currency_code']]['value'];
+			$_GET['currency_value'] = currency::$currencies[$_GET['currency_code']]['value'] ?? null;
 		}
 
-		if (empty($_GET['customer']['id'])) {
-			$_GET['customer']['id'] = 0;
-		}
-
-		if (empty($_GET['customer'])) {
+		if (!isset($_GET['customer']) || !is_array($_GET['customer']) || empty($_GET['customer'])) {
 			$_GET['customer'] = [
+				'id' => 0,
 				'country_code' => settings::get('default_country_code'),
 				'zone_code' => settings::get('default_zone_code'),
 				'shipping_address' => [
@@ -41,7 +42,7 @@
 			];
 		}
 
-		$product = reference::product($_GET['product_id'], $_GET['language_code'], $_GET['currency_code'], $_GET['customer']['id']);
+		$product = reference::product($_GET['product_id'], $_GET['language_code'], $_GET['currency_code'], $_GET['customer']);
 
 		if (empty($product->id)) {
 			throw new Exception('Invalid product');

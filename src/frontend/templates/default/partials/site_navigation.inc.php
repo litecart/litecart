@@ -13,7 +13,7 @@
 			<?php if ($categories) { ?>
 			<li class="categories dropdown">
 				<div class="navbar-item" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-					<?= t('title_catalog', 'Catalog') ?>
+					<?= f::draw_fonticon('icon-categories') ?> <?= t('title_catalog', 'Catalog') ?>
 				</div>
 
 				<ul class="dropdown-menu" role="menu">

@@ -362,7 +362,7 @@
 		public static function create_link(?string $path=null, array|null $new_params=[], bool|array|null $inherit_params=null, array|null $skip_params=[], string|null $language_code=null, bool $rewrite=false): string|type_url {
 
 			if (!$language_code) {
-				$language_code = language::$selected['code'];
+				$language_code = language::$selected['code'] ?? '';
 			}
 
 			$link = new type_url((string)$path);
@@ -422,7 +422,7 @@
 			}
 
 			if (!$language_code) {
-				$language_code = language::$selected['code'];
+				$language_code = language::$selected['code'] ?? '';
 			}
 
 			if (!empty($link->query['language'])) {
@@ -430,7 +430,7 @@
 			}
 
 			if (!in_array($language_code, array_keys(language::$languages))) {
-				$language_code = language::$selected['code'];
+				$language_code = language::$selected['code'] ?? '';
 			}
 
 			$checksum = crc32((string)$link);
@@ -469,7 +469,7 @@
 			}
 
 			// Set language to URL
-			switch (language::$languages[$language_code]['url_type']) {
+			switch (language::$languages[$language_code]['url_type'] ?? '') {
 
 				case 'path':
 					$link->path = $language_code .'/'. ltrim($link->path, '/');

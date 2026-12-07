@@ -35,7 +35,7 @@
 				where action = 'login_failed'
 				and (
 					ip_address = '". database::input($_SERVER['REMOTE_ADDR']) ."'
-					or (scope_type = 'email' and scope_key = '". database::input($_POST['email']) ."')
+					". (!empty($_POST['email']) ? "or (scope_type = 'email' and scope_key = '". database::input(strtolower($_POST['email'])) ."')" : '') ."
 				)
 				and created_at >= '". date('Y-m-d H:i:s', strtotime('-5 minutes')) ."'"
 			)->fetch('num_attempts') > 3) {
