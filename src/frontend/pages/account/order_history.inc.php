@@ -30,7 +30,7 @@
 		) os on (os.id = o.order_status_id)
 		where order_status_id is not null
 		and o.customer_id = ". (int)customer::$data['id'] ."
-		and os.hidden != 0
+		and os.hidden = 0
 		order by o.created_at desc;"
 	)->fetch_page(null, null, $_GET['page'], null, $num_rows, $num_pages);
 

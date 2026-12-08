@@ -435,6 +435,17 @@
 
 	// Stock Options
 	foreach ($product->stock_options as $stock_option) {
+
+		// The purchase data of a stock item is not public
+		$stock_option = array_diff_key($stock_option, array_flip([
+			'purchase_price',
+			'purchase_price_currency_code',
+			'supplier_id',
+			'shelf',
+			'file',
+			'filename',
+		]));
+
 		$stock_option['image'] = $stock_option['image'] ? 'storage://images/' . $stock_option['image'] : '';
 		$_page->snippets['stock_options'][] = $stock_option;
 	}

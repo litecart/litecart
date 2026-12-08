@@ -723,11 +723,12 @@ ALTER TABLE `lc_settings`
 CHANGE COLUMN `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
 CHANGE COLUMN `setting_group_key` `group_key` VARCHAR(64) NULL,
 CHANGE COLUMN `key` `key` VARCHAR(64) NOT NULL DEFAULT '',
+CHANGE COLUMN `value` `value` VARCHAR(8192) NOT NULL DEFAULT '',
 CHANGE COLUMN `description` `description` TEXT NOT NULL DEFAULT '{}',
 ADD COLUMN `required` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' AFTER `function`,
 DROP COLUMN `type`,
 DROP INDEX `setting_group_key`,
-ADD INDEX `group_key` (`group_key`)
+ADD INDEX `group_key` (`group_key`);
 -- -----
 ALTER TABLE `lc_settings_groups`
 CHANGE COLUMN `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -1119,13 +1120,15 @@ UPDATE `lc_settings`
 SET `group_key` = 'catalog'
 WHERE `group_key` = 'listings';
 -- -----
+UPDATE `lc_settings`
+SET `function` = 'incoterm()'
+WHERE `function` = 'incoterms()';
+-- -----
 UPDATE `lc_settings_groups`
 SET `key` = 'catalog',
 	`name` = JSON_SET('{}', '$.en', 'Catalog'),
 	`description` = JSON_SET('{}', '$.en', 'Settings for the catalog')
 WHERE `key` = 'listings';
--- -----
-ALTER TABLE `lc_settings` CHANGE `value` `value` VARCHAR(8192) NOT NULL DEFAULT '';
 -- -----
 UPDATE `lc_sold_out_statuses`
 SET name = '{}',

@@ -41,7 +41,7 @@
 
 		$order = new ent_order($order['id']);
 
-		if (empty($order->data['id']) || $_GET['public_key'] != $order->data['public_key']) {
+		if (empty($order->data['id']) || !is_string($_GET['public_key'] ?? null) || (string)$order->data['public_key'] === '' || !hash_equals((string)$order->data['public_key'], $_GET['public_key'])) {
 			throw new Exception('Invalid key', 401);
 		}
 

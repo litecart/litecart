@@ -289,12 +289,12 @@
 					$this->_data['customizations'] = [];
 
 					database::query(
-						"select pc.*, ag.name
+						"select pc.*, ag.name as group_name
 						from ". DB_PREFIX ."products_customizations pc
 						left join ". DB_PREFIX ."attribute_groups ag on (ag.id = pc.group_id)
 						where product_id = ". (int)$this->_data['id'] ."
 						order by priority;"
-					)->fetch(function($customization){
+					)->fetch_all(function($customization){
 
 						// Group
 						$customization['group_name'] = json_decode((string)$customization['group_name'], true) ?: [];
@@ -305,17 +305,20 @@
 							}
 						}
 
+						// The group name is used as the name of the form field
+						$customization['name'] = is_string($customization['group_name']) ? $customization['group_name'] : '';
+
 						// Values
 						$customization['values'] = [];
 
 						database::query(
 							"select pcv.*, av.name
 							from ". DB_PREFIX ."products_customizations_values pcv
-							left join ". DB_PREFIX ."attribute_values av on (av.value_id = pcv.value_id)
+							left join ". DB_PREFIX ."attribute_values av on (av.id = pcv.value_id)
 							where pcv.product_id = ". (int)$this->_data['id'] ."
 							and pcv.group_id = ". (int)$customization['group_id'] ."
 							order by pcv.priority;"
-						)->each(function($value) use ($customization) {
+						)->each(function($value) use (&$customization) {
 
 							if (!empty($value['value_id'])) {
 
@@ -348,15 +351,15 @@
 										break;
 
 									case '%':
-										$price_adjustment = $this->price * currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code')) / 100;
+										$price_adjustment = $this->regular_price * currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code')) / 100;
 										break;
 
 									case '*':
-										$price_adjustment = $this->price * currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code'));
+										$price_adjustment = $this->regular_price * currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code'));
 										break;
 
 									case '=':
-										$price_adjustment = currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code')) - $this->price;
+										$price_adjustment = currency::convert($value['price_adjustment'][$currency_code], $currency_code, settings::get('store_currency_code')) - $this->regular_price;
 										break;
 
 									default:
@@ -369,15 +372,16 @@
 								}
 							}
 
-							if ($price_adjustment && !empty($this->campaign['price'])) {
-								$price_adjustment = $price_adjustment * $this->campaign['price'] / $this->price;
+							// The surcharge follows the campaign discount
+							if ($price_adjustment && !empty($this->campaign['price']) && $this->regular_price > 0) {
+								$price_adjustment = $price_adjustment * $this->campaign['price'] / $this->regular_price;
 							}
 
-							if (!empty($value['value_id'])) {
-								$customization['values'][$value['value_id']] = $value;
-							} else {
-								$customization['values'][uniqid()] = $value;
-							}
+							// The computed amount replaces the price adjustment per currency
+							$value['price_adjustment'] = $price_adjustment;
+
+							// The values are keyed by their id, so the surcharge of the selected value is used
+							$customization['values'][$value['id']] = $value;
 						});
 
 						if ($customization['sort'] == 'alphabetical') {

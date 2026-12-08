@@ -120,6 +120,9 @@
 					&& !is_ajax_request() // Not an AJAX request
 				) {
 
+					// The full URL is stored, truncated to fit the column
+					$visitor_last_page = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://'. $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+
 					// Find known visitor by session id
 					$visitor = database::query(
 						"select id from ". DB_PREFIX ."visitors
@@ -133,8 +136,8 @@
 					if (!$visitor) {
 						$visitor = database::query(
 							"select id from ". DB_PREFIX ."visitors
-							where ip_address = '". database::input($_SERVER['REMOTE_ADDR']) ."'
-							and user_agent = '". database::input(mb_substr($_SERVER['HTTP_USER_AGENT'], 0, 250))."'
+							where ip_address = '". database::input($_SERVER['REMOTE_ADDR'] ?? '') ."'
+							and user_agent = '". database::input(mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 250))."'
 							and updated_at > '". date('Y-m-d 00:00:00') ."'
 							order by updated_at desc
 							limit 1;"
@@ -150,10 +153,10 @@
 							'country_code' => customer::$data['country_code'] ?? '',
 							'ip_address' => $_SERVER['REMOTE_ADDR'] ?? '',
 							'hostname' => reverse_dns($_SERVER['REMOTE_ADDR'] ?? ''),
-							'user_agent' => mb_substr($_SERVER['HTTP_USER_AGENT'], 0, 250) ?? '',
-							'referrer' => mb_substr($_SERVER['HTTP_REFERER'], 0, 250) ?? '',
+							'user_agent' => mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 250),
+							'referrer' => mb_substr($_SERVER['HTTP_REFERER'] ?? '', 0, 250),
 							'pageviews' => 1,
-							'last_page' => (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'],
+							'last_page' => mb_substr($visitor_last_page, 0, 250),
 							'updated_at' => date('Y-m-d H:i:s'),
 							'created_at' => date('Y-m-d H:i:s'),
 						]);
@@ -165,7 +168,7 @@
 								cart_uid = '". database::input(cart::$data['uid']) ."',
 								language = '". database::input(language::$selected['code']) ."',
 								country_code = '". database::input(customer::$data['country_code'] ?? '') ."',
-								last_page = '". database::input((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']) ."',
+								last_page = '". database::input(mb_substr($visitor_last_page, 0, 250)) ."',
 								updated_at = '". date('Y-m-d H:i:s') ."'
 							where id = ". (int)$visitor['id'] ."
 							limit 1;"

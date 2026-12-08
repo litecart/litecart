@@ -13,7 +13,7 @@
 		if (!empty($_FILES['fileToUpload']) && is_uploaded_file($_FILES['fileToUpload']['tmp_name'])) {
 
 			if (!is_dir($upload_directory)) {
-				mkdir($upload_directory, 2775, true);
+				mkdir($upload_directory, 02775, true);
 			}
 
 			$image = new ent_image($_FILES['fileToUpload']['tmp_name']);

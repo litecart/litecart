@@ -34,8 +34,8 @@
 						<li><a href="<?= document::href_ilink('regional_settings') ?>"><?= t('title_regional_settings', 'Regional Settings') ?></a></li>
 
 						<?php if (!customer::check_login()) { ?>
-						<li><a href="<?= document::href_ilink('account/sign_up') ?>"><?= t('title_sign_up', 'Sign Up') ?></a></li>
 						<li><a href="<?= document::href_ilink('account/sign_in') ?>"><?= t('title_sign_in', 'Sign In') ?></a></li>
+						<li><a href="<?= document::href_ilink('account/sign_up') ?>"><?= t('title_sign_up', 'Sign Up') ?></a></li>
 						<?php } else { ?>
 						<li><a href="<?= document::href_ilink('account/order_history') ?>"><?= t('title_order_history', 'Order History') ?></a></li>
 						<li><a href="<?= document::href_ilink('account/edit') ?>"><?= t('title_edit_account', 'Edit Account') ?></a></li>

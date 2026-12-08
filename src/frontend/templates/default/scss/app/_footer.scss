@@ -63,57 +63,6 @@
 	}
 }
 
-.footer-column {
-	.facility {
-		border-radius: var(--border-radius);
-		margin-bottom: 1.25em;
-		overflow: hidden;
-		max-width: 100%;
-		align-self: stretch;
-
-		a {
-			display: block;
-			&:hover img {
-				filter: none(0);
-				transform: translateY(-2px);
-			}
-		}
-
-		img {
-			filter: grayscale(0.75);
-			width: 100%;
-			height: auto;
-			display: block;
-			transition: filter 250ms linear;
-		}
-	}
-}
-
-.footer-social {
-	display: flex;
-	flex-wrap: wrap;
-	gap: .5em;
-
-	a {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 2.4em;
-		height: 2.4em;
-		border-radius: 999px;
-		background: rgb(255 255 255 / 6%);
-		color: var(--footer-text-color);
-		font-size: 1.05em;
-		transition: background-color 100ms linear, color 100ms linear, transform 100ms linear;
-
-		&:hover {
-			background: var(--color-accent);
-			color: #fff;
-			transform: translateY(-2px);
-		}
-	}
-}
-
 .footer-columns {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,11 +101,58 @@
 
 	a {
 		color: var(--footer-text-color);
-		transition: color 100ms linear, padding-inline-start 100ms linear;
+		transition: color 100ms linear;
 
 		&:hover {
 			color: var(--color-accent);
-			padding-inline-start: .25em;
+		}
+	}
+
+	.facility {
+		border-radius: var(--border-radius);
+		margin-bottom: 1.25em;
+		overflow: hidden;
+		max-width: 100%;
+		align-self: stretch;
+
+		a {
+			display: block;
+		}
+
+		img {
+			filter: grayscale(.8);
+			width: 100%;
+			height: auto;
+			display: block;
+			transition: filter 250ms linear;
+			&:hover {
+				filter: grayscale(0);
+			}
+		}
+	}
+}
+
+.footer-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.4em;
+		height: 2.4em;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 6%);
+		color: var(--footer-text-color);
+		font-size: 1.05em;
+		transition: all 100ms linear;
+
+		&:hover {
+			background: var(--color-accent);
+			color: #fff;
+			transform: translateY(-2px);
 		}
 	}
 }

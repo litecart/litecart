@@ -209,7 +209,7 @@
 				case 'mkdir':
 
 					foreach ($payload as $source) {
-						mkdir($source, 2775, true);
+						mkdir($source, 02775, true);
 					}
 					break;
 
