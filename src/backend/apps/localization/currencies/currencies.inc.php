@@ -53,12 +53,12 @@
 	$num_rows = count($currencies);
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_currencies', 'Currencies') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/currencies/edit_currency'), t('title_create_new_currency', 'Create New Currency'), '', 'create') ?>
@@ -130,7 +130,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('.data-table input[name^="currencies["]').on('change', function() {

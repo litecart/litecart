@@ -50,12 +50,12 @@
 	];
 ?>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_third_parties', 'Third Parties') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<ul class="list-inline">
@@ -117,11 +117,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

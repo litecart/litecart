@@ -133,34 +133,34 @@
 
 ?>
 <style>
-.card-app table td:not([class="main"]) {
+.card table td:not([class="main"]) {
 	white-space: nowrap;
 }
 
-.card-app table.columns thead th,
-.card-app table.columns tbody td {
+.card table.columns thead th,
+.card table.columns tbody td {
 	padding: .25em .5em;
 }
 
-.card-app table tfoot td {
+.card table tfoot td {
 	padding: 1em !important;
 }
 
-.card-app table td input,
-.card-app table td select {
+.card table td input,
+.card table td select {
 }
 
-.card-app table tr td:not(:first-child) {
+.card table tr td:not(:first-child) {
 	border-inline-start: 1px solid var(--table-border-color);
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($table->previous['name']) ? t('title_edit_table', 'Edit Table') : t('title_create_new_table', 'Create New Table') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('closest_form', 'post') ?>
 
@@ -313,7 +313,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <datalist id="default-options">
 	<option value="NULL"></option>

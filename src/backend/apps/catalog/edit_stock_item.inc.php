@@ -189,14 +189,14 @@
 	}
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<div class="card-title">
 				<?= $app_icon ?> <?= !empty($stock_item->data['id']) ? t('title_edit_stock_item', 'Edit Stock Item') : t('title_create_new_stock_item', 'Create New Stock Item') ?>
 			</div>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -413,7 +413,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	<?php if (empty($stock_item->data['id'])) { ?>

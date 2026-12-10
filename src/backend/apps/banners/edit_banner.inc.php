@@ -103,12 +103,12 @@ table th:last-child {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($banner->data['id']) ? t('title_edit_banner', 'Edit Banner') : t('title_create_new_banner', 'Create New Banner') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('banner_form', 'post', '', true, ['style' => 'max-width: 640px;']) ?>
@@ -184,7 +184,7 @@ table th:last-child {
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$('.data-table').on('input', ':input[name^="keys"]', function() {

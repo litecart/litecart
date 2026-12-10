@@ -78,12 +78,12 @@
 		}
 	}
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($supplier->data['id']) ? t('title_edit_supplier', 'Edit Supplier') : t('title_create_new_supplier', 'Create New Supplier') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('supplier_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -138,5 +138,5 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 

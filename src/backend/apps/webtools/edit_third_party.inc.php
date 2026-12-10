@@ -101,12 +101,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($third_party->data['id']) ? t('title_edit_third_party', 'Edit Third Party') : t('title_create_new_third_party', 'Create New Third Party') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('third_party_form', 'post', false, false, ['autocomplete' => 'off', 'style' => 'max-width: 720px;']) ?>
@@ -232,7 +232,7 @@
 		</div>
 		<?php } ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$(':input[name^="purpose"]').on('input', function(e){

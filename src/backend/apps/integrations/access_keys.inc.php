@@ -84,13 +84,13 @@
 </div>
 <?php } ?>
 
-<div class="card">
+<article class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_access_keys', 'Access Keys') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__ .'/edit_access_key'), t('title_create_new_access_key', 'Create New Access Key'), '', 'add') ?>
@@ -152,8 +152,8 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>

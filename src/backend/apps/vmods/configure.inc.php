@@ -97,10 +97,10 @@ pre {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title"><?= $app_icon ?> <?= t('title_configure_vmod', 'Configure vMod') ?></div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -131,4 +131,4 @@ pre {
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

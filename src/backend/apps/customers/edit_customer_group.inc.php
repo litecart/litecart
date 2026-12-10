@@ -68,12 +68,12 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($customer_group->data['id']) ? t('title_edit_customer_group', 'Edit Customer Group') : t('title_create_new_customer_group', 'Create New Customer Group') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -109,4 +109,4 @@
 		<?= f::form_end() ?>
 
 	</div>
-</div>
+</article>

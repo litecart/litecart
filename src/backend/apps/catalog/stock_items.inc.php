@@ -107,14 +107,14 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<div class="card-title">
 				<?= $app_icon ?> <?= t('title_stock_items', 'Stock Items') ?>
 			</div>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/edit_stock_item'), t('title_create_new_stock_item', 'Create New Stock Item'), '', 'create') ?>
@@ -190,11 +190,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$('input[name="category_id"]').on('change', function(e) {

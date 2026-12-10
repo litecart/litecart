@@ -256,12 +256,12 @@
 		</span>
 	</nav>
 
-	<div class="card">
-		<div class="card-header">
+	<article class="card">
+		<header class="card-header">
 			<div class="card-title">
 				<?= $app_icon ?> <?= t('title_export_data', 'Export Data') ?>
 			</div>
-		</div>
+		</header>
 
 		<div class="card-body">
 
@@ -369,7 +369,7 @@
 			<?= f::form_end() ?>
 
 		</div>
-	</div>
+	</article>
 </div>
 
 <script>

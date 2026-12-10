@@ -73,12 +73,12 @@
 	}
 ?>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($delivery_status->data['id']) ? t('title_edit_delivery_status', 'Edit Delivery Status') : t('title_create_new_delivery_status', 'Create New Delivery Status') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('delivery_status_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -109,4 +109,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

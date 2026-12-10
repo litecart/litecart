@@ -429,12 +429,12 @@ table .icon-folder {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_file_storage', 'File Storage') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('upload_form', 'post', '', true) ?>
 		<?php if (!settings::get('csrf_protection')) echo f::form_input_hidden('csrf_token', security::csrf_token()); ?>
@@ -567,7 +567,7 @@ table .icon-folder {
 			</fieldset>
 		</div>
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <datalist id="search-patterns">
 	<option value="*.php">Display all files ending with .php in the current folder</option>

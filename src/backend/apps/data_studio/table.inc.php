@@ -130,17 +130,17 @@ textarea[name="query"] {
 	font-family: monospace;
 }
 
-.card-app table tr td:not(:first-child, :last-child) {
+.card table tr td:not(:first-child, :last-child) {
 	border-inline-start: 1px solid var(--table-border-color);
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_table_data', 'Table Data') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<ul class="list-inline">
@@ -245,11 +245,11 @@ textarea[name="query"] {
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$('select[name="table"]').on('change', function() {

@@ -1,8 +1,8 @@
-<section id="box-latest-products" class="card" aria-label="<?= f::escape_attr(t('title_latest_products', 'Latest Products')) ?>">
+<article id="box-latest-products" class="card" aria-label="<?= f::escape_attr(t('title_latest_products', 'Latest Products')) ?>">
 
-	<div class="card-header">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('title_latest_products', 'Latest Products') ?></h2>
-	</div>
+	</header>
 
 	<div data-toggle="momentum-scroll">
 		<ul class="listing products columns scroll-content" role="list">
@@ -10,4 +10,4 @@
 		</ul>
 	</div>
 
-</section>
+</article>

@@ -116,12 +116,12 @@
 	)->fetch_all();
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($campaign->data['id']) ? t('title_edit_campaign', 'Edit Campaign') : t('title_create_new_campaign', 'Create New Campaign') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('campaigns_form', 'post') ?>
 
@@ -270,7 +270,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	const store_currency_code = '<?= settings::get('store_currency_code') ?>';

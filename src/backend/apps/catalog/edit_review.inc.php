@@ -98,12 +98,12 @@
 	}
 
 ?>
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= (empty($review->data['id'])) ? t('title_create_new_review', 'Create New Review') : t('title_edit_review', 'Edit Review') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -235,7 +235,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <div id="modal-customer-picker" class="modal fade" style="max-width: 640px; display: none;">
 

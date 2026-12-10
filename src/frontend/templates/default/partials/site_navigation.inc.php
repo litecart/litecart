@@ -1,4 +1,4 @@
-<div id="site-navigation" class="navbar" role="navigation" aria-label="<?= f::escape_attr(t('title_primary_navigation', 'Primary navigation')) ?>">
+<nav id="site-navigation" class="navbar" aria-label="<?= f::escape_attr(t('title_primary_navigation', 'Primary navigation')) ?>">
 
 	<div class="navbar-brand">
 		<a href="<?= document::href_ilink('') ?>" aria-label="<?= f::escape_attr(settings::get('store_name') .' - '. t('title_home', 'Home')) ?>">
@@ -7,7 +7,7 @@
 		</a>
 	</div>
 
-	<nav class="navbar-menu" aria-label="<?= f::escape_attr(t('title_primary_navigation', 'Primary navigation')) ?>">
+	<div class="navbar-menu">
 		<ul class="navbar-nav">
 
 			<?php if ($categories) { ?>
@@ -16,7 +16,7 @@
 					<?= f::draw_fonticon('icon-categories') ?> <?= t('title_catalog', 'Catalog') ?>
 				</div>
 
-				<ul class="dropdown-menu" role="menu">
+				<menu class="dropdown-menu" role="menu">
 					<?php foreach ($categories as $item) { ?>
 					<li role="none">
 						<a class="navbar-item" role="menuitem" href="<?= f::escape_html($item['link']) ?>">
@@ -24,7 +24,7 @@
 						</a>
 					</li>
 					<?php } ?>
-				</ul>
+				</menu>
 			</li>
 			<?php } ?>
 
@@ -56,7 +56,7 @@
 					<?= t('title_information', 'Information') ?>
 				</div>
 
-				<ul class="dropdown-menu" role="menu">
+				<menu class="dropdown-menu" role="menu">
 					<?php foreach ($pages as $item) { ?>
 					<li role="none">
 						<a class="navbar-item" role="menuitem" href="<?= f::escape_html($item['link']) ?>">
@@ -64,7 +64,7 @@
 						</a>
 					</li>
 					<?php } ?>
-				</ul>
+				</menu>
 			</li>
 			<?php } ?>
 
@@ -83,7 +83,7 @@
 					<span class="hidden-sm"><?= customer::check_login() ? customer::$data['firstname'] : t('title_sign_in', 'Sign In') ?></span>
 				</div>
 
-				<ul class="dropdown-menu" role="menu">
+				<menu class="dropdown-menu" role="menu">
 
 					<li role="none">
 						<a class="navbar-item" role="menuitem" href="<?= document::href_ilink('account/edit') ?>">
@@ -109,7 +109,7 @@
 						</a>
 					</li>
 
-				</ul>
+				</menu>
 			</li>
 			<?php } else { ?>
 			<li class="account">
@@ -188,7 +188,7 @@
 				</div>
 			</li>
 		</ul>
-	</nav>
+	</div>
 
 	<div class="navbar-toggle">
 		<button type="button" class="btn btn-default navbar-toggler hidden-md hidden-lg hidden-xl hidden-xxl" data-toggle="offcanvas" data-target="#offcanvas" aria-label="<?= f::escape_attr(t('title_toggle_navigation', 'Toggle navigation')) ?>" aria-expanded="false">
@@ -197,7 +197,7 @@
 			<span class="navbar-toggler-bar" aria-hidden="true"></span>
 		</button>
 	</div>
-</div>
+</nav>
 
 <script>
 	$('#site-navigation .search').on('click', function() {

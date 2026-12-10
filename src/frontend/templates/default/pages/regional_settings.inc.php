@@ -24,10 +24,10 @@
 		<div class="col-md-9">
 			<div id="content">
 
-				<section id="box-regional-settings" class="card" aria-label="<?= f::escape_attr(t('title_regional_settings', 'Regional Settings')) ?>">
-					<div class="card-header">
+				<article id="box-regional-settings" class="card" aria-label="<?= f::escape_attr(t('title_regional_settings', 'Regional Settings')) ?>">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_regional_settings', 'Regional Settings') ?></h1>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('region_form', 'post', document::ilink(), false, ['style' => 'max-width: 640px;', 'aria-label' => f::escape_attr(t('title_regional_settings', 'Regional Settings'))]) ?>
@@ -89,7 +89,7 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 
 			</div>
 		</div>

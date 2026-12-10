@@ -164,12 +164,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($access_key->data['id']) ? t('title_edit_access_key', 'Edit Access Key') : t('title_create_new_access_key', 'Create New Access Key') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -276,7 +276,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$('input[name="mcp_toggle"]').on('change', function() {

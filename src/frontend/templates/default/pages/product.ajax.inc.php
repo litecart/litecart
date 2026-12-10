@@ -13,7 +13,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 <article id="box-product" data-id="{{product_id}}" data-name="{{name|escape}}" data-price="<?= currency::format_raw($final_price) ?>">
 
-	<div class="card">
+	<article class="card">
 		<div class="card-body">
 			<div class="grid" style="margin-bottom: 0;">
 				<div class="col-sm-6">
@@ -238,7 +238,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 				</div>
 			</div>
 		</div>
-	</div>
+	</article>
 </article>
 
 <script>

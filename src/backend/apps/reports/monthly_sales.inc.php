@@ -64,12 +64,12 @@ form[name="filter_form"] li {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_monthly_sales', 'Monthly Sales') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_begin('filter_form', 'get') ?>
@@ -125,4 +125,4 @@ form[name="filter_form"] li {
 		</tfoot>
 		<?php } ?>
 	</table>
-</div>
+</article>

@@ -67,12 +67,12 @@ textarea[name="content"] {
 }
 </style>
 
-<div class="card" style="min-width: 800px;">
-	<div class="card-header">
+<article class="card" style="min-width: 800px;">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_edit_folder', 'Edit Folder') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('file_form', 'post') ?>
@@ -101,4 +101,4 @@ textarea[name="content"] {
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

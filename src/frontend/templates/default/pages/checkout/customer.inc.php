@@ -7,11 +7,11 @@
 
 			<?= f::form_begin('customer_details_form', 'post', document::ilink('checkout/customer'), false, ['aria-label' => f::escape_attr(t('title_customer_details', 'Customer Details'))]) ?>
 
-				<div class="card">
+				<article class="card">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_customer_details', 'Customer Details') ?></h1>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<div style="max-width: 800px;">
@@ -237,7 +237,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
+				</article>
 
 			<?= f::form_end() ?>
 		</article>

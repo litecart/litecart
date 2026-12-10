@@ -73,12 +73,12 @@ form[name="filter_form"] li {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_most_sold_products', 'Most Sold Products') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_begin('filter_form', 'get') ?>
@@ -120,8 +120,8 @@ form[name="filter_form"] li {
 	</table>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>

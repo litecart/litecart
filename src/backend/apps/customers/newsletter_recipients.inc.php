@@ -141,12 +141,12 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_newletter_recipients', 'Newsletter Recipients') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button('add_recipients', t('title_add_recipients', 'Add Recipients'), 'button', '', 'create') ?>
@@ -223,11 +223,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <div id="modal-add-recipients" class="modal fade" style="width: 640px; display: none;">
 	<?= f::form_begin('recipients_form', 'post') ?>

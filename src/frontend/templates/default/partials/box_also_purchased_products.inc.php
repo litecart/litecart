@@ -1,8 +1,8 @@
-<section id="box-also-purchased-products" class="card" aria-label="<?= f::escape_attr(t('title_also_purchased_products', 'Also Purchased Products')) ?>">
+<article id="box-also-purchased-products" class="card" aria-label="<?= f::escape_attr(t('title_also_purchased_products', 'Also Purchased Products')) ?>">
 
-	<div class="card-header">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('title_also_purchased_products', 'Also Purchased Products') ?></h2>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<ul class="listing products mini-columns" role="list">
@@ -10,4 +10,4 @@
 		</ul>
 	</div>
 
-</section>
+</article>

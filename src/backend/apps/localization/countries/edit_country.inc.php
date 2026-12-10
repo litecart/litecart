@@ -140,12 +140,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($country->data['id']) ? t('title_edit_country', 'Edit Country') : t('title_create_new_country', 'Create New Country') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('country_form', 'post', false, false) ?>
@@ -301,7 +301,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$('#address-format-hint').on('click', function() {

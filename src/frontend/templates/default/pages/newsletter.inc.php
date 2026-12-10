@@ -5,7 +5,7 @@
 	<div class="grid">
 		<div class="col-md-6">
 
-			<section id="box-newsletter-subscribe" class="card" aria-label="<?= f::escape_attr(t('box_newsletter_subscribe:title', 'Subscribe to our newsletter!')) ?>">
+			<article id="box-newsletter-subscribe" class="card" aria-label="<?= f::escape_attr(t('box_newsletter_subscribe:title', 'Subscribe to our newsletter!')) ?>">
 				<div class="card-body">
 					<h2><?= t('box_newsletter_subscribe:title', 'Subscribe to our newsletter!') ?></h2>
 
@@ -73,11 +73,11 @@
 
 					<?= f::form_end() ?>
 				</div>
-			</section>
+			</article>
 		</div>
 
 		<div class="col-md-6">
-			<section id="box-newsletter-unsubscribe" class="card" aria-label="<?= f::escape_attr(t('box_newsletter_unsubscribe:title', 'Unsubscribe from our newsletter')) ?>">
+			<article id="box-newsletter-unsubscribe" class="card" aria-label="<?= f::escape_attr(t('box_newsletter_unsubscribe:title', 'Unsubscribe from our newsletter')) ?>">
 				<div class="card-body">
 					<h2><?= t('box_newsletter_unsubscribe:title', 'Unsubscribe from our newsletter') ?></h2>
 
@@ -97,7 +97,7 @@
 
 					<?= f::form_end() ?>
 				</div>
-			</section>
+			</article>
 		</div>
 	</div>
 </main>

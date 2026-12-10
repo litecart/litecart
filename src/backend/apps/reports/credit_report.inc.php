@@ -112,12 +112,12 @@
 
 	$currency_code = settings::get('store_currency_code');
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_credit_report', 'Credit Report') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_begin('filter_form', 'get') ?>
@@ -197,4 +197,4 @@
 		</tfoot>
 		<?php } ?>
 	</table>
-</div>
+</article>

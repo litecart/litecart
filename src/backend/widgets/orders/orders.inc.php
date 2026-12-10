@@ -31,12 +31,12 @@
 	});
 
 ?>
-<div id="widget-orders" class="widget card" style="padding-bottom: .5em;">
-	<div class="card-header">
+<article id="widget-orders" class="widget card" style="padding-bottom: .5em;">
+	<header class="card-header">
 		<div class="card-title">
 			<?= t('title_orders', 'Orders') ?>
 		</div>
-	</div>
+	</header>
 
 	<table class="table data-table">
 		<thead>
@@ -94,4 +94,4 @@
 			<?php } ?>
 		</tbody>
 	</table>
-</div>
+</article>

@@ -52,12 +52,12 @@
 	// Number of Rows
 	$num_rows = count($countries);
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_countries', 'Countries') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/countries/edit_country'), t('title_create_new_country', 'Create New Country'), '', 'create') ?>
@@ -125,7 +125,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

@@ -122,12 +122,12 @@
 	]);
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($site_tag->data['id']) ? t('title_edit_site_tag', 'Edit Site Tag') : t('title_create_new_site_tag', 'Create New Site Tag') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('site_tag_form', 'post', false, false, ['autocomplete' => 'off', 'style' => 'max-width: 960px;']) ?>
@@ -182,4 +182,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

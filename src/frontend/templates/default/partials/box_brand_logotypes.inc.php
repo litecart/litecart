@@ -4,7 +4,7 @@
 }
 </style>
 
-<section id="box-brand-logotypes" class="card hidden-xs hidden-sm" style="margin-bottom: 2em;" aria-label="<?= f::escape_attr(t('title_brands', 'Brands')) ?>">
+<article id="box-brand-logotypes" class="card hidden-xs hidden-sm" style="margin-bottom: 2em;" aria-label="<?= f::escape_attr(t('title_brands', 'Brands')) ?>">
 	<div class="card-body text-center">
 		<?php foreach ($brands as $brand) { ?>
 		<a href="<?= f::escape_html($brand['link']) ?>" aria-label="<?= f::escape_attr($brand['name']) ?>">
@@ -12,7 +12,7 @@
 		</a>
 		<?php } ?>
 	</div>
-</section>
+</article>
 
 <script>
 	$('.rightArrow').on('click', function () {

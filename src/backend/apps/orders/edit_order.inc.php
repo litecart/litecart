@@ -488,12 +488,12 @@
 
 <?= f::form_begin('form_order', 'post') ?>
 
-	<div class="card">
-		<div class="card-header">
+	<article class="card">
+		<header class="card-header">
 			<div class="card-title">
 				<?= $app_icon ?> <?= !empty($order->data['id']) ? t('title_edit_order', 'Edit Order') .' #'. $order->data['no'] : t('title_create_new_order', 'Create New Order') ?>
 			</div>
-		</div>
+		</header>
 
 		<div class="card-action">
 			<ul class="list-inline">
@@ -597,12 +597,12 @@
 			</div>
 
 		</div>
-	</div>
+	</article>
 
 	<div class="grid grid-condensable">
 		<div id="customer-details" class="col-lg-9">
 
-			<div class="card">
+			<article class="card">
 				<div class="card-body">
 					<div class="grid">
 						<div id="billing-address" class="col-md-6">
@@ -826,9 +826,9 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</article>
 
-			<div class="card">
+			<article class="card">
 				<div class="card-body">
 					<div class="grid">
 						<div class="col-md-6">
@@ -957,10 +957,10 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</article>
 		</div>
 
-		<div class="col-lg-3 card flex flex-rows">
+		<article class="col-lg-3 card flex flex-rows">
 			<div class="card-body flex flex-rows">
 
 				<h2 style="flex-grow: 0;">
@@ -1008,10 +1008,10 @@
 
 				</div>
 			</div>
-		</div>
+		</article>
 	</div>
 
-	<div class="card card-default">
+	<article class="card card-default">
 		<div class="card-body">
 			<h2><?= t('title_order_items', 'Order Items') ?></h2>
 		</div>
@@ -1117,7 +1117,7 @@
 			</tfoot>
 		</table>
 
-		<div class="card-footer">
+		<footer class="card-footer">
 			<div id="order-totals" class="grid">
 
 				<div class="col-md-2">
@@ -1158,8 +1158,8 @@
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
+		</footer>
+	</article>
 
 <?= f::form_end() ?>
 

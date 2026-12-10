@@ -175,12 +175,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($currency->data['id']) ? t('title_edit_currency', 'Edit Currency') : t('title_create_new_currency', 'Create New Currency') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('currency_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -283,7 +283,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <?php if (!empty($available_currencies)) { ?>
 <script>

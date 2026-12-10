@@ -5,10 +5,10 @@
 				<?php include stream_app::resolve('app://frontend/partials/box_account_links.inc.php'); ?>
 
 				<?php if (!empty($credit['limit'])) { ?>
-				<section id="box-credit" class="card" aria-label="<?= f::escape_attr(t('title_credit', 'Credit')) ?>">
-					<div class="card-header">
+				<article id="box-credit" class="card" aria-label="<?= f::escape_attr(t('title_credit', 'Credit')) ?>">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_credit', 'Credit') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<p>
@@ -34,7 +34,7 @@
 							])) ?>
 						</p>
 					</div>
-				</section>
+				</article>
 				<?php } ?>
 			</div>
 		</div>
@@ -43,10 +43,10 @@
 			<div id="content">
 				{{notices}}
 
-				<section id="box-edit-account" class="card" aria-label="<?= f::escape_attr(t('title_sign_in_and_security', 'Sign-In and Security')) ?>">
-					<div class="card-header">
+				<article id="box-edit-account" class="card" aria-label="<?= f::escape_attr(t('title_sign_in_and_security', 'Sign-In and Security')) ?>">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_sign_in_and_security', 'Sign-In and Security') ?></h1>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('customer_account_form', 'post', null, false, ['style' => 'max-width: 720px;', 'aria-label' => f::escape_attr(t('title_sign_in_and_security', 'Sign-In and Security'))]) ?>
@@ -88,12 +88,12 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 
-				<section id="box-totp-authenticator" class="card" aria-label="<?= f::escape_attr(t('title_totp_authenticator', 'TOTP Authenticator')) ?>">
-					<div class="card-header">
+				<article id="box-totp-authenticator" class="card" aria-label="<?= f::escape_attr(t('title_totp_authenticator', 'TOTP Authenticator')) ?>">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_totp_authenticator', 'TOTP Authenticator') ?></h1>
-					</div>
+					</header>
 					<div class="card-body" style="max-width: 720px;">
 						<?php if (!empty(customer::$data['totp_secret'])) { ?>
 
@@ -156,12 +156,12 @@
 
 						<?php } ?>
 					</div>
-				</section>
+				</article>
 
-				<section id="box-edit-details" class="card" aria-label="<?= f::escape_attr(t('title_customer_profile', 'Customer Profile')) ?>">
-					<div class="card-header">
+				<article id="box-edit-details" class="card" aria-label="<?= f::escape_attr(t('title_customer_profile', 'Customer Profile')) ?>">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_customer_profile', 'Customer Profile') ?></h1>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('customer_details_form', 'post', null, false, ['style' => 'max-width: 720px;', 'aria-label' => f::escape_attr(t('title_customer_profile', 'Customer Profile'))]) ?>
@@ -280,7 +280,7 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 			</div>
 		</div>
 	</div>

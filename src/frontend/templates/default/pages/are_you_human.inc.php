@@ -2,11 +2,11 @@
 	{{notices}}
 
 	<div id="content">
-		<div id="box-are-you-human" class="card" style="max-width: 360px; margin: 2em auto 4em auto;" aria-label="<?= f::escape_attr(t('title_are_you_human', 'Are You Human?')) ?>">
+		<article id="box-are-you-human" class="card" style="max-width: 360px; margin: 2em auto 4em auto;" aria-label="<?= f::escape_attr(t('title_are_you_human', 'Are You Human?')) ?>">
 
-			<div class="card-header">
+			<header class="card-header">
 				<h2 class="card-title"><?= t('title_are_you_human', 'Are You Human?') ?></h2>
-			</div>
+			</header>
 
 			<div class="card-body">
 
@@ -35,6 +35,6 @@
 
 				<?= f::form_end() ?>
 			</div>
-		</div>
+		</article>
 	</div>
 </main>

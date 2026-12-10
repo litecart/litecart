@@ -78,12 +78,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($module->data['id']) ? t('title_edit_module', 'Edit Module') : t('title_install_module', 'Install Module') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<h2><?= $object->name ?></h2>
@@ -139,4 +139,4 @@
 		</div>
 		<?php } ?>
 	</div>
-</div>
+</article>

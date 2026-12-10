@@ -1,8 +1,8 @@
-<section id="box-popular-products" class="card">
+<article id="box-popular-products" class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('title_popular_products', 'Popular Products') ?></h2>
-	</div>
+	</header>
 
 	<div data-toggle="momentum-scroll">
 		<div class="listing products columns scroll-content">
@@ -10,4 +10,4 @@
 		</div>
 	</div>
 
-</section>
+</article>

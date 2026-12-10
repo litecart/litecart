@@ -10,11 +10,11 @@
 			<div id="content">
 				{{notices}}
 
-				<section id="box-information" class="card" aria-label="<?= f::escape_attr(!empty($title) ? $title : t('title_information', 'Information')) ?>">
+				<article id="box-information" class="card" aria-label="<?= f::escape_attr(!empty($title) ? $title : t('title_information', 'Information')) ?>">
 					<div class="card-body">
 						{{content}}
 					</div>
-				</section>
+				</article>
 
 			</div>
 		</div>

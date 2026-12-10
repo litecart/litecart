@@ -157,12 +157,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<h1 class="card-title">
 			<?= f::draw_fonticon('edit') ?> <?= (!empty($row[$primary_column])) ? t('title_edit_row', 'Edit Row') : t('title_create_new_row', 'Create New Row') ?>
 		</h1>
-	</div>
+	</header>
 
 	<?= f::form_begin('row_form', 'post') ?>
 		<table class="table table-striped table-hover table-sortable table-dragable data-table">
@@ -198,7 +198,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('input[name^="null\["]').on('change', function(){

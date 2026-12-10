@@ -30,12 +30,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_database', 'Database') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<ul class="list-inline">
@@ -97,7 +97,7 @@
 				</ul>
 			</fieldset>
 		</div>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

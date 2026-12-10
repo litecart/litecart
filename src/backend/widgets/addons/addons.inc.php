@@ -74,12 +74,17 @@
 }
 </style>
 
-<div id="widget-addons" class="widget card">
-	<div class="card-header">
+<article id="widget-addons" class="widget card">
+	<header class="card-header">
 		<div class="card-title">
+			<span class="widget-icon"><?= f::draw_fonticon('icon-cube') ?></span>
 			<?= t('title_latest_addons', 'Latest Add-ons') ?>
 		</div>
-	</div>
+
+		<a class="widget-link" href="<?= document::href_link('https://www.litecart.net/en/addons/') ?>" target="_blank" rel="noopener noreferrer">
+			<?= t('title_view_all', 'View All') ?> <?= f::draw_fonticon('icon-arrow-northeast') ?>
+		</a>
+	</header>
 
 	<div class="card-body">
 		<div class="addons">
@@ -97,4 +102,4 @@
 			<?php } ?>
 		</div>
 	</div>
-</div>
+</article>

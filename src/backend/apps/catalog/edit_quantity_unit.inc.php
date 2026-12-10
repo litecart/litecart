@@ -78,12 +78,12 @@
 	}
 ?>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($quantity_unit->data['id']) ? t('title_edit_quantity_unit', 'Edit Quantity Unit') : t('title_create_new_quantity_unit', 'Create New Quantity Unit') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('quantity_unit_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -133,4 +133,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

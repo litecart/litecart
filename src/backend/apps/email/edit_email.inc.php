@@ -131,12 +131,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_email', 'Email') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -203,7 +203,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	var template = `<?= addcslashes(f::escape_js($html), '{}') ?>`;

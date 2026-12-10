@@ -34,7 +34,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 			<div class="grid" style="margin-bottom: 0;">
 				<div class="col-md-6">
-					<div class="images">
+					<figure class="images">
 						<div class="gallery">
 
 							<?php if (count($gallery) > 1) { ?>
@@ -62,7 +62,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 							</div>
 
 						</div>
-					</div>
+					</figure>
 				</div>
 
 				<div class="col-md-6">
@@ -313,7 +313,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 			<?php if (!is_ajax_request()) { ?>
 			<?php if ($description || $technical_data) { ?>
-			<section class="card" style="margin: var(--gutter-y) 0;">
+			<article class="card" style="margin: var(--gutter-y) 0;">
 				<div class="card-body">
 					<div class="grid" style="margin-bottom: 0;">
 
@@ -373,7 +373,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 					</div>
 
 				</div>
-			</section>
+			</article>
 			<?php } ?>
 			<?php } ?>
 

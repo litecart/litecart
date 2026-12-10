@@ -757,7 +757,7 @@
 
 <div class="tab-contents">
 
-	<div id="tab-overview" class="tab-contents">
+	<section id="tab-overview" class="tab-content">
 
 		<div class="profile-header">
 
@@ -853,12 +853,12 @@
 
 			<div class="col-md-6">
 
-				<div class="card meta-card">
-					<div class="card-header">
+				<article class="card meta-card">
+					<header class="card-header">
 						<div class="card-title">
 							<?= t('title_details', 'Details') ?>
 						</div>
-					</div>
+					</header>
 					<div class="card-body">
 						<dl>
 							<dt><?= t('title_customer_group', 'Customer Group') ?></dt>
@@ -910,17 +910,17 @@
 							<dd><?= !empty($customer->data['updated_at']) ? f::datetime_when($customer->data['updated_at']) : '—' ?></dd>
 						</dl>
 					</div>
-				</div>
+				</article>
 
-				<div class="card">
-					<div class="card-header">
+				<article class="card">
+					<header class="card-header">
 						<div class="card-title">
 							<?= t('title_favourites', 'Favourites') ?>
 							<?php if (count($favorites)) { ?>
 							<small style="opacity: 0.6; font-weight: 400;">(<?= count($favorites) ?>)</small>
 							<?php } ?>
 						</div>
-					</div>
+					</header>
 
 					<?php if (empty($favorites)) { ?>
 						<div class="card-body empty-state">
@@ -954,17 +954,17 @@
 							</details>
 						<?php } ?>
 					<?php } ?>
-				</div>
+				</article>
 
-				<div class="card">
-					<div class="card-header">
+				<article class="card">
+					<header class="card-header">
 						<div class="card-title"><?= t('title_recent_orders', 'Recent Orders') ?></div>
 						<?php if (count($orders) > 10) { ?>
 							<div class="card-action">
 								<a class="btn btn-default btn-sm" href="<?= document::href_ilink('orders/orders', ['query' => $customer->data['email']]) ?>"><?= t('title_see_all', 'See all') ?></a>
 							</div>
 						<?php } ?>
-					</div>
+					</header>
 
 					<?php if (empty($orders)) { ?>
 						<div class="card-body empty-state">
@@ -997,18 +997,18 @@
 							</tbody>
 						</table>
 					<?php } ?>
-				</div>
+				</article>
 
 			</div>
 
 			<div class="col-md-6">
 
-				<div class="card note-composer">
-					<div class="card-header">
+				<article class="card note-composer">
+					<header class="card-header">
 						<div class="card-title">
 							<?= t('title_quick_note', 'Quick Note') ?>
 						</div>
-					</div>
+					</header>
 
 					<div class="card-body">
 
@@ -1050,19 +1050,19 @@
 							</div>
 						<?= f::form_end() ?>
 					</div>
-				</div>
+				</article>
 
 			</div>
 		</div>
 
-	</div>
+	</section>
 
-	<div id="tab-activity" class="tab-contents">
+	<section id="tab-activity" class="tab-content">
 
-		<div class="card">
-			<div class="card-header">
+		<article class="card">
+			<header class="card-header">
 				<div class="card-title"><?= f::draw_fonticon('icon-clock') ?> <?= t('title_activity_timeline', 'Activity Timeline') ?></div>
-			</div>
+			</header>
 			<div class="card-body">
 
 				<?php if (empty($feed)) { ?>
@@ -1112,9 +1112,9 @@
 				<?php } ?>
 
 			</div>
-		</div>
+		</article>
 
-	</div>
+	</section>
 
 </div>
 

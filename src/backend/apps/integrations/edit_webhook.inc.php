@@ -96,12 +96,12 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($webhook->data['id']) ? t('title_edit_webhook', 'Edit Webhook') : t('title_create_new_webhook', 'Create New Webhook') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('webhook_form', 'post', false, false, ['autocomplete' => 'off', 'style' => 'max-width: 640px;']) ?>
 
@@ -147,4 +147,4 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>

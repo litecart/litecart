@@ -182,12 +182,12 @@ table.data-table td {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_scan_files_for_translations', 'Scan Files For Translations') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<div class="grid">
@@ -246,4 +246,4 @@ table.data-table td {
 			<?php } ?>
 		</div>
 	</div>
-</div>
+</article>

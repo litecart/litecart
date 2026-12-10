@@ -6,11 +6,11 @@
 
 			<div class="col-md-8">
 
-				<section id="box-shopping-cart" class="card" aria-label="<?= f::escape_attr(t('title_shopping_cart', 'Shopping Cart')) ?>">
+				<article id="box-shopping-cart" class="card" aria-label="<?= f::escape_attr(t('title_shopping_cart', 'Shopping Cart')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_shopping_cart', 'Shopping Cart') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 
@@ -81,7 +81,7 @@
 						<?= f::form_end() ?>
 					</div>
 
-				</section>
+				</article>
 
 				<?php include stream_app::resolve('app://frontend/partials/box_favorites.inc.php'); ?>
 
@@ -91,11 +91,11 @@
 
 			<div class="col-md-4">
 
-				<section id="box-checkout-summary" class="card" aria-label="<?= f::escape_attr(t('title_checkout', 'Checkout')) ?>">
+				<article id="box-checkout-summary" class="card" aria-label="<?= f::escape_attr(t('title_checkout', 'Checkout')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_checkout', 'Checkout') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 
@@ -171,7 +171,7 @@
 
 					</div>
 
-				</section>
+				</article>
 
 			</div>
 		</div>

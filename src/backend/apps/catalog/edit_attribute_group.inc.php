@@ -89,12 +89,12 @@
 		'alphabetical' => t('title_alphabetical', 'Alphabetical'),
 	];
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($attribute_group->data['id']) ? t('title_edit_attribute_group', 'Edit Attribute Group') : t('title_create_new_attribute_group', 'Create New Attribute Group') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('attribute_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
 
@@ -164,7 +164,7 @@
 	</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('form[name="attribute_form"]').on('click', '.add', function(e) {

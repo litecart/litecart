@@ -480,14 +480,14 @@ body {
 	<?= f::form_input_hidden('redirect_url', true) ?>
 
 	<article id="box-login" class="card">
-		<div class="card-header">
+		<header class="card-header">
 			<div class="card-title">
 				<?= t('title_sign_in', 'Sign In') ?>
 			</div>
 			<div class="theme-toggle">
 				<?= f::form_toggle('theme', ['light' => f::draw_fonticon('icon-sun'), 'dark' => f::draw_fonticon('icon-moon')], (!empty($_COOKIE['theme']) && in_array($_COOKIE['theme'], ['light', 'dark'])) ? $_COOKIE['theme'] : 'light') ?>
 			</div>
-		</div>
+		</header>
 
 		<div class="card-body">
 
@@ -508,7 +508,7 @@ body {
 			</div>
 		</div>
 
-		<div class="card-footer">
+		<footer class="card-footer">
 			<div class="row">
 				<div class="col-6 text-start">
 					<a class="btn btn-unstyled" href="<?= document::href_ilink('f:') ?>">
@@ -519,7 +519,7 @@ body {
 					<?= f::form_button('login', t('title_login', 'Login'), 'submit') ?>
 				</div>
 			</div>
-		</div>
+		</footer>
 
 	</article>
 

@@ -190,14 +190,14 @@
 	});
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($customer->data['id']) ? t('title_edit_customer', 'Edit Customer') : t('title_create_new_customer', 'Create New Customer') ?>
 		</div>
-	</div>
-	<div class="card-body">
+	</header>
 
+	<div class="card-body">
 		<?= f::form_begin('customer_form', 'post', '', false, ['autocomplete' => 'off']) ?>
 
 			<div class="grid">
@@ -547,7 +547,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 

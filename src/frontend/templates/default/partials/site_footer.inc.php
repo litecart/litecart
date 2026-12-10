@@ -60,14 +60,16 @@
 
 				<section class="footer-column" aria-label="<?= f::escape_attr(t('title_contact', 'Contact')) ?>">
 					<h3 class="title"><?= t('title_contact', 'Contact') ?></h3>
-					<ul>
-						<?php if ($store_email = settings::get('store_email')) { ?>
-						<li><?= f::draw_fonticon('icon-envelope', 'aria-hidden="true"') ?> <a href="mailto:<?= f::escape_attr($store_email) ?>"><?= f::escape_html($store_email) ?></a></li>
-						<?php } ?>
-						<?php if ($store_phone = settings::get('store_phone')) { ?>
-						<li><?= f::draw_fonticon('icon-phone', 'aria-hidden="true"') ?> <a href="tel:<?= f::escape_attr($store_phone) ?>"><?= f::escape_html($store_phone) ?></a></li>
-						<?php } ?>
-					</ul>
+					<address>
+						<ul>
+							<?php if ($store_email = settings::get('store_email')) { ?>
+							<li><?= f::draw_fonticon('icon-envelope', 'aria-hidden="true"') ?> <a href="mailto:<?= f::escape_attr($store_email) ?>"><?= f::escape_html($store_email) ?></a></li>
+							<?php } ?>
+							<?php if ($store_phone = settings::get('store_phone')) { ?>
+							<li><?= f::draw_fonticon('icon-phone', 'aria-hidden="true"') ?> <a href="tel:<?= f::escape_attr($store_phone) ?>"><?= f::escape_html($store_phone) ?></a></li>
+							<?php } ?>
+						</ul>
+					</address>
 				</section>
 
 				<section class="footer-column" aria-label="<?= f::escape_attr(t('title_facility', 'Facility')) ?>">

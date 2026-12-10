@@ -302,12 +302,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_csv_import_export', 'CSV Import/Export') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<div class="grid" style="max-width: 980px;">
@@ -442,4 +442,4 @@
 			</div>
 		</div>
 	</div>
-</div>
+</article>

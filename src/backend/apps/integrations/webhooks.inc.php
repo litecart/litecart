@@ -35,13 +35,13 @@
 	)->fetch_page(null, null, $_GET['page'], settings::get('data_table_rows_per_page'), $num_rows, $num_pages);
 
 ?>
-<div class="card">
+<article class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_webhooks', 'Webhooks') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-filter">
 		<ul class="list-inline">
@@ -103,8 +103,8 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>

@@ -210,12 +210,12 @@
 	}, null, $_GET['page'], null, $num_rows, $num_pages);
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_settings', 'Settings') ?> &ndash; <?= f::escape_html($settings_group['name']) ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('settings_form', 'post') ?>
 
@@ -264,11 +264,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$(':input[name="settings[store_zone_code]"]:disabled').prop('disabled', false);

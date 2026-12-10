@@ -76,12 +76,12 @@
 		}
 	}
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($geo_zone->data['id']) ? t('title_edit_geo_zone', 'Edit Geo Zone') : t('title_new_geo_zone', 'Create New Geo Zone') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('form_geo_zone', 'post') ?>
 		<div class="card-body">
@@ -153,7 +153,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('select[name$="new_zone[zone_code]"][disabled]').each(function() {

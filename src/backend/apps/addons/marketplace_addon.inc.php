@@ -205,12 +205,12 @@
 }
 </style>
 
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_addons_market', 'Add-Ons Market') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link('back', t('title_back', 'Back'), document::ilink(__APP__ . '/catalog')) ?>
@@ -388,7 +388,7 @@
 			</div>
 		</div>
 	</div>
-</div>
+</article>
 
 <script>
 </script>

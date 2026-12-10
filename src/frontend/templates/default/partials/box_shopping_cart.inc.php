@@ -5,7 +5,7 @@
 		<div class="badge badge-default quantity" aria-hidden="true"><?php if ($num_items) echo $num_items; ?></div>
 	</a>
 
-	<ul class="dropdown-menu" role="menu" aria-label="<?= f::escape_attr(t('title_shopping_cart_items', 'Shopping Cart Items')) ?>">
+	<menu class="dropdown-menu" role="menu" aria-label="<?= f::escape_attr(t('title_shopping_cart_items', 'Shopping Cart Items')) ?>">
 
 		<li class="dropdown-item" role="presentation">
 			<h2><?= t('title_shopping_cart', 'Shopping Cart') ?></h2>
@@ -32,7 +32,7 @@
 				</div>
 
 				<div class="col-2 text-end">
-					<button class="btn btn-danger btn-sm" name="remove_cart_item" type="submit" value="<?= f::escape_html($key) ?>" aria-label="<?= f::escape_attr(t('title_remove', 'Remove') .': '. $item['name']) ?>"><?= f::draw_fonticon('delete', 'aria-hidden="true"') ?></button>
+					<button class="btn btn-danger btn-sm" name="remove_cart_item" type="submit" value="<?= f::escape_html($key) ?>" role="menuitem" aria-label="<?= f::escape_attr(t('title_remove', 'Remove') .': '. $item['name']) ?>"><?= f::draw_fonticon('delete', 'aria-hidden="true"') ?></button>
 				</div>
 			</div>
 
@@ -52,7 +52,7 @@
 				<?= t('title_go_to_chekout', 'Go To Checkout') ?>
 			</a>
 		</li>
-	</ul>
+	</menu>
 </div>
 
 <script>

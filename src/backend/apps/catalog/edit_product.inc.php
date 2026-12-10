@@ -209,12 +209,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($product->data['id']) ? t('title_edit_product', 'Edit Product') . ': '. $product->data['name'][language::$selected['code']] : t('title_create_new_product', 'Create New Product') ?>
 		</div>
-	</div>
+	</header>
 
 	<nav class="tabs">
 		<a class="tab-item active" data-toggle="tab" href="#tab-general"><?= t('title_general', 'General') ?></a>
@@ -229,7 +229,7 @@
 		<?= f::form_begin('product_form', 'post', false, true) ?>
 
 			<div class="tab-contents">
-				<div id="tab-general" class="tab-content active" style="max-width: 1400px;">
+				<section id="tab-general" class="tab-content active" style="max-width: 1400px;">
 
 					<div class="grid">
 						<div class="col-md-4">
@@ -358,9 +358,9 @@
 						</div>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-information" class="tab-contents">
+				<section id="tab-information" class="tab-content">
 
 					<nav class="tabs">
 						<?php foreach ($language_codes as $language_code) { ?>
@@ -370,7 +370,7 @@
 
 					<div class="tab-contents">
 						<?php foreach ($language_codes as $language_code) { ?>
-						<div id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
+						<section id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
 
 							<div class="grid">
 								<div class="col-md-6">
@@ -420,13 +420,13 @@
 									</label>
 								</div>
 							</div>
-						</div>
+						</section>
 						<?php } ?>
 
 					</div>
-				</div>
+				</section>
 
-				<div id="tab-prices" class="tab-contents">
+				<section id="tab-prices" class="tab-content">
 
 					<div class="grid" style="max-width: 720px;">
 						<div class="col-md-6">
@@ -511,9 +511,9 @@
 							</tfoot>
 						</table>
 					</div>
-				</div>
+				</section>
 
-				<div id="tab-attributes" class="tab-contents" style="max-width: 960px;">
+				<section id="tab-attributes" class="tab-content" style="max-width: 960px;">
 
 					<table id="attributes" class="table data-table">
 						<thead>
@@ -560,9 +560,9 @@
 							</tr>
 						</tfoot>
 					</table>
-				</div>
+				</section>
 
-				<div id="tab-customizations" class="tab-contents">
+				<section id="tab-customizations" class="tab-content">
 
 					<ul id="customizations" class="list-unstyled">
 						<?php foreach ($_POST['customizations'] as $group_id => $customization) { ?>
@@ -719,9 +719,9 @@
 
 						</fieldset>
 					</div>
-				</div>
+				</section>
 
-				<div id="tab-stock" class="tab-contents">
+				<section id="tab-stock" class="tab-content">
 
 					<div class="grid" style="max-width: 720px;">
 						<div class="col-md-3">
@@ -867,7 +867,7 @@
 							</tfoot>
 						</table>
 					</div>
-				</div>
+				</section>
 			</div>
 
 			<div class="card-action">
@@ -878,7 +878,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	// Cross Referencing

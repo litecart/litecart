@@ -126,12 +126,12 @@
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($order_status->data['id']) ? t('title_edit_order_status', 'Edit Order Status') : t('title_create_new_order_status', 'Create New Order Status') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('order_status_form', 'post') ?>
@@ -262,7 +262,7 @@
 
 						<div class="tab-contents">
 							<?php foreach (array_keys(language::$languages) as $language_code) { ?>
-							<div id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
+							<section id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
 								<div class="form-group">
 									<div class="form-label"><?= t('title_subject', 'Subject') ?></div>
 									<?= f::form_regional_text('email_subject['. $language_code .']', $language_code, true) ?>
@@ -272,7 +272,7 @@
 									<div class="form-label"><?= t('title_message', 'Message') ?></div>
 									<?= f::form_regional_wysiwyg('email_message['. $language_code .']', $language_code, true) ?>
 								</div>
-							</div>
+							</section>
 							<?php } ?>
 						</div>
 
@@ -289,4 +289,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

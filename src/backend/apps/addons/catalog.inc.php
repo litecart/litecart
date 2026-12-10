@@ -70,12 +70,12 @@
 }
 </style>
 
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_addons_market', 'Add-Ons Market') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('search_form', 'get') ?>
 
@@ -114,7 +114,7 @@
 	<?= f::form_begin('market_form', 'post', '', true) ?>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('select[name="category"]').on('change', function() {

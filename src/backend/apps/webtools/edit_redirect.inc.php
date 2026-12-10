@@ -131,10 +131,10 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<h1 class="card-title"><?= $app_icon ?> <?= !empty($redirect->data['id']) ? t('title_edit_redirect', 'Edit Redirect') : t('title_create_new_redirect', 'Create New Redirect') ?></h1>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('redirect_form', 'post', false, false, ['autocomplete' => 'off', 'style' => 'max-width: 720px;']) ?>
@@ -285,7 +285,7 @@
 		<?= (!empty($redirect->data['id'])) ? f::form_button_predefined('delete') : '' ?>
 		<?= f::form_button_predefined('cancel') ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$('input[name="use_helper"]').on('change', function() {

@@ -11,11 +11,11 @@
 		<div class="col-md-9">
 			<div id="content">
 
-				<section id="box-reset-password" class="card" aria-label="<?= f::escape_attr(t('title_reset_password', 'Reset Password')) ?>">
+				<article id="box-reset-password" class="card" aria-label="<?= f::escape_attr(t('title_reset_password', 'Reset Password')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_reset_password', 'Reset Password') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('reset_password_form', 'post', null, false, ['style' => 'max-width: 480px;', 'aria-label' => f::escape_attr(t('title_reset_password', 'Reset Password'))]) ?>
@@ -54,7 +54,7 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 
 			</div>
 		</div>

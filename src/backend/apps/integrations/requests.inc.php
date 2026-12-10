@@ -57,13 +57,13 @@
 
 ?>
 <div class="container">
-	<section id="box-request-history" class="card card-app">
+	<article id="box-request-history" class="card">
 
-		<div class="card-header">
+		<header class="card-header">
 			<div class="card-title">
 				<?= t('title_webhook_requests', 'Webhook Requests') ?>
 			</div>
-		</div>
+		</header>
 
 		<div class="card-action">
 			<a class="btn btn-default" href="<?= document::href_ilink(__APP__.'/edit_request') ?>">
@@ -147,12 +147,12 @@
 		</table>
 
 		<?php if ($num_pages > 1) { ?>
-		<div class="card-footer">
+		<footer class="card-footer">
 			<?= f::draw_pagination($num_pages) ?>
-		</div>
+		</footer>
 		<?php } ?>
 
-	</div>
+	</article>
 </div>
 
 <script>

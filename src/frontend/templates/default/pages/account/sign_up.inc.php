@@ -10,11 +10,11 @@
 			<div id="content">
 				{{notices}}
 
-				<section id="box-create-account" class="card" aria-label="<?= f::escape_attr(t('title_sign_up', 'Sign Up')) ?>">
+				<article id="box-create-account" class="card" aria-label="<?= f::escape_attr(t('title_sign_up', 'Sign Up')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_sign_up', 'Sign Up') ?></h1>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('customer_form', 'post', false, false, ['style' => 'max-width: 720px;', 'aria-label' => f::escape_attr(t('title_sign_up', 'Sign Up'))]) ?>
@@ -171,7 +171,7 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 
 			</div>
 		</div>

@@ -83,14 +83,14 @@
 
 ?>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<div class="card-title">
 				<?= $app_icon ?> <?= !empty($stock_transaction->data['id']) ? t('title_edit_stock_transaction', 'Edit Stock Transaction') : t('title_create_new_stock_transaction', 'Create New Stock Transaction') ?>
 			</div>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('form_stock_transaction', 'post') ?>
@@ -205,10 +205,8 @@
 			<?= f::form_button_predefined('cancel') ?>
 		</div>
 
-	</div>
+	</article>
 	<?= f::form_end() ?>
-
-</div>
 
 <datalist id="available-stock-items">
 	<?php foreach ($available_stock_items as $stock_item) { ?>

@@ -54,11 +54,11 @@
 	}
 
 ?>
-<div class="card card-app">
+<article class="card">
 	<div class="card-body">
 		<?= f::form_begin('connect_form', 'post') ?>
 			<?= f::form_input_hidden('access_token', true) ?>
 			<?= f::form_button('connect', t('title_connect', 'Connect')) ?>
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

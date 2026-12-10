@@ -25,10 +25,10 @@
 	}
 
 ?>
-<div class="card card-default">
-	<div class="card-header">
+<article class="card card-default">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('title_disconnect', 'Disconnect') ?></h2>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('disconnect_form', 'post') ?>
@@ -40,4 +40,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

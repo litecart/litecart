@@ -57,12 +57,12 @@
 
 
 ?>
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_reviews', 'Reviews') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/reviews_csv'), t('title_import_export_csv', 'Import/Export CSV')) ?>
@@ -142,11 +142,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$('.data-table input[name^="reviews["]').change(function() {

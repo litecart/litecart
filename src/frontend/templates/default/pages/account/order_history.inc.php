@@ -10,11 +10,11 @@
 			<div id="content">
 				{{notices}}
 
-				<section id="box-order-history" class="card" aria-label="<?= f::escape_attr(t('title_order_history', 'Order History')) ?>">
+				<article id="box-order-history" class="card" aria-label="<?= f::escape_attr(t('title_order_history', 'Order History')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h1 class="card-title"><?= t('title_order_history', 'Order History') ?></h1>
-					</div>
+					</header>
 
 					<table class="table data-table">
 						<caption class="hidden"><?= t('title_order_history', 'Order History') ?></caption>
@@ -48,11 +48,11 @@
 					</table>
 
 					<?php if ($pagination) { ?>
-					<div class="card-footer">
+					<footer class="card-footer">
 						{{pagination}}
-					</div>
+					</footer>
 					<?php } ?>
-				</section>
+				</article>
 		</div>
 	</div>
 </main>

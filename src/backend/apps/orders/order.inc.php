@@ -151,10 +151,10 @@ textarea[name="notes"]:focus {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<h1><?= t('title_order', 'Order') ?> #<?= (int)$order->data['id'] ?></h1>
-	</div>
+	</header>
 
 	<?= f::form_begin('order_form', 'post') ?>
 
@@ -211,7 +211,7 @@ textarea[name="notes"]:focus {
 
 						<div class="form-group">
 							<div class="form-label"><?= t('title_shipping_address', 'Shipping Address') ?></div>
-							<div class="detail"><?= nl2br(f::escape_html(f::format_address($order->data['customer']['shipping_address']))) ?></div>
+							<address class="detail"><?= nl2br(f::escape_html(f::format_address($order->data['customer']['shipping_address']))) ?></address>
 						</div>
 
 						<div class="form-group">
@@ -239,7 +239,7 @@ textarea[name="notes"]:focus {
 
 					<div class="form-group">
 						<div class="form-label"><?= t('title_billing_address', 'Billing Address') ?></div>
-						<div class="detail"><?= nl2br(f::escape_html(f::format_address($order->data['customer']))) ?></div>
+						<address class="detail"><?= nl2br(f::escape_html(f::format_address($order->data['customer']))) ?></address>
 					</div>
 
 					<div class="form-group">
@@ -293,12 +293,12 @@ textarea[name="notes"]:focus {
 			<?= f::form_button_predefined('cancel') ?>
 		</div>
 		<?= f::form_end() ?>
-</div>
+</article>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<h2><?= t('title_items', 'Items') ?></h2>
-	</div>
+	</header>
 
 	<table id="items" class="table data-table">
 		<thead>
@@ -379,4 +379,4 @@ textarea[name="notes"]:focus {
 			</div>
 		</div>
 	</div>
-</div>
+</article>

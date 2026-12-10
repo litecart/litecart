@@ -235,41 +235,39 @@ input[autocomplete="one-time-code"] {
 }
 </style>
 
-<section id="box-verify-identity">
-	<div class="card" style="margin: 0;">
-		<div class="card-header text-center">
-			<a href="<?= document::href_ilink('') ?>">
-				<img src="<?= document::href_rlink('storage://images/logotype.png') ?>" alt="<?= settings::get('store_name') ?>">
-			</a>
+<section id="box-verify-identity" class="card" style="margin: 0;">
+	<header class="card-header text-center">
+		<a href="<?= document::href_ilink('') ?>">
+			<img src="<?= document::href_rlink('storage://images/logotype.png') ?>" alt="<?= settings::get('store_name') ?>">
+		</a>
+	</header>
+
+	<?= f::form_begin('authentication_form', 'post') ?>
+		<?= f::form_input_hidden('redirect_url', true) ?>
+
+		<div class="card-body">
+
+			{{notices}}
+
+			<h1><?= t('title_two_factor_authentication', 'Two-Factor Authentication') ?></h1>
+
+			<label class="form-group">
+				<div class="form-label"><?= t('title_verification_code', 'Verification Code') ?><?= !empty(session::$data['security.customer']['verification']['type']) ? ' ('. t('label_otp_method_'. session::$data['security.customer']['verification']['type'], strtoupper(session::$data['security.customer']['verification']['type'])) .')' : '' ?></div>
+				<?= f::form_input_text('code', '', ['autocomplete' => 'one-time-code', 'inputmode' => 'numeric', 'maxlength' => '6', 'pattern' => '\d{6}']) ?>
+			</label>
+
+			<label class="form-group">
+				<?= f::form_button('verify', t('title_verify', 'Verify'), 'submit', ['class' => 'btn btn-default btn-block btn-lg']) ?>
+			</label>
+
+			<?php if (empty(security::$data['verification']['type']) || security::$data['verification']['type'] !== 'totp') { ?>
+			<label class="form-group text-center">
+				<?= f::form_button('resend', t('title_resend_code', 'Resend Code'), 'submit', ['class' => 'btn btn-default btn-sm']) ?>
+			</label>
+			<?php } ?>
 		</div>
 
-		<?= f::form_begin('authentication_form', 'post') ?>
-			<?= f::form_input_hidden('redirect_url', true) ?>
-
-			<div class="card-body">
-
-				{{notices}}
-
-				<h1><?= t('title_two_factor_authentication', 'Two-Factor Authentication') ?></h1>
-
-				<label class="form-group">
-					<div class="form-label"><?= t('title_verification_code', 'Verification Code') ?><?= !empty(session::$data['security.customer']['verification']['type']) ? ' ('. t('label_otp_method_'. session::$data['security.customer']['verification']['type'], strtoupper(session::$data['security.customer']['verification']['type'])) .')' : '' ?></div>
-					<?= f::form_input_text('code', '', ['autocomplete' => 'one-time-code', 'inputmode' => 'numeric', 'maxlength' => '6', 'pattern' => '\d{6}']) ?>
-				</label>
-
-				<label class="form-group">
-					<?= f::form_button('verify', t('title_verify', 'Verify'), 'submit', ['class' => 'btn btn-default btn-block btn-lg']) ?>
-				</label>
-
-				<?php if (empty(security::$data['verification']['type']) || security::$data['verification']['type'] !== 'totp') { ?>
-				<label class="form-group text-center">
-					<?= f::form_button('resend', t('title_resend_code', 'Resend Code'), 'submit', ['class' => 'btn btn-default btn-sm']) ?>
-				</label>
-				<?php } ?>
-			</div>
-
-		<?= f::form_end() ?>
-	</div>
+	<?= f::form_end() ?>
 </section>
 
 <script>

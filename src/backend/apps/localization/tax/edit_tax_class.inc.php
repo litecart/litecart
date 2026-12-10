@@ -73,12 +73,12 @@
 		}
 	}
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($tax_class->data['id']) ? t('title_edit_tax_class', 'Edit Tax Class') : t('title_create_new_tax_class', 'Create New Tax Class') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('tax_class_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -117,4 +117,4 @@
 		<?= f::form_end() ?>
 
 	</div>
-</div>
+</article>

@@ -241,12 +241,12 @@ textarea.warning {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($vmod->data['id']) ? t('title_edit_vmod', 'Edit vMod') : t('title_create_new_vmod', 'Create New vMod') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('vmod_form', 'post', false, true) ?>
 
@@ -268,7 +268,7 @@ textarea.warning {
 
 		<div class="card-body">
 			<div class="tab-contents">
-				<div id="tab-general" class="tab-content active">
+				<section id="tab-general" class="tab-content active">
 
 					<div class="grid">
 						<div class="col-md-6">
@@ -400,7 +400,7 @@ textarea.warning {
 					<div id="files" class="tab-contents">
 
 						<?php if (!empty($_POST['files'])) foreach (array_keys($_POST['files']) as $f) { ?>
-						<div id="tab-<?= $f ?>" class="tab-contents" data-tab-index="<?= $f ?>">
+						<section id="tab-<?= $f ?>" class="tab-content" data-tab-index="<?= $f ?>">
 
 							<div class="grid">
 								<div class="col-md-6">
@@ -511,13 +511,13 @@ textarea.warning {
 								</div>
 							</div>
 
-						</div>
+						</section>
 						<?php } ?>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-settings" class="tab-contents">
+				<section id="tab-settings" class="tab-content">
 
 					<h2><?= t('title_settings', 'Settings') ?></h2>
 
@@ -581,9 +581,9 @@ textarea.warning {
 						<?= f::form_button('add_setting', t('title_add_setting', 'Add Setting'), 'button', ['class' => 'btn btn-default'], 'add') ?>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-install" class="tab-contents">
+				<section id="tab-install" class="tab-content">
 
 					<div class="grid">
 						<div class="col-md-6">
@@ -626,7 +626,7 @@ textarea.warning {
 						<?= f::form_button('add_patch', t('title_add_patch', 'Add Patch'), 'button', ['class' => 'btn btn-default'], 'add') ?>
 					</div>
 
-				</div>
+				</section>
 			</div>
 
 			<div class="card-action">
@@ -636,7 +636,7 @@ textarea.warning {
 			</div>
 		</div>
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <div id="modal-uninstall" style="display: none;">
 	<?= f::form_begin('uninstall_form', 'post') ?>
@@ -656,7 +656,7 @@ textarea.warning {
 </div>
 
 <div id="new-tab-content-template" style="display: none;">
-	<div id="tab-new_tab_index" class="tab-contents">
+	<section id="tab-new_tab_index" class="tab-content">
 
 		<div class="grid">
 			<div class="col-md-6">
@@ -679,7 +679,7 @@ textarea.warning {
 			</div>
 		</div>
 
-	</div>
+	</section>
 </div>
 
 <div id="new-operation-template" style="display: none;">

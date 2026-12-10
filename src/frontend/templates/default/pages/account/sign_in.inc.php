@@ -11,11 +11,11 @@
 				{{notices}}
 
 				<div class="grid">
-				<section id="box-login" class="card col-md-6" style="margin-bottom: 0;" aria-label="<?= f::escape_attr(t('title_sign_in', 'Sign In')) ?>">
+				<article id="box-login" class="card col-md-6" style="margin-bottom: 0;" aria-label="<?= f::escape_attr(t('title_sign_in', 'Sign In')) ?>">
 
-					<div class="card-header">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_sign_in', 'Sign In') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<?= f::form_begin('sign_in_form', 'post', document::ilink('account/sign_in'), false, ['aria-label' => f::escape_attr(t('title_sign_in', 'Sign In'))]) ?>
@@ -48,12 +48,12 @@
 
 						<?= f::form_end() ?>
 					</div>
-				</section>
+				</article>
 
-				<section id="box-login-create" class="card col-md-6" style="margin-bottom: 0;" aria-label="<?= f::escape_attr(t('title_sign_up', 'Sign Up')) ?>">
-					<div class="card-header">
+				<article id="box-login-create" class="card col-md-6" style="margin-bottom: 0;" aria-label="<?= f::escape_attr(t('title_sign_up', 'Sign Up')) ?>">
+					<header class="card-header">
 						<h2 class="card-title"><?= t('title_sign_up', 'Sign Up') ?></h2>
-					</div>
+					</header>
 
 					<div class="card-body">
 						<ul>
@@ -68,7 +68,7 @@
 							<a class="btn btn-default" href="<?= document::href_ilink('account/sign_up') ?>"><?= t('title_sign_up', 'Sign Up') ?></a>
 						</div>
 					</div>
-				</section>
+				</article>
 			</div>
 		</div>
 	</div>

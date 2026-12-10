@@ -90,12 +90,12 @@
 	array_unshift($type_options, ['', '-- '. t('title_all', 'All') .' --']);
 
 ?>
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_event_logs', 'Event Logs') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('search_form', 'get') ?>
 		<div class="card-filter">
@@ -207,11 +207,11 @@
 	<?= f::form_end() ?>
 
 	<?php if ($num_pages > 1) { ?>
-	<div class="card-footer">
+	<footer class="card-footer">
 		<?= f::draw_pagination($num_pages) ?>
-	</div>
+	</footer>
 	<?php } ?>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

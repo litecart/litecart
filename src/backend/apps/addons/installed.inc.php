@@ -186,12 +186,12 @@
 
 ?>
 
-<div class="card card-app">
-	<div class="card-header">
+<div class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_installed_addons', 'Installed Add-ons') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__ . '/edit_addon'), t('title_create_new_addon', 'Create New Add-on'), '', 'create') ?>

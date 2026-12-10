@@ -355,12 +355,12 @@
 	);
 
 ?>
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_auto_translate', 'Auto Translate') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<div style="width: 100%; max-width: 480px;">
@@ -395,4 +395,4 @@
 			<?= f::form_end() ?>
 		</div>
 	</div>
-</div>
+</article>

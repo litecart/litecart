@@ -1,7 +1,7 @@
-<section id="reviews" class="card" aria-label="<?= f::escape_attr(t('title_reviews', 'Reviews')) ?>">
+<article id="reviews" class="card" aria-label="<?= f::escape_attr(t('title_reviews', 'Reviews')) ?>">
   <a name="reviews"></a>
 
-  <div class="card-header">
+  <header class="card-header">
     <div class="card-title">
       <?= t('title_reviews', 'Reviews') ?>
     </div>
@@ -14,7 +14,7 @@
       <span class="review-count"><?= f::escape_html(strtr(t('text_review_count', '{count} reviews'), ['{count}' => (int)$num_reviews])) ?></span>
     </div>
     <?php } ?>
-  </div>
+  </header>
 
   <div class="card-body">
     <div class="notices" role="status" aria-live="polite"></div>
@@ -192,4 +192,4 @@
       </div>
     </div>
   </div>
-</section>
+</article>

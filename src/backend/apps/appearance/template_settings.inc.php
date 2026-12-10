@@ -115,12 +115,12 @@
 	}
 ?>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_template_settings', 'Template Settings') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('template_settings_form', 'post') ?>
 
@@ -152,4 +152,4 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>

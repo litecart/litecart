@@ -47,7 +47,7 @@ h2 {
 
 				<div class="col-md-8">
 
-					<section id="customer-details" class="card" aria-label="<?= f::escape_attr(t('title_customer_details', 'Customer Details')) ?>">
+					<article id="customer-details" class="card" aria-label="<?= f::escape_attr(t('title_customer_details', 'Customer Details')) ?>">
 
 						<div class="card-body">
 
@@ -59,9 +59,9 @@ h2 {
 
 									<div class="form-group">
 										<div class="form-label"><?= t('title_address', 'Address') ?></div>
-										<div class="form-details" style="min-height: 120px;" aria-label="<?= f::escape_attr(t('title_billing_address', 'Billing Address')) ?>">
+										<address class="form-details" style="min-height: 120px;" aria-label="<?= f::escape_attr(t('title_billing_address', 'Billing Address')) ?>">
 											<?= nl2br(f::escape_html(f::format_address($customer))) ?>
-										</div>
+										</address>
 									</div>
 
 									<div class="form-group">
@@ -81,9 +81,9 @@ h2 {
 									<?php if (!empty($customer['different_shipping_address'])) { ?>
 									<div class="form-group">
 										<div class="form-label"><?= t('title_address', 'Address') ?></div>
-										<div class="form-details" style="min-height: 120px;" aria-label="<?= f::escape_attr(t('title_shipping_address', 'Shipping Address')) ?>">
+										<address class="form-details" style="min-height: 120px;" aria-label="<?= f::escape_attr(t('title_shipping_address', 'Shipping Address')) ?>">
 											<?= nl2br(f::escape_html(f::format_address($customer['shipping_address']))) ?>
-										</div>
+										</address>
 									</div>
 
 									<div class="form-group">
@@ -111,16 +111,16 @@ h2 {
 								</a>
 							</div>
 						</div>
-					</section>
+					</article>
 
 					<?php if (!empty($shipping_options)) { ?>
-					<section id="shipping-options" class="card" aria-label="<?= f::escape_attr(t('text_how_would_you_like_to_receive_items', 'How would you like to receive your items?')) ?>">
+					<article id="shipping-options" class="card" aria-label="<?= f::escape_attr(t('text_how_would_you_like_to_receive_items', 'How would you like to receive your items?')) ?>">
 
-						<div class="card-header">
+						<header class="card-header">
 							<h2 class="card-title">
 								<?= t('text_how_would_you_like_to_receive_items', 'How would you like to receive your items?') ?>
 							</h2>
-						</div>
+						</header>
 
 						<div class="card-body">
 
@@ -157,17 +157,17 @@ h2 {
 
 							</div>
 						</div>
-					</section>
+					</article>
 					<?php } ?>
 
 					<?php if (!empty($payment_options)) { ?>
-					<section id="payment-options" class="card" aria-label="<?= f::escape_attr(t('text_how_would_you_like_to_pay', 'How would you like to pay?')) ?>">
+					<article id="payment-options" class="card" aria-label="<?= f::escape_attr(t('text_how_would_you_like_to_pay', 'How would you like to pay?')) ?>">
 
-						<div class="card-header">
+						<header class="card-header">
 							<h2 class="card-title">
 								<?= t('text_how_would_you_like_to_pay', 'How would you like to pay?') ?>
 							</h2>
-						</div>
+						</header>
 
 						<div class="card-body">
 
@@ -201,7 +201,7 @@ h2 {
 
 							</div>
 						</div>
-					</section>
+					</article>
 					<?php } ?>
 
 				</div>
@@ -209,11 +209,11 @@ h2 {
 				<div class="col-md-4">
 
 					<div class="sticky-top">
-						<section id="order-summary" class="card" aria-label="<?= f::escape_attr(t('title_order_summary', 'Order Summary')) ?>">
+						<article id="order-summary" class="card" aria-label="<?= f::escape_attr(t('title_order_summary', 'Order Summary')) ?>">
 
-							<div class="card-header">
+							<header class="card-header">
 								<h2 class="card-title"><?= t('title_order_summary', 'Order Summary') ?></h2>
-							</div>
+							</header>
 
 							<div class="card-body">
 
@@ -296,7 +296,7 @@ h2 {
 								</div>
 							</div>
 
-						</section>
+						</article>
 					</div>
 
 				</div>

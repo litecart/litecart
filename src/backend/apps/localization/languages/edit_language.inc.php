@@ -357,12 +357,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($language->data['id']) ? t('title_edit_language', 'Edit Language') : t('title_create_new_language', 'Create New Language') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('language_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -531,7 +531,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <datalist id="available-languages"></datalist>
 

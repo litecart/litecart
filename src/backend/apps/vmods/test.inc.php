@@ -118,12 +118,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_test_vmod', 'Test vMod') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<h2><?= f::escape_html($vmod['name']) ?></h2>
@@ -157,4 +157,4 @@
 			<?php } ?>
 		</tbody>
 	</table>
-</div>
+</article>

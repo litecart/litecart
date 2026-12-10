@@ -1,8 +1,8 @@
-<section id="box-favorites" class="card" aria-label="<?= f::escape_attr(t('text_dont_forget_favorites', 'Don\'t forget your favorites')) ?>">
+<article id="box-favorites" class="card" aria-label="<?= f::escape_attr(t('text_dont_forget_favorites', 'Don\'t forget your favorites')) ?>">
 
-	<div class="card-header">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('text_dont_forget_favorites', 'Don\'t forget your favorites') ?></h2>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<ul class="listing products mini-columns" role="list">
@@ -10,4 +10,4 @@
 		</ul>
 	</div>
 
-</section>
+</article>

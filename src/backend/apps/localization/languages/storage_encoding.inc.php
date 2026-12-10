@@ -126,12 +126,12 @@
 	$num_rows = count($tables);
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_storage_encoding', 'Storage Encoding') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('mysql_collation_form', 'post') ?>
 		<table class="table data-table">
@@ -189,4 +189,4 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>

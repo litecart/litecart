@@ -65,12 +65,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_template', 'Template') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('template_form', 'post', null, false, ['style' => 'max-width: 320px;']) ?>
@@ -90,4 +90,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

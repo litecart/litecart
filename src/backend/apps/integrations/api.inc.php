@@ -18,13 +18,13 @@ $api_base = (string)new type_url(WS_DIR_APP .'api');
 	];
 
 ?>
-<div class="card">
+<article class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_integrations', 'Integrations') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -108,4 +108,4 @@ $api_base = (string)new type_url(WS_DIR_APP .'api');
 		</p>
 
 	</div>
-</div>
+</article>

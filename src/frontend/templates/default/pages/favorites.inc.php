@@ -1,8 +1,8 @@
 <main id="main" class="container">
-	<div class="card" aria-label="<?= f::escape_attr(t('title_favorites', 'Favorites')) ?>">
-		<div class="card-header">
+	<article class="card" aria-label="<?= f::escape_attr(t('title_favorites', 'Favorites')) ?>">
+		<header class="card-header">
 			<h1 class="card-title"><?= t('title_favorites', 'Favorites') ?></h1>
-		</div>
+		</header>
 		<div class="card-body">
 
 			<?php if (empty($products)) { ?>
@@ -18,5 +18,5 @@
 			<?php } ?>
 
 		</div>
-	</div>
+	</article>
 </main>

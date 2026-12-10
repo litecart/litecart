@@ -89,12 +89,12 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($request->data['id']) ? t('title_edit_request', 'Edit Request') : t('title_create_new_request', 'Create New Request') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('request_form', 'post', false, false, ['autocomplete' => 'off', 'style' => 'max-width: 720px;']) ?>
@@ -174,4 +174,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

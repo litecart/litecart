@@ -29,12 +29,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?php echo $app_icon; ?> <?php echo t('title_edit_robots_txt', 'Edit robots.txt'); ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -57,4 +57,4 @@
 
 		<?php echo f::form_end(); ?>
 	</div>
-</div>
+</article>

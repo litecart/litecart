@@ -2,7 +2,7 @@
 	<div id="content">
 		{{notices}}
 
-		<section id="box-brands" class="card" aria-label="<?= f::escape_attr(t('title_brands', 'Brands')) ?>">
+		<article id="box-brands" class="card" aria-label="<?= f::escape_attr(t('title_brands', 'Brands')) ?>">
 
 			<div class="card-header">
 				<h1 class="card-title"><?= t('title_brands', 'Brands') ?></h1>
@@ -22,6 +22,6 @@
 
 				</ul>
 			</div>
-		</section>
+		</article>
 	</div>
 </main>

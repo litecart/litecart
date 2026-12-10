@@ -230,12 +230,12 @@ input[autocomplete="one-time-code"] {
 </style>
 
 <section id="box-verify-identity">
-	<div class="card" style="margin: 0;">
-		<div class="card-header text-center">
+	<article class="card" style="margin: 0;">
+		<header class="card-header text-center">
 			<a href="<?= document::href_ilink('') ?>">
 				<img src="<?= document::href_rlink('storage://images/logotype.png') ?>" alt="<?= settings::get('store_name') ?>">
 			</a>
-		</div>
+		</header>
 
 		<?= f::form_begin('authentication_form', 'post') ?>
 			<?= f::form_input_hidden('redirect_url', true) ?>
@@ -263,7 +263,7 @@ input[autocomplete="one-time-code"] {
 			</div>
 
 		<?= f::form_end() ?>
-	</div>
+	</article>
 </section>
 
 <script>

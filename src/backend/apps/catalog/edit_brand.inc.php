@@ -99,11 +99,11 @@
 ?>
 
 <div class="card">
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($brand->data['id']) ? t('title_edit_brand', 'Edit Brand') :  t('title_create_new_brand', 'Create New Brand') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('brand_form', 'post', false, true, ['style' => 'max-width: 720px;']) ?>
@@ -175,8 +175,8 @@
 
 			<div class="tab-contents">
 
-					<?php foreach (array_keys(language::$languages) as $language_code) { ?>
-					<div id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' selected'; ?>">
+				<?php foreach (array_keys(language::$languages) as $language_code) { ?>
+				<section id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' selected'; ?>">
 
 					<label class="form-group">
 						<div class="form-label"><?= t('title_h1_title', 'H1 Title') ?></div>
@@ -213,7 +213,7 @@
 							</label>
 						</div>
 					</div>
-				</nav>
+				</section>
 				<?php } ?>
 			</div>
 

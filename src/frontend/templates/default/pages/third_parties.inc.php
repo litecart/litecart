@@ -49,11 +49,11 @@
 <main id="content" class="container">
 	{{notices}}
 
-	<section id="box-third-parties" class="box card" aria-label="<?= f::escape_attr(t('title_thrid_parties_and_data_collecting', 'Third Parties and Data Collecting')) ?>">
+	<article id="box-third-parties" class="box card" aria-label="<?= f::escape_attr(t('title_thrid_parties_and_data_collecting', 'Third Parties and Data Collecting')) ?>">
 
-		<div class="card-header">
+		<header class="card-header">
 			<h1><?= t('title_thrid_parties_and_data_collecting', 'Third Parties and Data Collecting') ?></h1>
-		</div>
+		</header>
 
 		<div class="card-body">
 			<button name="privacy_settings" class="btn btn-default" type="button" aria-expanded="false">
@@ -118,7 +118,7 @@
 			<?php } ?>
 		</div>
 
-	</section>
+	</article>
 </main>
 
 <script>

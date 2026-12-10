@@ -64,12 +64,12 @@ pre {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_view_modification', 'View Modification') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -110,4 +110,4 @@ pre {
 			<?php } ?>
 		</ul>
 	</div>
-</div>
+</article>

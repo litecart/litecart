@@ -141,27 +141,27 @@
 <div id="widget-graphs" class="widget">
 	<div class="grid">
 		<div class="col-md-8">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title"><?= t('title_monthly_sales', 'Monthly Sales') ?></div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div id="chart-sales-monthly" style="width: 100%; height: 250px;" title="<?= f::escape_html(t('title_monthly_sales', 'Monthly Sales')) ?>"></div>
 				</div>
-			</div>
+			</article>
 		</div>
 
 		<div class="col-md-4">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title"><?= t('title_daily_sales', 'Daily Sales') ?></div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div id="chart-sales-daily" style="width: 100%; height: 250px" title="<?= f::escape_html(t('title_daily_sales', 'Daily Sales')) ?>"></div>
 				</div>
-			</div>
+			</article>
 		</div>
 	</div>
 </div>

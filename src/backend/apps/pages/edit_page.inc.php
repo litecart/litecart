@@ -88,12 +88,12 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($page->data['id']) ? t('title_edit_page', 'Edit Page') : t('title_create_new_page', 'Create New Page') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('pages_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -133,7 +133,7 @@
 
 			<div class="tab-contents">
 				<?php foreach (array_keys(language::$languages) as $language_code) { ?>
-				<div id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
+				<section id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
 					<label class="form-group">
 						<div class="form-label"><?= t('title_title', 'Title') ?></div>
 						<?= f::form_regional_text('title['. $language_code .']', $language_code, true, '') ?>
@@ -153,7 +153,7 @@
 						<div class="form-label"><?= t('title_meta_description', 'Meta Description') ?></div>
 						<?= f::form_regional_text('meta_description['. $language_code .']', $language_code, true) ?>
 					</label>
-				</div>
+				</section>
 				<?php } ?>
 			</div>
 
@@ -165,7 +165,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 	$('input[name^="title"]').on('input', function(e) {

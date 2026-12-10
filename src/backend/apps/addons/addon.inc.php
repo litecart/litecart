@@ -81,12 +81,12 @@ pre {
 }
 </style>
 
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_addon', 'Add-On') ?>: <?= f::escape_html($addon->data['name']) ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -258,5 +258,4 @@ pre {
 			</div>
 
 		<?= f::form_end() ?>
-	</div>
-</div>
+	</article>

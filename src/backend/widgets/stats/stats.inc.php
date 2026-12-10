@@ -81,12 +81,12 @@
 ?>
 <div id="stats" class="widget">
 
-	<div class="card">
-		<div class="card-header">
+	<article class="card">
+		<header class="card-header">
 			<div class="card-title">
 				<?= t('title_statistics', 'Statistics') ?>
 			</div>
-		</div>
+		</header>
 
 		<div class="card-body table-responsive">
 
@@ -142,5 +142,5 @@
 				</div>
 			</div>
 		</div>
-	</div>
+	</article>
 </div>

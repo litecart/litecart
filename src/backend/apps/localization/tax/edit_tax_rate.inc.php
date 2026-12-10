@@ -109,12 +109,12 @@
 		}
 	}
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($tax_rate->data['id']) ? t('title_edit_tax_rate', 'Edit Tax Rate') : t('title_create_new_tax_rate', 'Create New Tax Rate') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('tax_rate_form', 'post', false, false, ['style' => 'max-width: 720px;']) ?>
@@ -204,4 +204,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>

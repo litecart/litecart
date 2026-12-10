@@ -114,12 +114,12 @@
 	// Number of Rows
 	$num_rows = count($modules);
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= $title ?>
 		</div>
-	</div>
+	</header>
 
 	<?php if ($type == 'job') { ?>
 	<div class="card-action">
@@ -218,7 +218,7 @@
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('#cron-example').on('click', function() {

@@ -130,12 +130,12 @@
 	];
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($category->data['id']) ? t('title_edit_category', 'Edit Category') .': '. $category->data['name'][language::$selected['code']] : t('title_create_new_category', 'Create New Category') ?>
 		</div>
-	</div>
+	</header>
 
 	<nav class="tabs">
 		<a class="tab-item active" data-toggle="tab" href="#tab-general"><?= t('title_general', 'General') ?></a>
@@ -231,7 +231,7 @@
 					</div>
 				</div>
 
-				<div id="tab-information" class="tab-contents" style="max-width: 720px;">
+				<section id="tab-information" class="tab-content" style="max-width: 720px;">
 
 					<?php if (count($language_codes) > 1) { ?>
 					<nav class="tabs">
@@ -246,7 +246,7 @@
 					<div class="tab-contents">
 
 						<?php foreach ($language_codes as $language_code) { ?>
-						<div id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
+						<section id="<?= $language_code ?>" class="tab-content<?php if ($language_code == language::$selected['code']) echo ' active'; ?>">
 
 							<label class="form-group">
 								<div class="form-label"><?= t('title_name', 'Name') ?></div>
@@ -288,13 +288,13 @@
 								</div>
 							</div>
 
-						</div>
+						</section>
 						<?php } ?>
 
 					</div>
-				</div>
+				</section>
 
-				<div id="tab-filters" class="tab-contents" style="max-width: 720px;">
+				<section id="tab-filters" class="tab-content" style="max-width: 720px;">
 
 					<table class="table data-table" style="margin: 0;">
 						<thead>
@@ -340,7 +340,7 @@
 						</tfoot>
 					</table>
 
-				</div>
+				</section>
 			</div>
 
 			<div class="card-action">
@@ -351,7 +351,7 @@
 
 		<?= f::form_end() ?>
 	</div>
-</div>
+</article>
 
 <script>
 

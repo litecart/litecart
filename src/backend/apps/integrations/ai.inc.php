@@ -154,13 +154,13 @@
 	$resources = [];
 
 ?>
-<div class="card">
+<article class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_integrations', 'Integrations') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -302,5 +302,4 @@
 
 	</div>
 
-	</div>
-</div>
+	</article>

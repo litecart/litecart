@@ -41,12 +41,12 @@
 
 ?>
 
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_licenses', 'Licenses') ?> / <?= t('title_purchased_addons', 'Purchased Add-ons') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('vmod_form', 'post', '', true) ?>
 
@@ -93,7 +93,7 @@
 		</table>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

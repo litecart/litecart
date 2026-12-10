@@ -4,7 +4,7 @@
 	<div class="grid">
 
 		<div class="col-md-8">
-			<section id="box-contact-us" class="card" aria-label="<?= f::escape_attr(t('title_contact_us', 'Contact Us')) ?>">
+			<article id="box-contact-us" class="card" aria-label="<?= f::escape_attr(t('title_contact_us', 'Contact Us')) ?>">
 				<div class="card-body">
 
 					<h1><?= t('title_contact_us', 'Contact Us') ?></h1>
@@ -60,21 +60,21 @@
 
 					<?= f::form_end() ?>
 				</div>
-			</section>
+			</article>
 		</div>
 
 		<div class="col-md-4">
 			<article class="card" aria-label="<?= f::escape_attr(t('title_contact_details', 'Contact Details')) ?>">
 
-				<div class="card-header">
+				<header class="card-header">
 					<h2 class="card-title"><?= t('title_contact_details', 'Contact Details') ?></h2>
-				</div>
+				</header>
 
 				<div class="card-body">
 
-					<div class="address">
+					<address class="address">
 						<?= nl2br(f::escape_html(settings::get('store_postal_address'))) ?>
-					</div>
+					</address>
 
 					<?php if (settings::get('store_phone')) { ?>
 					<div class="phone">

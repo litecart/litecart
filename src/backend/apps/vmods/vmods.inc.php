@@ -183,11 +183,11 @@
 ?>
 
 <div class="card">
-	<div class="card-header">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_vmods', 'vMods') ?>™
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink('settings/advanced', ['action' => 'edit', 'key' => 'cache_clear']), t('title_clear_cache', 'Clear Cache'), '', 'icon-square-out') ?>

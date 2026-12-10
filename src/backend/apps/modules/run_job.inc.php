@@ -30,16 +30,16 @@
 	}
 
 ?>
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_run_job', 'Run Job') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<div class="form-code">
 			<pre><?= f::escape_html($log) ?></pre>
 		</div>
 	</div>
-</div>
+</article>

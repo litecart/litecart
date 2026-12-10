@@ -87,61 +87,61 @@
 	<div class="row">
 
 		<div class="col">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title">
 						<?= t('title_users_online', 'Users Online') ?>
 					</div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div class="text-xxl">
 						<?= f::draw_fonticon('icon-circle', 'style="color: #62d100; font-size: .5em;"') ?> <?= f::format_number($stats['users_online']) ?>
 					</div>
 				</div>
-			</div>
+			</article>
 		</div>
 
 		<div class="col">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title">
 						<?= t('title_orders_today', 'Orders Today') ?>
 					</div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div class="text-xxl">
 						<?= f::draw_fonticon('icon-orders', 'style="color: #8fc329;"') ?> <?= (int)$stats['num_orders_today'] ?>
 					</div>
 				</div>
-			</div>
+			</article>
 		</div>
 
 		<div class="col">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title">
 						<?= t('title_sales_today', 'Sales Today') ?>
 					</div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div class="text-xxl">
 						<?= f::draw_fonticon('icon-money-coins', 'style="color: #d9b600;"') ?> <?= currency::format($stats['sales_today'], false, settings::get('store_currency_code')) ?>
 					</div>
 				</div>
-			</div>
+			</article>
 		</div>
 
 
 		<div class="col">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title">
 						<?= t('title_last_year_comparison', 'Last Year Comparison') ?>
 					</div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div class="text-xxl">
@@ -152,16 +152,16 @@
 						<?php } ?>
 					</div>
 				</div>
-			</div>
+			</article>
 		</div>
 
 		<div class="col">
-			<div class="card">
-				<div class="card-header">
+			<article class="card">
+				<header class="card-header">
 					<div class="card-title">
 						<?= t('title_14_days_trend', '14 Days Trend') ?>
 					</div>
-				</div>
+				</header>
 
 				<div class="card-body">
 					<div class="text-xxl">
@@ -172,7 +172,7 @@
 						<?php } ?>
 					</div>
 				</div>
-			</div>
+			</article>
 	</div>
 
 </div>

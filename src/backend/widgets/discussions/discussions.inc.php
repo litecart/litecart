@@ -71,8 +71,8 @@
 }
 </style>
 
-<div id="widget-discussions" class="widget card">
-	<div class="card-header">
+<article id="widget-discussions" class="widget card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= t('title_most_recent_forum_topics', 'Most Recent Forum Topics') ?>
 		</div>
@@ -97,4 +97,4 @@
 			<?php } ?>
 		</div>
 	</div>
-</div>
+</article>

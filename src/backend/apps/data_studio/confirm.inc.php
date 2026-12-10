@@ -234,12 +234,12 @@ table td {
 		</a>
 	</nav>
 
-	<div class="card">
-		<div class="card-header">
+	<article class="card">
+		<header class="card-header">
 			<div class="card-title">
 				<?= $app_icon ?> <?= t('title_import_data', 'Import Data') ?>
 			</div>
-		</div>
+		</header>
 
 		<?= f::form_begin('import_form', 'post') ?>
 
@@ -317,7 +317,7 @@ table td {
 			</div>
 
 		<?= f::form_end() ?>
-	</div>
+	</article>
 </div>
 
 <script>

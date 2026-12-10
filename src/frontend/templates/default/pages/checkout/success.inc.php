@@ -2,11 +2,11 @@
 	<div id="content">
 		{{notices}}
 
-		<section id="box-order-success" class="card" data-id="<?= $order['id'] ?>" data-total="<?= currency::format_raw($order['total'], $order['currency_code']) ?>" data-total-tax="<?= currency::format_raw($order['total_tax'], $order['currency_code']) ?>" data-currency-code="<?= $order['currency_code'] ?>" data-transaction-id="<?= $order['payment_transaction_id'] ?>" aria-label="<?= f::escape_attr(t('title_order_completed', 'Your order was completed successfully!')) ?>">
+		<article id="box-order-success" class="card" data-id="<?= $order['id'] ?>" data-total="<?= currency::format_raw($order['total'], $order['currency_code']) ?>" data-total-tax="<?= currency::format_raw($order['total_tax'], $order['currency_code']) ?>" data-currency-code="<?= $order['currency_code'] ?>" data-transaction-id="<?= $order['payment_transaction_id'] ?>" aria-label="<?= f::escape_attr(t('title_order_completed', 'Your order was completed successfully!')) ?>">
 
-			<div class="card-header">
+			<header class="card-header">
 				<h1 class="card-title"><?= strtr(t('title_order_completed', 'Your order #{order_id} was completed successfully!'), ['{order_id}' => $order['id']]) ?></h1>
-			</div>
+			</header>
 
 			<div class="card-body">
 				<p><?= t('description_order_completed', 'Thank you for your purchase. An order confirmation email has been sent. We will process your order shortly.') ?></p>
@@ -27,6 +27,6 @@
 					<a href="{{printable_link|escape}}" target="_blank" rel="noopener noreferrer"><?= t('description_click_printable_copy', 'Click here for a printable copy') ?></a>
 				</p>
 			</div>
-		</section>
+		</article>
 	</div>
 </main>

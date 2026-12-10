@@ -150,12 +150,12 @@ h2 {
 }
 </style>
 
-<div class="card card-app">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_marketplace', 'Marketplace') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-body">
 
@@ -257,7 +257,7 @@ h2 {
 			<?php } ?>
 		</div>
 	</div>
-</div>
+</article>
 
 <script>
 	$('select[name="category"]').on('change', function() {

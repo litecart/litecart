@@ -378,12 +378,12 @@ table .icon-folder-open {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= t('title_catalog', 'Catalog') ?>
 		</div>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<ul class="list-inline">
@@ -685,7 +685,7 @@ table .icon-folder-open {
 		</div>
 
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <script>
 	$('.data-table :checkbox').on('change', function() {

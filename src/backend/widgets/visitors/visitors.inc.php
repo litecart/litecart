@@ -64,10 +64,10 @@
 </style>
 
 <div class="widget">
-	<div class="card">
-		<div class="card-header">
+	<article class="card">
+		<header class="card-header">
 			<h2 class="card-title"><?= t('title_visitors', 'Visitors') ?></h2>
-		</div>
+		</header>
 
 		<div class="card-body">
 			<div id="chart-visits" style="width: 100%; height: 200px;" title="<?= f::escape_html(t('title_visits', 'Visits')) ?>"></div>
@@ -131,7 +131,7 @@
 				</tbody>
 			</table>
 		</div>
-	</div>
+	</article>
 </div>
 
 <script>

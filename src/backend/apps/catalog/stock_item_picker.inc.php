@@ -11,13 +11,13 @@
 }
 </style>
 
-<div id="stock-item-picker" class="card">
+<article id="stock-item-picker" class="card">
 
-	<div class="card-header">
+	<header class="card-header">
 		<h2 class="card-title">
 			<?= t('title_stock_items', 'Stock Items') ?>
 		</h2>
-	</div>
+	</header>
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/edit_stock_item', [], ['js_callback']), t('title_create_new_stock_item', 'Create New Stock Item'), ['class' => 'btn btn-default', 'data-toggle' => 'lightbox', 'data-seamless' => 'true', 'data-width' => '980px'], 'add') ?>
@@ -51,7 +51,7 @@
 	<div class="card-body">
 	</div>
 
-</div>
+</article>
 
 <script>
 	var xhr_stock_item_picker = null;

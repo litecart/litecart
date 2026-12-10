@@ -1,7 +1,7 @@
-<section id="box-account-sign-in" class="card" aria-label="<?= f::escape_attr(t('title_sign_in', 'Sign In')) ?>">
-	<div class="card-header">
+<article id="box-account-sign-in" class="card" aria-label="<?= f::escape_attr(t('title_sign_in', 'Sign In')) ?>">
+	<header class="card-header">
 		<h2 class="card-title"><?= t('title_sign_in', 'Sign In') ?></h2>
-	</div>
+	</header>
 
 	<div class="card-body">
 		<?= f::form_begin('sign_in_form', 'post', document::ilink('account/sign_in'), false, ['aria-label' => f::escape_attr(t('title_sign_in', 'Sign In'))]) ?>
@@ -31,4 +31,4 @@
 
 		<?= f::form_end() ?>
 	</div>
-</section>
+</article>
