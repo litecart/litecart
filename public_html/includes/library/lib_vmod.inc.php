@@ -620,7 +620,7 @@
       }
 
       if (empty($dom->getElementsByTagName('id')->item(0))) {
-        throw new Exception("File is missing the id element");
+        throw new Exception("File is missing the id element -- ". pathinfo($file, PATHINFO_FILENAME));
       }
 
       $mod = [
