@@ -40,7 +40,7 @@
     left join ". DB_TABLE_PREFIX ."attribute_groups ag on (ag.id = cf.attribute_group_id)
     left join ". DB_TABLE_PREFIX ."attribute_groups_info agi on (agi.group_id = cf.attribute_group_id and agi.language_code = '". database::input(language::$selected['code']) ."')
     where category_id = ". (int)$_GET['category_id'] ."
-    order by priority;"
+    order by cf.priority;"
   );
 
   while ($group = database::fetch($category_filters_query)) {
