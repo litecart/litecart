@@ -202,6 +202,17 @@
 			self::add_head_tags([
 				'<script nonce="'. security::$data['nonce'] .'">window._env='. f::format_json(self::$jsenv, false) .'</script>',
 			]);
+
+			// Custom CSS overrides
+			$custom_css_file = match(route::$selected['endpoint'] ?? null) {
+				'backend' => WS_DIR_APP . 'backend/template/css/custom.css',
+				'frontend' => WS_DIR_APP . 'frontend/templates/'.settings::get('template').'/css/custom.css',
+				default => WS_DIR_APP . 'frontend/templates/'.settings::get('template').'/css/custom.css',
+			};
+
+			if (is_file($custom_css_file)) {
+				self::load_style($custom_css_file);
+			}
 		}
 
 		## Node specific methods
