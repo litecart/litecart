@@ -44,7 +44,7 @@
   --offcanvas-text-color: var(--navigation-text-color);
   /* Defaults */
   --default-background-color: #edeff3;
-  --default-border-color: #efeff9;
+  --default-border-color: #e8e9eb;
   --default-line-height: 1.3333;
   --default-text-font: 'Asap', Arial, 'Helvetica Neue', Helvetica, sans-serif;
   --default-text-color: #222;
@@ -92,7 +92,7 @@
   --danger-notice-text-color: #fff;
   --danger-notice-border-color: #d9534f;
   /* Breadcrumbs */
-  --breadcrumbs-background-color: #ededf1;
+  --breadcrumbs-background-color: #efeff2;
   --breadcrumbs-text-color: #555;
   --breadcrumbs-border-color: transparent;
   /* Cards */
@@ -157,13 +157,13 @@
 }
 @media (min-width: 992px) {
   :root {
-    --gutter-x: 1.5rem;
-    --gutter-y: 1.5rem;
+    --gutter-x: 1.25rem;
+    --gutter-y: 1.25rem;
   }
 }
 @media (min-width: 1200px) {
   :root {
-    --gutter-x: 2rem;
-    --gutter-y: 2rem;
+    --gutter-x: 1.5rem;
+    --gutter-y: 1.5rem;
   }
 }

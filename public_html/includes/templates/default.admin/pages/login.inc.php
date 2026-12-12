@@ -26,8 +26,8 @@ html.dark-mode body {
 #box-login {
   width: 360px;
   margin: auto;
-  border-radius: 0px 25px 0px 25px;
-  box-shadow: 0px 0px 60px rgba(0,0,0,0.25);
+  border-radius: var(--border-radius);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, .1);
 }
 #box-login .card-header a {
   display: block;
@@ -38,8 +38,8 @@ html.dark-mode body {
   max-height: 100px;
 }
 #box-login .card-footer {
-  border-end-start-radius: 2em;
-  border-end-end-radius: 0;
+  border-end-start-radius: var(--border-radius);
+  border-end-end-radius: var(--border-radius);
 }
 
 @keyframes bounce-in {

@@ -219,6 +219,18 @@ h4 {
   margin: 0;
   margin-bottom: 1rem;
 }
+h1 {
+  font-size: 1.75rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.25rem;
+}
+h4 {
+  font-size: 1.15rem;
+}
 a:link,
 a:visited {
   color: var(--link-text-color);
@@ -377,7 +389,6 @@ ul.breadcrumb li a {
   background: var(--card-background-color);
   border: 1px solid var(--card-border-color);
   border-radius: var(--border-radius);
-  box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.1);
   color: var(--card-text-color);
 }
 .card .card-header,
@@ -400,16 +411,16 @@ ul.breadcrumb li a {
 .card .card-header .card-title {
   margin: 0;
   font-weight: bold;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 @media (min-width: 768px) {
   .card .card-header .card-title {
-    font-size: 1.33rem;
+    font-size: 1.25rem;
   }
 }
 @media (min-width: 992px) {
   .card .card-header .card-title {
-    font-size: 1.5rem;
+    font-size: 1.33rem;
   }
 }
 .card .card-body {
