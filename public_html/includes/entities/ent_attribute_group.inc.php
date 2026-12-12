@@ -250,6 +250,14 @@
 
       if (empty($this->data['id'])) return;
 
+    // Check category filters for attribute
+      $categories_filters_query = database::query(
+        "select id from ". DB_TABLE_PREFIX ."categories_filters
+        where attribute_group_id = ". (int)$this->data['id'] .";"
+      );
+
+      if (database::num_rows($categories_filters_query)) throw new Exception('Cannot delete group linked to category filters');
+
     // Check products for attribute
       $products_attributes_query = database::query(
         "select id from ". DB_TABLE_PREFIX ."products_attributes
