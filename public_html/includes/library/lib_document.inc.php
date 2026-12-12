@@ -112,6 +112,12 @@
 
     public static function prepare_output() {
 
+  // Custom CSS overrides
+    $custom_css_file = FS_DIR_TEMPLATE . 'css/custom.css';
+    if (is_file($custom_css_file)) {
+      self::$snippets['head_tags'][] = '<link rel="stylesheet" href="'. self::href_rlink($custom_css_file) .'">';
+    }
+
     // Schema
       if (!empty(self::$schema)) {
         self::$snippets['head_tags']['schema_json'] = implode(PHP_EOL, [
