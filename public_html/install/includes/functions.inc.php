@@ -102,7 +102,13 @@
             foreach ($operations as $operation) {
 
               if (!empty($operation['regex'])) {
-                $contents = preg_replace($operation['search'], $operation['replace'], $contents, -1, $count);
+                $replaced = @preg_replace($operation['search'], $operation['replace'], $contents, -1, $count);
+                if ($replaced === null) {
+                  echo ' <span class="error">[Error]</span> Invalid regular expression: '. htmlspecialchars($operation['search']) .'<br><br>';
+                  $results[] = false;
+                  continue 2;
+                }
+                $contents = $replaced;
               } else {
                 $contents = str_replace($operation['search'], $operation['replace'], $contents, $count);
               }

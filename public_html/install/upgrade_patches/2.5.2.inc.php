@@ -44,7 +44,6 @@
       [
         'search'  => "    error_reporting(E_ALL);" . PHP_EOL,
         'replace' => "",
-        'regex'   => true,
       ],
     ],
   ]);
