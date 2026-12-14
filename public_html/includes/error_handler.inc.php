@@ -79,7 +79,7 @@
         $output = array_merge($output, array_filter([
         'Request: '. $_SERVER['REQUEST_METHOD'] .' '. $_SERVER['REQUEST_URI'] .' '. $_SERVER['SERVER_PROTOCOL'],
         'Host: '. $_SERVER['HTTP_HOST'],
-        'Client: '. $_SERVER['REMOTE_ADDR'] .' ('. gethostbyaddr($_SERVER['REMOTE_ADDR']) .')',
+        'Client: '. $_SERVER['REMOTE_ADDR'],
         'User Agent: '. $_SERVER['HTTP_USER_AGENT'],
         !empty($_SERVER['HTTP_REFERER']) ? 'Referer: '. $_SERVER['HTTP_REFERER'] : '',
         ]));

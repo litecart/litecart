@@ -66,9 +66,10 @@
         }
 
       // No challange for known hostnames
-        if (isset($_SERVER['REMOTE_ADDR'])) {
+        $whitelisted_hostnames = preg_split('#\R+#', settings::get('whitelisted_hostnames'), -1, PREG_SPLIT_NO_EMPTY);
+        if ($whitelisted_hostnames && isset($_SERVER['REMOTE_ADDR'])) {
           $client_hostname = gethostbyaddr($_SERVER['REMOTE_ADDR']);
-          foreach (preg_split('#\R+#', settings::get('whitelisted_hostnames'), -1, PREG_SPLIT_NO_EMPTY) as $hostname) {
+          foreach ($whitelisted_hostnames as $hostname) {
             if (preg_match('#'. preg_quote($hostname) .'$#', $client_hostname)) {
               throw new Exception('Skipping challenge for recognized user agent');
             }
@@ -108,9 +109,10 @@
       }
 
     // No enforcement for known hostnames
-      if (isset($_SERVER['REMOTE_ADDR'])) {
+      $whitelisted_hostnames = preg_split('#\R+#', settings::get('whitelisted_hostnames'), -1, PREG_SPLIT_NO_EMPTY);
+      if ($whitelisted_hostnames && isset($_SERVER['REMOTE_ADDR'])) {
         $client_hostname = gethostbyaddr($_SERVER['REMOTE_ADDR']);
-        foreach (preg_split('#\R+#', settings::get('whitelisted_hostnames'), -1, PREG_SPLIT_NO_EMPTY) as $hostname) {
+        foreach ($whitelisted_hostnames as $hostname) {
           if (preg_match('#'. preg_quote($hostname) .'$#', $client_hostname)) {
             throw new Exception('Skipping challenge for recognized user agent');
           }
