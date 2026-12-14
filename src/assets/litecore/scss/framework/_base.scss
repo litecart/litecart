@@ -26,7 +26,9 @@ a {
 h1, h2, h3, h4 {
 	margin: .85em 0;
 	color: var(--default-title-color);
-	font-weight: 500;
+	font-weight: var(--default-title-weight, 700);
+	letter-spacing: -0.01em;
+	line-height: 1.25;
 }
 
 h1 { font-size: 1.5rem; }
@@ -189,6 +191,14 @@ details {
 
 summary {
 	display: list-item;
+}
+
+figure {
+	margin: 0;
+}
+
+address {
+	font-style: normal;
 }
 
 [hidden], template {

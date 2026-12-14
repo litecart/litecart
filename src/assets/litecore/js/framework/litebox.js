@@ -7,6 +7,9 @@ waitFor('jQuery', ($) => {
 		return;
 	}
 
+	// Elements that already carry a Litebox click handler
+	const attached = new WeakSet();
+
 	class Litebox {
 		static id = 0;
 		static opened = [];
@@ -37,12 +40,15 @@ waitFor('jQuery', ($) => {
 			Object.assign(this, Litebox.defaults, options, { target: $modal });
 
 			this.$instance = $([
-				'<div class="litebox litebox-loading">',
+				'<dialog class="litebox litebox-loading">',
 				`	<div class="litebox-modal${this.seamless ? ' litebox-seamless' : ''}">`,
 				`		${this.loading}`,
 				'	</div>',
-				'</div>'
+				'</dialog>'
 			].join('\n'));
+
+			this._closed = false;
+			this._skipCloseEvent = false;
 
 			// Track mousedown and mouseup to ensure both happen outside modal before closing
 			let mousedownOutsideModal = false;
@@ -74,6 +80,22 @@ waitFor('jQuery', ($) => {
 					e.preventDefault();
 				}
 			});
+
+			// Escape closes through close() so that beforeClose() can veto it
+			this.$instance.on('cancel', (e) => {
+				e.preventDefault();
+				if (!this.enableKeyboard) return;
+				this.close(e);
+			});
+
+			// The dialog may also be closed by the browser, e.g. by a form with method="dialog"
+			this.$instance.on('close', (e) => {
+				if (this._skipCloseEvent) {
+					this._skipCloseEvent = false;
+					return;
+				}
+				this.handleClose(e);
+			});
 		}
 
 		// Attach Litebox to elements
@@ -96,6 +118,7 @@ waitFor('jQuery', ($) => {
 			};
 
 			$source.on('click', null, handler);
+			$source.each((i, el) => attached.add(el));
 
 			return handler;
 		}
@@ -106,10 +129,11 @@ waitFor('jQuery', ($) => {
 			if ((e?.ctrlKey || e?.shiftKey) || (this.requireWindowWidth && this.requireWindowWidth > $(window).width())) {
 				return false;
 			}
-			this.beforeOpen(e);
-			this.$instance.hide().appendTo('body');
+			if (!this.$instance.parent().length) this.$instance.appendTo('body');
+			this._closed = false;
 			if ((e && e.isDefaultPrevented()) || this.beforeOpen(e) === false) {
 				this.$instance.detach();
+				this._closed = true;
 				return $.Deferred().reject().promise();
 			}
 
@@ -121,9 +145,16 @@ waitFor('jQuery', ($) => {
 			const $modal = this.getContent();
 			if (!$modal) return $.Deferred().reject().promise();
 
-			Litebox.opened.push(this);
+			if (!Litebox.opened.includes(this)) Litebox.opened.push(this);
 
-			this.$instance.show();
+			const dialog = this.$instance[0];
+			if (!dialog.open) {
+				try {
+					dialog.showModal();
+				} catch (err) {
+					console.error('Litebox could not be opened', err);
+				}
+			}
 
 			return $.when($modal)
 				.always(($m) => {
@@ -186,9 +217,12 @@ waitFor('jQuery', ($) => {
 						const deferred = $.Deferred();
 						const ext = url.match(/\.(mp4|webm)(\?|$)/i)?.[1] || 'mp4';
 						const $video = $('<video controls>');
+						const fail = () => deferred.resolve($('<div>Failed to load video</div>'));
 						$video.append($('<source>', { src: url, type: `video/${ext}` }));
 						$video.on('loadeddata', () => deferred.resolve($video));
-						$video.on('error', () => deferred.resolve($('<div>Failed to load video</div>')));
+						$video.on('error', fail);
+						// A failing source reports the error on itself, not on the video element
+						$video.find('source').on('error', fail);
 						return deferred.promise();
 					}
 				},
@@ -271,7 +305,7 @@ waitFor('jQuery', ($) => {
 						return $('<div>', { text });
 					}
 				}
-			}
+			};
 
 			const data = this.target || (this.$currentTarget?.data('target') || this.$currentTarget?.attr('href')) || '';
 			let parser = parsers[this.type] || '';
@@ -306,13 +340,6 @@ waitFor('jQuery', ($) => {
 
 		// Before opening the Litebox
 		beforeOpen(e) {
-			this._previouslyActive = document.activeElement;
-			this._$previouslyTabbable = $('a, input, select, textarea, iframe, button, [contentEditable=true]')
-				.not('[tabindex]').not(this.$instance.find('button'));
-			this._$previouslyWithTabIndex = $('[tabindex]').not('[tabindex="-1"]');
-			this._previousWithTabIndices = this._$previouslyWithTabIndex.map((_, el) => $(el).attr('tabindex'));
-			this._$previouslyWithTabIndex.add(this._$previouslyTabbable).attr('tabindex', -1);
-			document.activeElement?.blur();
 			return true;
 		}
 
@@ -376,7 +403,8 @@ waitFor('jQuery', ($) => {
 
 		// Remove closed instances from the opened array
 		static pruneOpened(remove) {
-			this.opened = this.opened.filter(lb => lb !== remove && lb.$instance.closest('body').length > 0);
+			const keep = this.opened.filter(lb => lb !== remove && lb.$instance.closest('body').length > 0);
+			this.opened.splice(0, this.opened.length, ...keep);
 		}
 
 		// Get the currently open Litebox
@@ -391,30 +419,29 @@ waitFor('jQuery', ($) => {
 			if (this.beforeClose(e) === false) {
 				deferred.reject();
 			} else {
-				Litebox.pruneOpened(this);
-				this.$instance.hide().detach();
-				this.afterClose(e);
+				const dialog = this.$instance[0];
+				if (dialog.open) {
+					this._skipCloseEvent = true;
+					dialog.close();
+				}
+				this.handleClose(e);
 				deferred.resolve();
-				$('.litebox:not(.active)').last().addClass('active');
-				if (!$('.litebox').length) $('body').removeClass('litebox-open');
 			}
 
 			return deferred.promise();
 		}
 
-		//static close(e) {
-		//	return this.current()?.close(e);
-		//}
+		// Clean up after the dialog is closed, whether by us or by the browser
+		handleClose(e) {
 
-		onKeyUp(e) {
+			if (this._closed) return;
+			this._closed = true;
 
-			if (!this.enableKeyboard) return;
-
-			switch (e.keyCode) {
-				case 27: e.preventDefault(); this.close(e); break;
-				case 37: e.preventDefault(); this.$instance.trigger('previous'); break;
-				case 39: e.preventDefault(); this.$instance.trigger('next'); break;
-			}
+			Litebox.pruneOpened(this);
+			this.$instance.detach();
+			this.afterClose(e);
+			$('.litebox:not(.active)').last().addClass('active');
+			if (!$('.litebox').length) $('body').removeClass('litebox-open');
 		}
 
 		beforeClose(e) {
@@ -422,14 +449,6 @@ waitFor('jQuery', ($) => {
 		}
 
 		afterClose(e) {
-			if (e?.isDefaultPrevented()) return;
-			this._$previouslyTabbable.removeAttr('tabindex');
-			this._$previouslyWithTabIndex.each((i, el) => $(el).attr('tabindex', this._previousWithTabIndices[i]));
-			if (this._previouslyActive instanceof $) {
-				this._previouslyActive.trigger('focus');
-			} else {
-				$(this._previouslyActive).trigger('focus');
-			}
 			this.$instance.off('next previous');
 		}
 
@@ -463,13 +482,18 @@ waitFor('jQuery', ($) => {
 	}
 
 	// jQuery plugin integration
-	$.litebox = function (url, options = {}) {
-		if (typeof url === 'string') {
-			const instance = new Litebox(url, options);
+	$.litebox = function (target, options = {}) {
+		if (typeof target === 'string') {
+			const instance = new Litebox(target, options);
 			instance.open();
 			return instance;
 		}
-		console.error('Invalid argument passed to $.litebox. Expected a URL string.');
+		if (target instanceof $ || target?.nodeType === 1) {
+			const instance = new Litebox($(target), options);
+			instance.open();
+			return instance;
+		}
+		console.error('Invalid argument passed to $.litebox. Expected a URL string, a jQuery object or an element.');
 	};
 
 	// Expose the Litebox.current method
@@ -499,6 +523,8 @@ waitFor('jQuery', ($) => {
 		$(document).on('click', '[data-toggle="litebox"], [data-toggle="modal"], [data-toggle="lightbox"]', (e) => {
 			if (e.isDefaultPrevented()) return;
 			const $cur = $(e.currentTarget);
+			// Never stack click handlers, the element opens the litebox by itself
+			if (attached.has(e.currentTarget)) return;
 			const handler = Litebox.attach($cur);
 			handler(e);
 		});

@@ -26,10 +26,10 @@
 	align-items: center;
 	justify-content: center;
 	padding: var(--button-padding-y) var(--button-padding-x);
-	border-radius: var(--border-radius);
+	border-radius: var(--button-border-radius, var(--border-radius));
 	box-shadow: var(--button-shadow);
 	text-decoration:  none;
-	font-weight: 500;
+	font-weight: var(--button-font-weight, 600);
 	text-align: center;
 	line-height: 1.2;
 	vertical-align: middle;
@@ -42,7 +42,7 @@
 	&.btn-primary { @include btn('primary'); }
 	&.btn-success { @include btn('success'); }
 	&.btn-danger { @include btn('danger'); }
-	&.btn-outline { @include btn('outline'); box-shadow: none; border: var(--button-outline-text-color) solid var(--button-outline-border-width); }
+	&.btn-outline { @include btn('outline'); box-shadow: none; border: var(--button-outline-border-width) solid var(--button-outline-border-color); }
 
 	.btn-outline-gradient {
 		border: solid 2px transparent;

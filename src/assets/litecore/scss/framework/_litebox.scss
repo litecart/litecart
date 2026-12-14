@@ -7,20 +7,33 @@ body.litebox-open {
 	display: none;
 	position: fixed;
 	inset: 0;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: none;
+	padding: 0;
+	background: none;
+	color: inherit;
 	overflow-y: auto;
 	text-align: center;
 	white-space: nowrap;
 	animation: litebox-fadein 100ms linear;
-	backdrop-filter: blur(3px) grayscale(1);
 	z-index: 999;
 
 	* {
 		box-sizing: border-box;
 	}
 
-	/* support for nested liteboxes. Does not work in IE8 (use JS to fix) */
-	&.active {
+	&[open] {
+		display: block;
+	}
+
+	/* the dim and the blur now live on the native modal backdrop */
+	&::backdrop {
 		background: rgb(0 0 0 / 50%);
+		backdrop-filter: blur(3px) grayscale(1);
 	}
 
 	&::before {

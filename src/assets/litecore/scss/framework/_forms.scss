@@ -17,6 +17,7 @@
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	font-size: .75em;
+	color: var(--form-label-text-color, inherit);
 }
 
 label.form-check {
@@ -78,7 +79,7 @@ label.form-check > input {
 	background: var(--input-background);
 	color: var(--input-text-color);
 	border: var(--input-border-width) solid var(--input-border-color);
-	border-radius: var(--border-radius);
+	border-radius: var(--input-border-radius, var(--border-radius));
 	box-shadow: var(--input-shadow);
 	line-height: 1.2;
 	overflow-y: auto;
@@ -167,8 +168,8 @@ label.form-check > input {
 		width: 1px;
 
 		&:checked + .switch {
-			background: #254461;
-			border-color: #254461;
+			background: var(--input-switch-background--active, #254461);
+			border-color: var(--input-switch-background--active, #254461);
 			&:before {
 				inset-inline-start: 11px;
 			}
@@ -180,9 +181,9 @@ label.form-check > input {
 		position: relative;
 		height: .8rem;
 		width: 1.6rem;
-		background: #bcc3ce;
+		background: var(--input-switch-background, #bcc3ce);
 		background-clip: padding-box;
-		border: .05rem solid #bcc3ce;
+		border: .05rem solid var(--input-switch-background, #bcc3ce);
 		border-radius: .45rem;
 		cursor: pointer;
 		transition: background .2s, border .2s, box-shadow .2s, color .2s;

@@ -1,8 +1,8 @@
 /*!
-	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
-	Link: https://www.litecart.net/
+	LiteCore v1.0.0 - Lightweight website core framework built with PHP and HTML.
+	Link: https://www.litecore.dev/
 	License: CC-BY-ND-4.0
-	Author: T. Almroth, LiteCart AB
+	Author: T. Almroth
 */
 
 // Accordion (.accordion)
@@ -512,12 +512,62 @@ waitFor('jQuery', ($) => {
 
 // Dropdown
 waitFor('jQuery', ($) => {
+	'use strict';
 
 	// Close an open dropdown, including any open dropdowns nested inside it
 	function closeDropdown($dropdown) {
 		$dropdown.removeClass('open');
 		$dropdown.find('.dropdown.open').removeClass('open');
+		$dropdown.find('[data-toggle="dropdown"]').first().attr('aria-expanded', 'false');
 	}
+
+	function toggleOf($dropdown) {
+		return $dropdown.find('[data-toggle="dropdown"]').first();
+	}
+
+	// Items belonging to this menu only, so a nested menu keeps its own items
+	function menuItems($menu) {
+		return $menu
+			.find('a[href], button:not([disabled]), input:not([disabled]), [tabindex]')
+			.filter(function() {
+				return $(this).closest('[role="menu"]').is($menu);
+			});
+	}
+
+	function focusItem($items, index) {
+
+		if (!$items.length) return;
+
+		const $item = $items.eq((index + $items.length) % $items.length);
+
+		$items.attr('tabindex', -1);
+		$item.attr('tabindex', 0).trigger('focus');
+
+		// A radio inside a menu moves and selects together
+		if ($item.is('input[type="radio"]') && !$item.prop('checked')) {
+			$item.prop('checked', true).trigger('change');
+		}
+	}
+
+	function openMenu($dropdown) {
+
+		$dropdown.addClass('open');
+		toggleOf($dropdown).attr('aria-expanded', 'true');
+
+		const $menu = $dropdown.children('[role="menu"]');
+		if ($menu.length) focusItem(menuItems($menu), 0);
+	}
+
+	// Toggles that open a real menu must be reachable and operable from the keyboard
+	$('.dropdown').each(function() {
+		const $dropdown = $(this);
+		if (!$dropdown.children('[role="menu"]').length) return;
+
+		const $toggle = toggleOf($dropdown);
+		if ($toggle.is('a[href], button, input, select, textarea')) return;
+
+		$toggle.attr({ role: 'button', tabindex: 0 });
+	});
 
 	$(document).on('click', '.dropdown [data-toggle="dropdown"]', function(e) {
 		e.preventDefault();
@@ -532,8 +582,63 @@ waitFor('jQuery', ($) => {
 			closeDropdown($(this));
 		});
 
-		$dropdown.toggleClass('open');
-		$toggle.attr('aria-expanded', $dropdown.hasClass('open') ? 'true' : 'false');
+		if ($dropdown.hasClass('open')) {
+			closeDropdown($dropdown);
+		} else {
+			openMenu($dropdown);
+		}
+	});
+
+	$(document).on('keydown', '.dropdown [data-toggle="dropdown"]', function(e) {
+
+		if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+		if (!$(this).closest('.dropdown').children('[role="menu"]').length) return;
+
+		e.preventDefault();
+		$(this).trigger('click');
+	});
+
+	$(document).on('keydown', '.dropdown [role="menu"]', function(e) {
+
+		const $menu = $(this);
+		const $items = menuItems($menu);
+		if (!$items.length) return;
+
+		const $dropdown = $menu.closest('.dropdown');
+		const current = $items.index(document.activeElement);
+
+		switch (e.key) {
+
+			case 'ArrowDown':
+				e.preventDefault();
+				focusItem($items, current + 1);
+				break;
+
+			case 'ArrowUp':
+				e.preventDefault();
+				focusItem($items, current < 0 ? 0 : current - 1);
+				break;
+
+			case 'Home':
+				e.preventDefault();
+				focusItem($items, 0);
+				break;
+
+			case 'End':
+				e.preventDefault();
+				focusItem($items, -1);
+				break;
+
+			case 'Escape':
+				e.preventDefault();
+				closeDropdown($dropdown);
+				toggleOf($dropdown).trigger('focus');
+				break;
+
+			case 'Tab':
+				closeDropdown($dropdown);
+				break;
+		}
 	});
 
 	$(document).on('click', '.dropdown-item a, .dropdown-item button, .dropdown-item input[type="radio"]', function(e) {
@@ -541,8 +646,10 @@ waitFor('jQuery', ($) => {
 		if ($(e.target).closest('[data-toggle="dropdown"]').length) return;
 
 		let $dropdown = $(this).closest('.dropdown');
-		$dropdown.removeClass('open');
-		$dropdown.parents('.dropdown').removeClass('open');
+		closeDropdown($dropdown);
+		$dropdown.parents('.dropdown').each(function() {
+			closeDropdown($(this));
+		});
 	});
 
 	$(document).on('change', '.dropdown :input', function(e) {
@@ -557,16 +664,19 @@ waitFor('jQuery', ($) => {
 		});
 
 		if (!values.length) {
-			values = [ $toggle.data('placeholder') ];
+			values.push( $toggle.data('placeholder') );
 		}
+
 		$toggle.text(values.join(', '));
 	});
 
 	// Close open dropdowns when clicking outside of them
 	$(document).on('click', function(e) {
+
 		let $target = $(e.target);
 
 		$('.dropdown.open').each(function() {
+
 			let $dropdown = $(this);
 
 			// Keep the dropdown open when the click landed inside it, or inside
@@ -578,6 +688,7 @@ waitFor('jQuery', ($) => {
 	});
 
 });
+
 
 waitFor('jQuery', ($) => {
 
@@ -891,6 +1002,9 @@ waitFor('jQuery', ($) => {
 		return;
 	}
 
+	// Elements that already carry a Litebox click handler
+	const attached = new WeakSet();
+
 	class Litebox {
 		static id = 0;
 		static opened = [];
@@ -921,12 +1035,15 @@ waitFor('jQuery', ($) => {
 			Object.assign(this, Litebox.defaults, options, { target: $modal });
 
 			this.$instance = $([
-				'<div class="litebox litebox-loading">',
+				'<dialog class="litebox litebox-loading">',
 				`	<div class="litebox-modal${this.seamless ? ' litebox-seamless' : ''}">`,
 				`		${this.loading}`,
 				'	</div>',
-				'</div>'
+				'</dialog>'
 			].join('\n'));
+
+			this._closed = false;
+			this._skipCloseEvent = false;
 
 			// Track mousedown and mouseup to ensure both happen outside modal before closing
 			let mousedownOutsideModal = false;
@@ -958,6 +1075,22 @@ waitFor('jQuery', ($) => {
 					e.preventDefault();
 				}
 			});
+
+			// Escape closes through close() so that beforeClose() can veto it
+			this.$instance.on('cancel', (e) => {
+				e.preventDefault();
+				if (!this.enableKeyboard) return;
+				this.close(e);
+			});
+
+			// The dialog may also be closed by the browser, e.g. by a form with method="dialog"
+			this.$instance.on('close', (e) => {
+				if (this._skipCloseEvent) {
+					this._skipCloseEvent = false;
+					return;
+				}
+				this.handleClose(e);
+			});
 		}
 
 		// Attach Litebox to elements
@@ -980,6 +1113,7 @@ waitFor('jQuery', ($) => {
 			};
 
 			$source.on('click', null, handler);
+			$source.each((i, el) => attached.add(el));
 
 			return handler;
 		}
@@ -990,10 +1124,11 @@ waitFor('jQuery', ($) => {
 			if ((e?.ctrlKey || e?.shiftKey) || (this.requireWindowWidth && this.requireWindowWidth > $(window).width())) {
 				return false;
 			}
-			this.beforeOpen(e);
-			this.$instance.hide().appendTo('body');
+			if (!this.$instance.parent().length) this.$instance.appendTo('body');
+			this._closed = false;
 			if ((e && e.isDefaultPrevented()) || this.beforeOpen(e) === false) {
 				this.$instance.detach();
+				this._closed = true;
 				return $.Deferred().reject().promise();
 			}
 
@@ -1005,9 +1140,16 @@ waitFor('jQuery', ($) => {
 			const $modal = this.getContent();
 			if (!$modal) return $.Deferred().reject().promise();
 
-			Litebox.opened.push(this);
+			if (!Litebox.opened.includes(this)) Litebox.opened.push(this);
 
-			this.$instance.show();
+			const dialog = this.$instance[0];
+			if (!dialog.open) {
+				try {
+					dialog.showModal();
+				} catch (err) {
+					console.error('Litebox could not be opened', err);
+				}
+			}
 
 			return $.when($modal)
 				.always(($m) => {
@@ -1070,9 +1212,12 @@ waitFor('jQuery', ($) => {
 						const deferred = $.Deferred();
 						const ext = url.match(/\.(mp4|webm)(\?|$)/i)?.[1] || 'mp4';
 						const $video = $('<video controls>');
+						const fail = () => deferred.resolve($('<div>Failed to load video</div>'));
 						$video.append($('<source>', { src: url, type: `video/${ext}` }));
 						$video.on('loadeddata', () => deferred.resolve($video));
-						$video.on('error', () => deferred.resolve($('<div>Failed to load video</div>')));
+						$video.on('error', fail);
+						// A failing source reports the error on itself, not on the video element
+						$video.find('source').on('error', fail);
 						return deferred.promise();
 					}
 				},
@@ -1155,7 +1300,7 @@ waitFor('jQuery', ($) => {
 						return $('<div>', { text });
 					}
 				}
-			}
+			};
 
 			const data = this.target || (this.$currentTarget?.data('target') || this.$currentTarget?.attr('href')) || '';
 			let parser = parsers[this.type] || '';
@@ -1190,13 +1335,6 @@ waitFor('jQuery', ($) => {
 
 		// Before opening the Litebox
 		beforeOpen(e) {
-			this._previouslyActive = document.activeElement;
-			this._$previouslyTabbable = $('a, input, select, textarea, iframe, button, [contentEditable=true]')
-				.not('[tabindex]').not(this.$instance.find('button'));
-			this._$previouslyWithTabIndex = $('[tabindex]').not('[tabindex="-1"]');
-			this._previousWithTabIndices = this._$previouslyWithTabIndex.map((_, el) => $(el).attr('tabindex'));
-			this._$previouslyWithTabIndex.add(this._$previouslyTabbable).attr('tabindex', -1);
-			document.activeElement?.blur();
 			return true;
 		}
 
@@ -1260,7 +1398,8 @@ waitFor('jQuery', ($) => {
 
 		// Remove closed instances from the opened array
 		static pruneOpened(remove) {
-			this.opened = this.opened.filter(lb => lb !== remove && lb.$instance.closest('body').length > 0);
+			const keep = this.opened.filter(lb => lb !== remove && lb.$instance.closest('body').length > 0);
+			this.opened.splice(0, this.opened.length, ...keep);
 		}
 
 		// Get the currently open Litebox
@@ -1275,30 +1414,29 @@ waitFor('jQuery', ($) => {
 			if (this.beforeClose(e) === false) {
 				deferred.reject();
 			} else {
-				Litebox.pruneOpened(this);
-				this.$instance.hide().detach();
-				this.afterClose(e);
+				const dialog = this.$instance[0];
+				if (dialog.open) {
+					this._skipCloseEvent = true;
+					dialog.close();
+				}
+				this.handleClose(e);
 				deferred.resolve();
-				$('.litebox:not(.active)').last().addClass('active');
-				if (!$('.litebox').length) $('body').removeClass('litebox-open');
 			}
 
 			return deferred.promise();
 		}
 
-		//static close(e) {
-		//	return this.current()?.close(e);
-		//}
+		// Clean up after the dialog is closed, whether by us or by the browser
+		handleClose(e) {
 
-		onKeyUp(e) {
+			if (this._closed) return;
+			this._closed = true;
 
-			if (!this.enableKeyboard) return;
-
-			switch (e.keyCode) {
-				case 27: e.preventDefault(); this.close(e); break;
-				case 37: e.preventDefault(); this.$instance.trigger('previous'); break;
-				case 39: e.preventDefault(); this.$instance.trigger('next'); break;
-			}
+			Litebox.pruneOpened(this);
+			this.$instance.detach();
+			this.afterClose(e);
+			$('.litebox:not(.active)').last().addClass('active');
+			if (!$('.litebox').length) $('body').removeClass('litebox-open');
 		}
 
 		beforeClose(e) {
@@ -1306,14 +1444,6 @@ waitFor('jQuery', ($) => {
 		}
 
 		afterClose(e) {
-			if (e?.isDefaultPrevented()) return;
-			this._$previouslyTabbable.removeAttr('tabindex');
-			this._$previouslyWithTabIndex.each((i, el) => $(el).attr('tabindex', this._previousWithTabIndices[i]));
-			if (this._previouslyActive instanceof $) {
-				this._previouslyActive.trigger('focus');
-			} else {
-				$(this._previouslyActive).trigger('focus');
-			}
 			this.$instance.off('next previous');
 		}
 
@@ -1347,13 +1477,18 @@ waitFor('jQuery', ($) => {
 	}
 
 	// jQuery plugin integration
-	$.litebox = function (url, options = {}) {
-		if (typeof url === 'string') {
-			const instance = new Litebox(url, options);
+	$.litebox = function (target, options = {}) {
+		if (typeof target === 'string') {
+			const instance = new Litebox(target, options);
 			instance.open();
 			return instance;
 		}
-		console.error('Invalid argument passed to $.litebox. Expected a URL string.');
+		if (target instanceof $ || target?.nodeType === 1) {
+			const instance = new Litebox($(target), options);
+			instance.open();
+			return instance;
+		}
+		console.error('Invalid argument passed to $.litebox. Expected a URL string, a jQuery object or an element.');
 	};
 
 	// Expose the Litebox.current method
@@ -1383,12 +1518,15 @@ waitFor('jQuery', ($) => {
 		$(document).on('click', '[data-toggle="litebox"], [data-toggle="modal"], [data-toggle="lightbox"]', (e) => {
 			if (e.isDefaultPrevented()) return;
 			const $cur = $(e.currentTarget);
+			// Never stack click handlers, the element opens the litebox by itself
+			if (attached.has(e.currentTarget)) return;
 			const handler = Litebox.attach($cur);
 			handler(e);
 		});
 	});
 
 });
+
 
 waitFor('jQuery', ($) => {
 

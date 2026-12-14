@@ -88,7 +88,7 @@
 	box-shadow: 0 6px 12px rgb(0 0 0 / 17.5%);
 	background-clip: padding-box;
 
-	&:is(ul) {
+	&:is(ul, menu) {
 		list-style: none;
 	}
 

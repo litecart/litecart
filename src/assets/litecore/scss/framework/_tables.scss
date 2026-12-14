@@ -11,15 +11,15 @@
 	thead {
 		background: var(--table-header-background);
 		color: var(--table-header-text-color);
-		border-bottom: calc(var(--table-border-width) * 2) solid var(--table-border-color);
+		border-bottom: var(--table-border-width) solid var(--table-border-color);
 		tr {
 			th {
-				padding: 1em;
+				padding: .75em 1em;
 				vertical-align: bottom;
 				text-align: start;
 				font-weight: 500;
 				text-transform: uppercase;
-				letter-spacing: 0.04em;
+				letter-spacing: 0.06em;
 				font-size: .8em;
 			}
 
@@ -39,7 +39,7 @@
 	}
 
 	td, th {
-		padding: .5em 1em;
+		padding: .75em 1em;
 
 		&:first-child {
 			padding-inline-start: var(--gutter-x);

@@ -10,7 +10,7 @@
 		color: var(--pill-item-text-color);
 		border: var(--pill-item-border-width) solid var(--pill-item-border-color);
 		outline: var(--pill-item-outline-width) solid var(--pill-item-outline-color);
-		border-radius: var(--border-radius);
+		border-radius: var(--pill-item-border-radius, var(--border-radius));
 		transition: all 125ms linear;
 
 		&:hover,

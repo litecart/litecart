@@ -1,6 +1,6 @@
 /* Lists */
 
-ul.list-unstyled {
+:is(ul, menu).list-unstyled {
 	display: flex;
 	flex-flow: column wrap;
 	margin: 0;
@@ -17,7 +17,7 @@ ul.list-unstyled {
 	}
 }
 
-ul.list-inline {
+:is(ul, menu).list-inline {
 	display: flex;
 	flex-flow: row wrap;
 	gap: 1em;

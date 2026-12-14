@@ -7,13 +7,24 @@
 	border: var(--card-border-width) solid var(--card-border-color);
 	box-shadow: var(--card-shadow);
 	margin-bottom: 1.5em;
-	border-radius: var(--border-radius);
+	border-radius: var(--card-border-radius, var(--border-radius));
 
-	.card-header,
 	.card-filter,
 	.card-body,
 	.card-footer {
-		padding: 1.5em;
+		padding: var(--card-padding, 1.6em);
+	}
+
+	.card-header {
+		padding: var(--card-header-padding, 1.2em) var(--card-padding, 1.6em);
+		border-bottom: 1px solid var(--card-header-border-color, var(--default-border-color));
+
+		.card-title {
+			font-weight: var(--card-title-text-weight);
+			font-size: var(--card-title-text-size);
+			line-height: 1.2;
+			margin: 0;
+		}
 	}
 
 	.card-filter {
@@ -27,18 +38,18 @@
 
 	.card-action {
 		position: absolute;
-		top: 1.25em;
-		inset-inline-end: 1.5em;
+		top: var(--card-header-padding, 1.2em);
+		inset-inline-end: var(--card-padding, 1.6em);
 	}
 
 	> *[class*="card-"]:first-child {
-		border-start-start-radius: var(--border-radius);
-		border-start-end-radius: var(--border-radius);
+		border-start-start-radius: var(--card-border-radius, var(--border-radius));
+		border-start-end-radius: var(--card-border-radius, var(--border-radius));
 	}
 
 	> *[class*="card-footer"]:last-child {
-		border-end-start-radius: var(--border-radius);
-		border-end-end-radius: var(--border-radius);
+		border-end-start-radius: var(--card-border-radius, var(--border-radius));
+		border-end-end-radius: var(--card-border-radius, var(--border-radius));
 	}
 
 	> table,
@@ -46,17 +57,8 @@
 		margin: 1.5em 0;
 	}
 
-	.card-header {
-		.card-title {
-			font-weight: var(--card-title-text-weight);
-			font-size: var(--card-title-text-size);
-			margin: 0;
-		}
-	}
-
 	.card-footer {
 		background: var(--card-footer-background);
-		box-shadow: inset 0 10px 15px -15px rgb(0 0 0 / 25%);
 	}
 
 	.card-header,

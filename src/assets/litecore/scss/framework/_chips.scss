@@ -1,0 +1,51 @@
+/* Chips */
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--chips-gap, .5em);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	padding: var(--chip-padding, .333em .833em);
+	font-size: var(--chip-text-size, .85em);
+	font-weight: var(--chip-text-weight, 500);
+	color: var(--chip-text-color, var(--default-text-color));
+	background: var(--chip-background, var(--card-background));
+	border: var(--chip-border-width, 1px) solid var(--chip-border-color, var(--default-border-color));
+	border-radius: var(--chip-border-radius, var(--border-radius));
+	transition: all 125ms linear;
+}
+
+/* Interactive chips */
+a.chip,
+button.chip {
+	cursor: pointer;
+	text-decoration: none;
+
+	&:hover:not(.active, [aria-current]:not([aria-current="false"])) {
+		background: var(--chip-background--hover, var(--card-footer-background));
+		border-color: var(--chip-border-color--hover, var(--chip-border-color, var(--default-border-color)));
+	}
+
+	&:focus-visible {
+		outline: var(--chip-focus-ring-width, 2px) solid var(--chip-focus-ring-color, var(--default-text-color));
+		outline-offset: 2px;
+	}
+}
+
+button.chip {
+	appearance: none;
+}
+
+/* Selected chip */
+.chip.active,
+.chip[aria-current]:not([aria-current="false"]) {
+	background: var(--chip-background--active, var(--default-text-color));
+	color: var(--chip-text-color--active, var(--whitespace-color));
+	border-color: var(--chip-border-color--active, var(--default-text-color));
+	font-weight: var(--chip-text-weight--active, var(--chip-text-weight, 500));
+}
