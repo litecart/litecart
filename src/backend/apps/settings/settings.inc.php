@@ -18,6 +18,31 @@
 		};
 	};
 
+	// The toggle type is carried by the function arguments e.g. toggle("y/n")
+	$toggle_label = function(string $function, string $value): ?string {
+
+		$labels = match(true) {
+			str_contains($function, 'y/n') => ['on' => ['title_yes', 'Yes'], 'off' => ['title_no', 'No']],
+			str_contains($function, 'e/d') => ['on' => ['title_enabled', 'Enabled'], 'off' => ['title_disabled', 'Disabled']],
+			str_contains($function, 'a/i') => ['on' => ['title_active', 'Active'], 'off' => ['title_inactive', 'Inactive']],
+			str_contains($function, 'o/o') => ['on' => ['title_on', 'On'], 'off' => ['title_off', 'Off']],
+			default => ['on' => ['title_true', 'True'], 'off' => ['title_false', 'False']],
+		};
+
+		$state = match(true) {
+			in_array($value, ['1', 'active', 'enabled', 'on', 'true', 'yes'], true) => 'on',
+			in_array($value, ['', '0', 'inactive', 'disabled', 'off', 'false', 'no'], true) => 'off',
+			default => null,
+		};
+
+		if ($state === null) {
+			return null;
+		}
+
+		[$label_key, $fallback] = $labels[$state];
+		return t($label_key, $fallback);
+	};
+
 	document::$title[] = t('title_settings', 'Settings');
 
 	breadcrumbs::add(t('title_settings', 'Settings'), document::ilink());
@@ -42,46 +67,35 @@
 					throw new Exception(t('error_setting_key_does_not_exist', 'The settings key does not exist'));
 				}
 
-				if (!empty($setting['required']) && empty($_POST['settings'][$key])) {
-					throw new Exception(t('error_cannot_set_empty_value_for_setting', 'You cannot set an empty value for this setting'));
-				}
+				// A secret is stored encrypted and never rendered back, so an empty
+				// field keeps the stored value
+				if (preg_match('#^password#', $setting['function'])) {
 
-				switch ($setting_datatype($setting['function'])) {
+					$secret = (string)($_POST['settings'][$key] ?? '');
 
-					case 'boolean':
-					case 'bool':
-						$value = !empty($_POST['settings'][$key]) ? '1' : '0';
-						break;
+					if ($secret === '') {
+						continue;
+					}
 
-					case 'csv':
-						$value = implode(',', array_map(function($value){
+					$value = f::crypto_encrypt($secret);
+
+				} else {
+
+					if (!empty($setting['required']) && empty($_POST['settings'][$key])) {
+						throw new Exception(t('error_cannot_set_empty_value_for_setting', 'You cannot set an empty value for this setting'));
+					}
+
+					$value = match($setting_datatype($setting['function'])) {
+						'boolean', 'bool' => !empty($_POST['settings'][$key]) ? '1' : '0',
+						'csv' => implode(',', array_map(function($value){
 							return preg_match('#", \R#', $value) ? '"' . str_replace('"', '""', $value) . '"' : $value;
-						}, (array)($_POST['settings'][$key] ?? [])));
-						break;
-
-					case 'array':
-						$value = json_encode((array)($_POST['settings'][$key] ?? []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-						break;
-
-					case 'json':
-						$value = (string)($_POST['settings'][$key] ?? '');
-						break;
-
-					case 'number':
-					case 'integer':
-						$value = (int)($_POST['settings'][$key] ?? 0);
-						break;
-
-					case 'decimal':
-					case 'float':
-					case 'double':
-						$value = (float)($_POST['settings'][$key] ?? 0);
-						break;
-
-					case 'string':
-					default:
-						$value = (string)($_POST['settings'][$key] ?? '');
-						break;
+						}, (array)($_POST['settings'][$key] ?? []))),
+						'array' => json_encode((array)($_POST['settings'][$key] ?? []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+						'json' => (string)($_POST['settings'][$key] ?? ''),
+						'number', 'integer' => (int)($_POST['settings'][$key] ?? 0),
+						'decimal', 'float', 'double' => (float)($_POST['settings'][$key] ?? 0),
+						default => (string)($_POST['settings'][$key] ?? ''),
+					};
 				}
 
 				database::query(
@@ -140,61 +154,25 @@
 		from ". DB_PREFIX ."settings
 		where `group_key` = '". database::input($settings_group['key']) ."'
 		order by priority, `key` asc;"
-	)->fetch_page(function(&$setting) use ($setting_datatype) {
+	)->fetch_page(function(&$setting) use ($setting_datatype, $toggle_label) {
+
+		// Regional settings store a JSON object keyed by language code
+		if (preg_match('#^regional_#', $setting['function'])) {
+			$setting['value'] = is_array($setting['value']) ? $setting['value'] : (!empty($setting['value']) ? json_decode($setting['value'], true) : []);
+		}
 
 		// Set Display Value
-		switch (true) {
-
-			case (preg_match('#^password#', $setting['function'])):
-				$setting['display_value'] = '****************';
-				break;
-
-			case (preg_match('#^order_status\b#', $setting['function'])):
-				$setting['display_value'] = $setting['value'] ? reference::order_status($setting['value'])->name : '';
-				break;
-
-			case (preg_match('#^page$#', $setting['function'])):
-				$setting['display_value'] = $setting['value'] ? reference::page($setting['value'])->title : '';
-				break;
-
-			case (preg_match('#^regional_#', $setting['function'])):
-				$setting['value'] = is_array($setting['value']) ? $setting['value'] : (!empty($setting['value']) ? json_decode($setting['value'], true) : []);
-				$setting['display_value'] = isset($setting['value'][language::$selected['code']]) ? $setting['value'][language::$selected['code']] : '';
-				break;
-
-			case (preg_match('#^toggle\b#', $setting['function'])):
-				// The toggle type is carried by the function arguments e.g. toggle("y/n")
-				$labels = match (true) {
-					str_contains($setting['function'], 'y/n') => ['on' => ['title_yes', 'Yes'], 'off' => ['title_no', 'No']],
-					str_contains($setting['function'], 'e/d') => ['on' => ['title_enabled', 'Enabled'], 'off' => ['title_disabled', 'Disabled']],
-					str_contains($setting['function'], 'a/i') => ['on' => ['title_active', 'Active'], 'off' => ['title_inactive', 'Inactive']],
-					str_contains($setting['function'], 'o/o') => ['on' => ['title_on', 'On'], 'off' => ['title_off', 'Off']],
-					default => ['on' => ['title_true', 'True'], 'off' => ['title_false', 'False']],
-				};
-
-				$state = match (true) {
-					in_array($setting['value'], ['1', 'active', 'enabled', 'on', 'true', 'yes'], true) => 'on',
-					in_array($setting['value'], ['', '0', 'inactive', 'disabled', 'off', 'false', 'no'], true) => 'off',
-					default => null,
-				};
-
-				if ($state !== null) {
-					[$key, $fallback] = $labels[$state];
-					$setting['display_value'] = t($key, $fallback);
-				}
-				break;
-
-			default:
-
-				$setting['display_value'] = match($setting_datatype($setting['function'])) {
-
-					'array', 'json' => json_encode($setting['value'], true),
-
-					default => $setting['value'],
-				};
-
-				break;
-		}
+		$setting['display_value'] = match(true) {
+			(bool)preg_match('#^password#', $setting['function']) => '****************',
+			(bool)preg_match('#^order_status\b#', $setting['function']) => $setting['value'] ? reference::order_status($setting['value'])->name : '',
+			(bool)preg_match('#^page$#', $setting['function']) => $setting['value'] ? reference::page($setting['value'])->title : '',
+			(bool)preg_match('#^regional_#', $setting['function']) => $setting['value'][language::$selected['code']] ?? '',
+			(bool)preg_match('#^toggle\b#', $setting['function']) => $toggle_label($setting['function'], $setting['value']),
+			default => match($setting_datatype($setting['function'])) {
+				'array', 'json' => json_encode($setting['value'], true),
+				default => $setting['value'],
+			},
+		};
 
 		// Set HTTP POST Value
 		$_POST['settings'][$setting['key']] = match($setting_datatype($setting['function'])) {
@@ -206,6 +184,11 @@
 			'number', 'integer' => (int)$setting['value'],
 			default => (string)$setting['value'],
 		};
+
+		// A stored secret is only ever replaced, never rendered back
+		if (preg_match('#^password#', $setting['function'])) {
+			$_POST['settings'][$setting['key']] = '';
+		}
 
 	}, null, $_GET['page'], null, $num_rows, $num_pages);
 

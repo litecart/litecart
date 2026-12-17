@@ -274,7 +274,7 @@ d41d8cd98f00b204e9800998ecf8427e	backend/apps/localization/translations/index.ht
 fa97418a2bc800518e2374d42a6ac20c	backend/apps/localization/translations/translate.json.inc.php
 862f35019e861f4b0731022b6c05209d	backend/apps/localization/translations/translations.inc.php
 3bc70341eb0aebec08b64f4da58228fb	backend/apps/modules/config.inc.php
-fae960cab4660584af2a1c02e269a426	backend/apps/modules/edit_module.inc.php
+9ee335e2f9acef395eaba1773d34a12b	backend/apps/modules/edit_module.inc.php
 d41d8cd98f00b204e9800998ecf8427e	backend/apps/modules/index.html
 f40987017c18df9313fca02106b81268	backend/apps/modules/modules.inc.php
 166925a8c621c543cb031dfea140cfc9	backend/apps/modules/run_job.inc.php
@@ -297,9 +297,10 @@ c69c5d80a51cab614fd1586ec4efeb44	backend/apps/reports/monthly_sales.inc.php
 637876363c6ca5271188dea7e36a5b4a	backend/apps/reports/most_shopping_customers.inc.php
 8044a6c66f655aa8adcdd00333545c7f	backend/apps/reports/most_sold_products.inc.php
 6a95bd4882948416a03e84a73b70722a	backend/apps/reports/who_purchased.inc.php
-bf987fcb499f38abe1af424d169fabaa	backend/apps/settings/config.inc.php
+3a96512a733bcb34d5f5ffb87348fe16	backend/apps/settings/config.inc.php
 d41d8cd98f00b204e9800998ecf8427e	backend/apps/settings/index.html
-f7acc7bbad9b371f331344de3477ad19	backend/apps/settings/settings.inc.php
+c36baf4c62068e7a58d4bd1c5a5ba719	backend/apps/settings/secrets.inc.php
+db191fe2625773744bf323bfaae4f337	backend/apps/settings/settings.inc.php
 4432cdde4d7075ffe522959570efc51b	backend/apps/storage/config.inc.php
 e050a7c6cc7272d44e6346be1701e098	backend/apps/storage/download.inc.php
 1d05c5d9790e0d681ed1924ee2100466	backend/apps/storage/edit_file.inc.php
@@ -1084,8 +1085,8 @@ cd37a7f25119ad9ac30f171d57ef6db2	install/migrations/2.6.1.sql
 f90a56242d3956dc3dcf217afc5cb09e	install/migrations/2.6.3.sql
 fd66bd5db7aea8de9f4e7c00413e801d	install/migrations/2.7.0.inc.php
 427b3d21803a9828d5bbd24d9721eb7a	install/migrations/2.7.0.sql
-54eb061317d99621e51e26b09c81dede	install/migrations/3.0.0.inc.php
-36221f306ea120077ec0a443bc2d269e	install/migrations/3.0.0.sql
+bb8f41c20ee96add1175bd2cb3aeea0e	install/migrations/3.0.0.inc.php
+7814137321d080811011ce9ba902ca0a	install/migrations/3.0.0.sql
 ac53dfb82cd35f8bffd12f8c44a13ce7	install/requirements.json
 2d8ab828616f97c7fc1237fc9b0bbc4a	install/steps/000-init.inc.php
 9f780f792d6a54f9489b798c5c497925	install/steps/010-check-input.inc.php
@@ -1111,7 +1112,7 @@ aa25d8045e1f21e8f88f41eedaa86345	install/steps/upgrade/040-backup-database.inc.p
 02cbc5453b5724043fb75a9096d61882	install/steps/upgrade/070-update-database-structure.inc.php
 8c177174fd3ae2c46f457573943bcf79	install/steps/upgrade/080-set-development-type.inc.php
 f7dbbe18a2b2e3494a0a4321c3eb2025	install/steps/upgrade/090-cleanup.inc.php
-ee5d4d3175ea4b1286a7e50113ce8a66	install/structure.json
+27d5143cedbf09311a5db49bb60ac3d3	install/structure.json
 d41d8cd98f00b204e9800998ecf8427e	install/template/css/index.html
 a8e1958a85007c46f279dfa2f94e211d	install/template/css/install.css
 7365b9d0e09cc9c3455482c003aff168	install/template/js/app.js
@@ -1121,8 +1122,8 @@ d41d8cd98f00b204e9800998ecf8427e	install/template/layouts/index.html
 d41d8cd98f00b204e9800998ecf8427e	install/template/scss/index.html
 2d82a54895ff5c179cb34ca432231647	install/template/scss/install.scss
 c9ac79e71f604168cf49880963e9e1b5	install/upgrade.php
-90dc403e0246da3d19a78444ed4629ce	shared/abstracts/abs_module.inc.php
-24e157ab613ae3937baee445bcc372bf	shared/abstracts/abs_modules.inc.php
+846011ecf6171baa3cc8439019272e93	shared/abstracts/abs_module.inc.php
+180f3fa34bf73335a1118825360a05f8	shared/abstracts/abs_modules.inc.php
 cbb9f9f882d31b2b98e9f868edda02be	shared/abstracts/abs_reference_entity.inc.php
 d41d8cd98f00b204e9800998ecf8427e	shared/abstracts/index.html
 96e70727c8223d398eabee907f5ad0c3	shared/app_footer.inc.php
@@ -1153,7 +1154,7 @@ c6e2d16e99b41aa5aa8dc9f3abd6ced4	shared/entities/ent_delivery_status.inc.php
 bfc3f0189b967053cee03f2e58287ae8	shared/entities/ent_geo_zone.inc.php
 a27f426d1e8f49878ba67043d11974b7	shared/entities/ent_image.inc.php
 1ce95eb78477e05c9ea93e25f4e0216d	shared/entities/ent_language.inc.php
-6096f9e4931c0b6a96df285c697488b4	shared/entities/ent_module.inc.php
+55ccc1af0988ef04e95d56bf76b05180	shared/entities/ent_module.inc.php
 02d684429a19082bd06305b2a13d51ae	shared/entities/ent_newsletter_recipient.inc.php
 4e8228e8b6a8ad8d65e3959035d40a69	shared/entities/ent_order.inc.php
 c49884d7fc9f6c5d5feb1c5817d7ed77	shared/entities/ent_order_status.inc.php
@@ -1162,6 +1163,7 @@ c49884d7fc9f6c5d5feb1c5817d7ed77	shared/entities/ent_order_status.inc.php
 f10f88236b2b0c6159cda7b2ed3229c6	shared/entities/ent_quantity_unit.inc.php
 7e8771685d26c95d4c1fd90611f5bf2a	shared/entities/ent_redirect.inc.php
 4d73b62855b908809f322a9092a075ea	shared/entities/ent_review.inc.php
+ba39d1ddb493cdd0f4dfe779aba65e77	shared/entities/ent_secret.inc.php
 0682227b9237cbc742873e4ed3af5f23	shared/entities/ent_session.inc.php
 981aa3edb9b8f5f1971103697de65456	shared/entities/ent_site_tag.inc.php
 14e06f984605086fd9fe6f6b9029461d	shared/entities/ent_sold_out_status.inc.php
@@ -1182,6 +1184,7 @@ e9d2750b5d0563b8d7f01c6b3099fe97	shared/functions/func_array.inc.php
 ef388a4cc107c10d9559d0e72d2432a0	shared/functions/func_captcha.inc.php
 da2ce336bf673a4809132a634de9c959	shared/functions/func_catalog.inc.php
 603abb9d2ed47f7ed0e442b727279d97	shared/functions/func_convert.inc.php
+324e08949c9ea8412631d05c78497d0f	shared/functions/func_crypto.inc.php
 42960849ee3ecbdbfe6dd0d7e49210f9	shared/functions/func_csv.inc.php
 6a9e95e0b6647c1fb769513a0ea5e64b	shared/functions/func_datetime.inc.php
 5fc063cbfd9cfc50650984955d1ea0e8	shared/functions/func_draw.inc.php
@@ -1250,7 +1253,7 @@ af7761079bbffcda746b464fbecd7ebf	shared/nodes/nod_reference.inc.php
 3b080f80bffb74fe9547a16a58b6b2ac	shared/nodes/nod_route.inc.php
 162bc8a975f2fed2d20b6504bd28ccd4	shared/nodes/nod_security.inc.php
 86d2c5d903ce34cd3ef6a0dc316eb927	shared/nodes/nod_session.inc.php
-b1b9fb08828c2e1cb29223eef97c358e	shared/nodes/nod_settings.inc.php
+a3868552ab85e0923f5985032f370a42	shared/nodes/nod_settings.inc.php
 07c87d4b9fa6ae425247540b926cb818	shared/nodes/nod_stats.inc.php
 fc715b3e28344a432d3da2066dbc80ce	shared/nodes/nod_tax.inc.php
 045850b2a1dae2631cd90ef2d31e9208	shared/nodes/nod_vmod.inc.php

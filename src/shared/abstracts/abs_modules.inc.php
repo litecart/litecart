@@ -51,7 +51,12 @@
 				$object->settings = [];
 				foreach ($object->settings() as $setting) {
 					$setting['key'] = rtrim($setting['key'], '[]');
-					$object->settings[$setting['key']] = $settings[$setting['key']] ?? $setting['default_value'] ?? '';
+					$value = $settings[$setting['key']] ?? $setting['default_value'] ?? '';
+
+					// A setting declared as a secret is held encrypted at rest
+					$object->settings[$setting['key']] = (!empty($setting['function']) && preg_match('#^password#', $setting['function']) && is_string($value) && $value !== '')
+						? f::crypto_decrypt($value)
+						: $value;
 				}
 
 				$object->status = (isset($object->settings['status']) && filter_var($object->settings['status'], FILTER_VALIDATE_BOOLEAN));

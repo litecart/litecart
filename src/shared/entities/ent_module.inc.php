@@ -125,6 +125,18 @@
 
 			$this->data['priority'] = (int)$this->data['settings']['priority'];
 
+			// A setting declared as a secret is stored encrypted
+			foreach ($this->_module->settings() as $structure) {
+
+				$key = rtrim($structure['key'], '[]');
+
+				if (empty($structure['function']) || !preg_match('#^password#', $structure['function'])) continue;
+
+				if (!isset($this->data['settings'][$key]) || !is_string($this->data['settings'][$key]) || $this->data['settings'][$key] === '') continue;
+
+				$this->data['settings'][$key] = f::crypto_encrypt($this->data['settings'][$key]);
+			}
+
 			database::query(
 				"update ". DB_PREFIX ."modules
 				set module_id = '". database::input($this->data['module_id']) ."',

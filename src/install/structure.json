@@ -1595,6 +1595,19 @@
 				"reviews_chk_attachments": "JSON_VALID(attachments)"
 			}
 		},
+		"secrets": {
+			"columns": {
+				"id": { "type": "INT", "length": 10, "unsigned": true, "auto_increment": true },
+				"key": { "type": "VARCHAR", "length": 64 },
+				"envelope": { "type": "TEXT" },
+				"updated_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP", "on_update": "CURRENT_TIMESTAMP" },
+				"created_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
+			},
+			"primary_key": ["id"],
+			"unique_keys": {
+				"key": ["key"]
+			}
+		},
 		"sessions": {
 			"columns": {
 				"id": { "type": "VARCHAR", "length": 128 },

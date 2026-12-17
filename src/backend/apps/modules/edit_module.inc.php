@@ -32,12 +32,30 @@
 		$_POST['settings'] = $module->data['settings'];
 	}
 
+	// A stored secret is only ever replaced, never rendered back
+	$secret_keys = [];
+
+	foreach ($object->settings() as $setting) {
+
+		$key = rtrim($setting['key'], '[]');
+
+		if (empty($setting['function']) || !preg_match('#^password#', $setting['function'])) continue;
+
+		$secret_keys[] = $key;
+
+		$_POST['settings'][$key] = '';
+	}
+
 	if (isset($_POST['save'])) {
 
 		try {
 
 			foreach (array_keys($module->data['settings']) as $key) {
 				if (in_array($key, ['id', 'updated_at', 'created_at'])) continue;
+
+				// A secret that is not typed in keeps the stored value
+				if (in_array($key, $secret_keys) && ($_POST['settings'][$key] ?? '') === '') continue;
+
 				$module->data['settings'][$key] = $_POST['settings'][$key] ?? '';
 			}
 

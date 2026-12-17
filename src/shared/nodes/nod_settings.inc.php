@@ -36,6 +36,13 @@
 						}
 
 						break;
+
+					case (preg_match('#^password#', $setting['function'])):
+
+						// A secret is stored encrypted, so consumers get plain text
+						$setting['value'] = f::crypto_decrypt((string)$setting['value']);
+
+						break;
 				}
 
 				self::$_cache[$setting['key']] = $setting['value'];
@@ -88,6 +95,13 @@
 					} else {
 						$setting['value'] = [];
 					}
+
+					break;
+
+				case (preg_match('#^password#', $setting['function'])):
+
+					// A secret is stored encrypted, so consumers get plain text
+					$setting['value'] = f::crypto_decrypt((string)$setting['value']);
 
 					break;
 

@@ -1708,3 +1708,139 @@
 		drop column `apps`,
 		drop column `widgets`;"
 	);
+
+	// Turns the vault on in one pass: establish the key, create the table, encrypt what is already stored
+
+	// The key is a VAULT_KEY define in the gitignored config.inc.php, so it is client data and not app code
+	$vault_key = f::crypto_key();
+
+	// Ciphertext that will not read back is unrecoverable
+	$vault_probe = 'vault-master-key-probe';
+
+	if (f::crypto_decrypt(f::crypto_encrypt($vault_probe)) !== $vault_probe) {
+		throw new Exception('The vault key does not survive an encrypt and decrypt round trip');
+	}
+
+	echo '<p>The vault key is in place...</p>' . PHP_EOL;
+
+	// Creates the secrets table, one row per credential, with the base64 envelope in a TEXT column
+	if (!database::query(
+		"select 1 from information_schema.tables
+		where table_schema = '". database::input(DB_DATABASE) ."'
+		and table_name = '". database::input(DB_PREFIX .'secrets') ."' limit 1;"
+	)->fetch()) {
+
+		database::query(
+			"create table `". DB_PREFIX ."secrets` (
+				`id` int(10) unsigned not null auto_increment,
+				`key` varchar(64) not null default '',
+				`envelope` text not null,
+				`updated_at` timestamp not null default current_timestamp on update current_timestamp,
+				`created_at` timestamp not null default current_timestamp,
+				primary key (`id`),
+				constraint `key` unique (`key`)
+			) engine=InnoDB default charset=utf8mb4;"
+		);
+	}
+
+	// Encrypts credentials this installation already stores in plain text
+	$vault_setting_rows = database::query(
+		"select `key`, `value` from ". DB_PREFIX ."settings
+		where `function` like 'password%';"
+	)->fetch_all();
+
+	foreach ($vault_setting_rows as $vault_setting_row) {
+
+		if (empty($vault_setting_row['value']) || f::crypto_is_encrypted($vault_setting_row['value'])) continue;
+
+		database::query(
+			"update ". DB_PREFIX ."settings
+			set `value` = '". database::input(f::crypto_encrypt($vault_setting_row['value'])) ."',
+				`updated_at` = '". date('Y-m-d H:i:s') ."'
+			where `key` = '". database::input($vault_setting_row['key']) ."'
+			limit 1;"
+		);
+
+		echo '<p>Encrypted setting '. $vault_setting_row['key'] .'</p>' . PHP_EOL;
+	}
+
+	$vault_module_types = [
+		'chk_' => 'checkout',
+		'cm_' => 'customer',
+		'job_' => 'jobs',
+		'om_' => 'order',
+		'ot_' => 'order_total',
+		'pm_' => 'payment',
+		'sm_' => 'shipping',
+		'tm_' => 'translation',
+	];
+
+	$vault_modules = database::query(
+		"select id, module_id, settings from ". DB_PREFIX ."modules
+		order by module_id;"
+	)->fetch_all();
+
+	foreach ($vault_modules as $vault_module) {
+
+		$vault_module_id = $vault_module['module_id'];
+		$vault_module_settings = json_decode((string)$vault_module['settings'], true);
+
+		if (!is_array($vault_module_settings)) {
+			continue;
+		}
+
+		$vault_secret_keys = [];
+
+		// The class declares which of its own settings are secrets
+		foreach ($vault_module_types as $vault_prefix => $vault_type) {
+
+			if (!str_starts_with($vault_module_id, $vault_prefix)) continue;
+
+			if (!is_file('app://shared/modules/'. $vault_type .'/'. $vault_module_id .'.inc.php')) break;
+
+			try {
+				$vault_instance = new $vault_module_id;
+
+				foreach ($vault_instance->settings() as $vault_structure) {
+
+					if (!empty($vault_structure['function']) && preg_match('#^password#', $vault_structure['function'])) {
+						$vault_secret_keys[] = $vault_structure['key'];
+					}
+				}
+
+			} catch (crypto_exception $e) {
+
+				// Skipping would leave this module's secrets in plain text while the migration reported itself done
+				throw new Exception($vault_module_id.' cannot be read with the current vault key, so its secrets would be left in plain text. Restore the VAULT_KEY this install was encrypted with and run the migration again. '.$e->getMessage(), 0, $e);
+
+			} catch (Throwable $e) {
+
+				echo '<p>Skipped '. $vault_module_id .' ('.$e->getMessage().')</p>' . PHP_EOL;
+			}
+
+			break;
+		}
+
+		if (!$vault_secret_keys) continue;
+
+		$vault_encrypted = [];
+
+		foreach (array_unique($vault_secret_keys) as $vault_secret_key) {
+
+			if (empty($vault_module_settings[$vault_secret_key]) || f::crypto_is_encrypted((string)$vault_module_settings[$vault_secret_key])) continue;
+
+			$vault_module_settings[$vault_secret_key] = f::crypto_encrypt((string)$vault_module_settings[$vault_secret_key]);
+			$vault_encrypted[] = $vault_secret_key;
+		}
+
+		if (!$vault_encrypted) continue;
+
+		database::query(
+			"update ". DB_PREFIX ."modules
+			set settings = '". database::input(f::format_json($vault_module_settings)) ."'
+			where id = ". (int)$vault_module['id'] ."
+			limit 1;"
+		);
+
+		echo '<p>Encrypted '. $vault_module_id .' ('. implode(', ', $vault_encrypted) .')</p>' . PHP_EOL;
+	}

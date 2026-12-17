@@ -30,4 +30,13 @@
 		$app_config['docs'][$group['key']] = 'settings.inc.php';
 	});
 
+	// The vault is not a settings group, so it gets a menu item of its own
+	$app_config['menu'][] = [
+		'title' => t('title_secrets', 'Secrets'),
+		'doc' => 'secrets',
+		'params' => [],
+	];
+
+	$app_config['docs']['secrets'] = 'secrets.inc.php';
+
 	return $app_config;

@@ -33,7 +33,12 @@
 			// Set settings to object
 			foreach ($this->settings() as $setting) {
 				$setting['key'] = rtrim($setting['key'], '[]');
-				$this->settings[$setting['key']] = $settings[$setting['key']] ?? ($setting['default_value'] ?? '');
+				$value = $settings[$setting['key']] ?? ($setting['default_value'] ?? '');
+
+				// A setting declared as a secret is held encrypted at rest
+				$this->settings[$setting['key']] = (!empty($setting['function']) && preg_match('#^password#', $setting['function']) && is_string($value) && $value !== '')
+					? f::crypto_decrypt($value)
+					: $value;
 			}
 
 			$this->status = (isset($this->settings['status']) && in_array(strtolower($this->settings['status']), ['1', 'active', 'enabled', 'on', 'true', 'yes'])) ? 1 : 0;
