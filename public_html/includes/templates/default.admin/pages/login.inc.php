@@ -14,20 +14,17 @@ html.dark-mode body {
   background: #1a2133;
 }
 
-.loader-wrapper {
-  display: none;
-  position: absolute !important;
-  top: 50%;
-  left: 50%;
-  margin-top: -64px;
-  margin-inline-start: -64px;
-}
-
 #box-login {
   width: 360px;
   margin: auto;
   border-radius: var(--border-radius);
   box-shadow: 0px 2px 5px rgba(0, 0, 0, .1);
+  animation: login-fade-in-up 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: opacity 200ms ease-in;
+}
+#box-login.pending {
+  opacity: .6;
+  pointer-events: none;
 }
 #box-login .card-header a {
   display: block;
@@ -42,41 +39,32 @@ html.dark-mode body {
   border-end-end-radius: var(--border-radius);
 }
 
-@keyframes bounce-in {
-  from, 20%, 40%, 60%, 80%, to {
-    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+/* Subtle fade and rise, the way most sign in screens behave */
+@keyframes login-fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Spinner shown in the button while the sign in request is in flight */
+#box-login .spinner-border {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  border: .2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #box-login {
+    animation: none;
   }
-
-  0%  { transform: scale3d(0.3, 0.3, 0.3); opacity: 0; }
-  20% { transform: scale3d(1.1, 1.1, 1.1); }
-  40% { transform: scale3d(0.9, 0.9, 0.9); }
-  60% { transform: scale3d(1.03, 1.03, 1.03); opacity: 1; }
-  80% { transform: scale3d(0.97, 0.97, 0.97); }
-  to  { transform: scale3d(1, 1, 1); opacity: 1; }
-}
-
-
-@keyframes flip-out {
-  from { transform: perspective(400px); }
-  30%  { transform: perspective(400px) rotate3d(1, 0, 0, -20deg); opacity: 1; }
-  to   { transform: perspective(400px) rotate3d(1, 0, 0, 90deg); opacity: 0; }
-}
-
-.bounce-in {
-  animation: bounce-in 250ms;
-}
-.flip-out {
-  animation: flip-out 500ms forwards !important;
-  backface-visibility: visible !important;
 }
 </style>
 
-<div class="loader-wrapper">
-  <div class="loader" style="width: 128px; height: 128px;"></div>
-</div>
-
-
-<div id="box-login" class="card bounce-in">
+<div id="box-login" class="card">
   <div class="card-header text-center">
     <a href="<?php echo document::href_ilink(''); ?>"><img src="<?php echo document::href_link(WS_DIR_TEMPLATE . 'images/logotype.svg'); ?>" alt="<?php echo settings::get('store_name'); ?>"></a>
   </div>
@@ -112,7 +100,7 @@ html.dark-mode body {
           </a>
         </div>
         <div class="col-md-6 text-end">
-          <?php echo functions::form_draw_button('login', language::translate('title_login', 'Login'), 'submit', 'class="btn btn-default btn-lg"'); ?>
+          <?php echo functions::form_draw_button('login', language::translate('title_login', 'Login'), 'submit', 'class="btn btn-default btn-lg" data-pending-label="'. functions::escape_html(language::translate('title_signing_in', 'Signing In')) .'"'); ?>
         </div>
       </div>
     </div>
@@ -127,7 +115,12 @@ html.dark-mode body {
     $('input[name="password"]').focus();
   }
 
-  $('form[name="login_form"]').submit(function() {
-    $('#box-login').removeClass('bounce-in').addClass('flip-out');
+  $('form[name="login_form"]').on('submit', function() {
+    $('button[name="login"]').prop('disabled', true)
+      .attr('aria-busy', 'true')
+      .html('<span class="spinner-border" aria-hidden="true"></span> ' + $('button[name="login"]').data('pending-label'));
+    $('input[name="username"]').prop('readonly', true);
+    $('input[name="password"]').prop('readonly', true);
+    $('#box-login').addClass('pending');
   });
 </script>
