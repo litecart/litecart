@@ -272,6 +272,19 @@
 
       #############################################
 
+      // Rebuild the list of upgrades, patch files may have been downloaded during this run
+      foreach (glob(__DIR__ . '/upgrade_patches/*') as $file) {
+        if (preg_match('#/([^/]+).(inc\.php|sql)$#', $file, $matches)) {
+          $supported_versions[] = $matches[1];
+        }
+      }
+
+      $supported_versions = array_unique($supported_versions);
+
+      usort($supported_versions, function($a, $b) {
+        return version_compare($a, $b, '>') ? 1 : -1;
+      });
+
       foreach ($supported_versions as $version) {
 
         if (version_compare(PLATFORM_DATABASE_VERSION, $version, '>=')) {
