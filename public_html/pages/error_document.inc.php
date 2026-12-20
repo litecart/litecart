@@ -1,8 +1,16 @@
 <?php
 
-  ob_clean();
-  header('X-Robots-Tag: noindex');
-  document::$snippets['head_tags']['noindex'] = '<meta name="robots" content="noindex">';
+  if (!headers_sent()) {
+    ob_clean();
+    header('X-Robots-Tag: noindex');
+  }
+
+  // If document is already prepared the head tags are already set, so we just append the noindex meta tag.
+  if (is_string(document::$snippets['head_tags'])) {
+    document::$snippets['head_tags'] .= PHP_EOL . '<meta name="robots" content="noindex">';
+    } else {
+    document::$snippets['head_tags']['noindex'] = '<meta name="robots" content="noindex">';
+  }
 
   document::$layout = 'blank';
 
