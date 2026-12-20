@@ -106,7 +106,7 @@
         include vmod::check(FS_DIR_APP . 'pages/error_document.inc.php');
         include vmod::check(FS_DIR_APP . 'includes/app_footer.inc.php');
       }
-      exit;
+      exit($errno);
     }
   }
 
