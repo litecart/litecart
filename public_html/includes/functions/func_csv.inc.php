@@ -90,7 +90,7 @@
 
       if (count($headers) != count($row)) {
         trigger_error('Inconsistent amount of columns on line '. $line .' (Expected '. count($headers) .' columns - Found '. count($row) .')', E_USER_WARNING);
-        return false;
+        continue; // Skip the row, it cannot be combined with the headers
       }
 
       $output[] = array_combine($headers, $row);
