@@ -34,13 +34,11 @@
 
 		$group = $toolset['name'] ?? basename($mcp_file, '.inc.php');
 
-		if (!isset($toolsets[$group])) {
-			$toolsets[$group] = [
-				'name' => $group,
-				'description' => $toolset['description'] ?? '',
-				'tools' => [],
-			];
-		}
+		$toolsets[$group] ??= [
+			'name' => $group,
+			'description' => $toolset['description'] ?? '',
+			'tools' => [],
+		];
 
 		foreach ($toolset['tools'] as $tool) {
 

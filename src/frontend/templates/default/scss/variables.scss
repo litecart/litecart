@@ -140,12 +140,15 @@
 	/* Cards */
 	--card-background: #fff;
 	--card-text-color: var(--default-text-color);
-	--card-title-text-size: 1.5em;
-	--card-title-text-weight: 600;
+	--card-title-text-size: 1.35em;
+	--card-title-text-weight: 700;
 	--card-border-color: #e7e7e7;
 	--card-border-width: 1px;
 	--card-shadow: var(--default-shadow);
 	--card-footer-background: #fbfbfc;
+	--card-padding: 1.6em;
+	--card-header-padding: 1.2em;
+	--card-header-border-color: #f0f1f4;
 
 	/* Carousel */
 	--carousel-shadow: var(--default-shadow);
@@ -221,6 +224,26 @@
 	--pill-item-background--active: #c7c7cf;
 	--pill-item-text-color--active: var(--default-text-color);
 	--pill-item-border-color--active: #bbb;
+
+	// Account links
+	--account-link-background: #fff;
+	--account-link-border-color: var(--default-border-color);
+	--account-link-border-color--hover: #d7dbe4;
+	--account-link-background--active: #f4f9fd;
+	--account-link-border-color--active: #b9d2e6;
+	--account-link-text-color: var(--default-text-color);
+	--account-link-text-color--active: #24567f;
+	--account-link-description-text-color: #6b7280;
+	--account-link-icon-background: #eef1f5;
+	--account-link-icon-text-color: #4a5568;
+	--account-link-icon-background--active: #dcebf7;
+	--account-link-icon-text-color--active: #24567f;
+	--account-link-chevron-color: #b6bcc7;
+	--account-link-chevron-color--hover: #7c8698;
+	--account-link-chevron-color--active: #5292b1;
+	--account-link-danger-background: #fdeaea;
+	--account-link-danger-text-color: #c0392b;
+	--account-link-shadow--hover: 0 2px 8px rgb(0 0 0 / 4%);
 
 	// Tabs
 	--tab-bar-background: #f6f7f9;
@@ -315,6 +338,26 @@ html.dark-mode {
 	// Scrollbar
 	--scrollbar-thumb-background: #444a5a;
 	--scrollbar-track-background: #232733;
+
+	// Account links
+	--account-link-background: #232733;
+	--account-link-border-color: #333a4a;
+	--account-link-border-color--hover: #3d4557;
+	--account-link-background--active: #1e2a39;
+	--account-link-border-color--active: #3f6b8c;
+	--account-link-text-color: #d8dde8;
+	--account-link-text-color--active: #7fb3d5;
+	--account-link-description-text-color: #8b93a3;
+	--account-link-icon-background: #2b3242;
+	--account-link-icon-text-color: #a8b0c2;
+	--account-link-icon-background--active: #23384a;
+	--account-link-icon-text-color--active: #7fb3d5;
+	--account-link-chevron-color: #4e5566;
+	--account-link-chevron-color--hover: #8b93a3;
+	--account-link-chevron-color--active: #7fb3d5;
+	--account-link-danger-background: #3a2326;
+	--account-link-danger-text-color: #e08a84;
+	--account-link-shadow--hover: 0 2px 8px rgb(0 0 0 / 30%);
 
 	// Ratings
 	--rating-empty-color: #4a5163;

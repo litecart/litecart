@@ -108,7 +108,7 @@
 
 	// Reviews
 
-	$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+	$page = (int)($_GET['page'] ?? 1);
 
 	$reviews = ent_review::get_for_product((int)$product->id, $page, 10, $num_rows, $num_pages);
 

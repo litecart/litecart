@@ -86,9 +86,7 @@
 				default => 'frontend',
 			};
 
-			if (!isset($route['patterns'])) {
-				$route['patterns'] = [$route['pattern']];
-			}
+			$route['patterns'] ??= [$route['pattern']];
 
 			self::$_routes[] = [
 				'resource' => $resource,

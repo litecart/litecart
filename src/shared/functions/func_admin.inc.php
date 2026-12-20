@@ -31,8 +31,8 @@
 
 			uasort($apps, function($a, $b) use ($apps) {
 
-				if (!isset($a['priority'])) $a['priority'] = 0;
-				if (!isset($b['priority'])) $b['priority'] = 0;
+				$a['priority'] ??= 0;
+				$b['priority'] ??= 0;
 
 				if ($a['priority'] == $b['priority']) {
 					return ($a['name'] < $b['name']) ? -1 : 1;
@@ -88,8 +88,8 @@
 
 			uasort($widgets, function($a, $b) use ($widgets) {
 
-				if (!isset($a['priority'])) $a['priority'] = 0;
-				if (!isset($b['priority'])) $b['priority'] = 0;
+				$a['priority'] ??= 0;
+				$b['priority'] ??= 0;
 
 				if ($a['priority'] == $b['priority']) {
 					return ($a['name'] < $b['name']) ? -1 : 1;

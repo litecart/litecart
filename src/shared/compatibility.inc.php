@@ -74,17 +74,11 @@
 	// Normalize Windows paths to Unix-style
 	$_SERVER['SCRIPT_FILENAME'] = str_replace('\\', '/', $_SERVER['SCRIPT_FILENAME'] ?? '');
 
-	if (!isset($_SERVER['SERVER_SOFTWARE'])) {
-		$_SERVER['SERVER_SOFTWARE'] = 'Unknown';
-	}
+	$_SERVER['SERVER_SOFTWARE'] ??= 'Unknown';
 
-	if (!isset($_SERVER['SERVER_PROTOCOL'])) {
-		$_SERVER['SERVER_PROTOCOL'] = 'HTTP/1.1';
-	}
+	$_SERVER['SERVER_PROTOCOL'] ??= 'HTTP/1.1';
 
-	if (!isset($_SERVER['REQUEST_SCHEME'])) {
-		$_SERVER['REQUEST_SCHEME'] = 'http';
-	}
+	$_SERVER['REQUEST_SCHEME'] ??= 'http';
 
 	if (empty($_SERVER['HTTPS'])) {
 		$_SERVER['HTTPS'] = 'off';
@@ -99,9 +93,7 @@
 		$_SERVER['HTTP_HOST'] = $_SERVER['SERVER_NAME'] ?? 'localhost';
 	}
 
-	if (!isset($_SERVER['HTTP_USER_AGENT'])) {
-		$_SERVER['HTTP_USER_AGENT'] = '';
-	}
+	$_SERVER['HTTP_USER_AGENT'] ??= '';
 
 /*
 	// Proxy users (enable only if these headers are passed safely by your server stack)

@@ -24,9 +24,7 @@
 		}
 
 		foreach ($addon->data['settings'] as $setting) {
-			if (!isset($addon_settings[$addon->data['id']][$setting['key']])) {
-				$addon_settings[$addon->data['id']][$setting['key']] = $setting['default_value'];
-			}
+			$addon_settings[$addon->data['id']][$setting['key']] ??= $setting['default_value'];
 		}
 
 		if (empty($_POST) && !empty($addon_settings[$addon->data['id']])) {

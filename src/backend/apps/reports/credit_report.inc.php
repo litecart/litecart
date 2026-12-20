@@ -48,17 +48,15 @@
 
 		$key = !empty($order['customer_id']) ? 'id:'. $order['customer_id'] : 'email:'. $order['customer_email'];
 
-		if (!isset($groups[$key])) {
-			$groups[$key] = [
-				'customer_id' => $order['customer_id'],
-				'name' => trim($order['customer_firstname'].' '.$order['customer_lastname']),
-				'email' => $order['customer_email'],
-				'count' => 0,
-				'value' => 0,
-				'tax' => 0,
-				'orders' => [],
-			];
-		}
+		$groups[$key] ??= [
+			'customer_id' => $order['customer_id'],
+			'name' => trim($order['customer_firstname'].' '.$order['customer_lastname']),
+			'email' => $order['customer_email'],
+			'count' => 0,
+			'value' => 0,
+			'tax' => 0,
+			'orders' => [],
+		];
 
 		$groups[$key]['count']++;
 		$groups[$key]['value'] += (float)$order['total'];

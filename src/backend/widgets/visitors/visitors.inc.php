@@ -21,13 +21,9 @@
 
 			$stats[date('Y-m-d', $timestamp)]['label'] = date('j', $timestamp);
 
-			if (!isset($stats[date('Y-m-d', $timestamp)]['total_visits'])) {
-				$stats[date('Y-m-d', $timestamp)]['total_visits'] = 0;
-			}
+			$stats[date('Y-m-d', $timestamp)]['total_visits'] ??= 0;
 
-			if (!isset($stats[date('Y-m-d', $timestamp)]['total_pageviews'])) {
-				$stats[date('Y-m-d', $timestamp)]['total_pageviews'] = 0;
-			}
+			$stats[date('Y-m-d', $timestamp)]['total_pageviews'] ??= 0;
 		}
 
 		ksort($stats);

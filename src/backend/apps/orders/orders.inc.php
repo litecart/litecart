@@ -10,9 +10,7 @@
 		$_GET['page'] = 1;
 	}
 
-	if (!isset($_GET['order_status_id'])) {
-		$_GET['order_status_id'] = '';
-	}
+	$_GET['order_status_id'] ??= '';
 
 	if (!empty($_GET['date_from'])) {
 		$_GET['date_from'] = date('Y-m-d', strtotime($_GET['date_from']));

@@ -54,7 +54,7 @@
 			// A timestamp prefix may sit mid-line when the previous entry lost its trailing newline
 			$start = $match[0][1];
 			$body_start = $start + strlen($match[0][0]);
-			$end = isset($matches[$index + 1]) ? $matches[$index + 1][0][1] : strlen($content);
+			$end = $matches[$index + 1][0][1] ?? strlen($content);
 
 			$body = substr($content, $body_start, $end - $body_start);
 			$lines = preg_split('#(?:\r\n?|\n)#', $body);
@@ -262,18 +262,16 @@
 
 			$checksum = crc32($entry['error']);
 
-			if (!isset($errors[$checksum])) {
-				$errors[$checksum] = [
-					'error' => $entry['error'],
-					'backtrace' => $entry['backtrace'],
-					'occurrences' => 1,
-					'last_occurrence' => $entry['timestamp'],
-					'critical' => preg_match('#(Parse|Fatal) error:#is', $entry['error']) ? true : false,
-				];
-			} else {
-				$errors[$checksum]['occurrences']++;
-				$errors[$checksum]['last_occurrence'] = max($errors[$checksum]['last_occurrence'], $entry['timestamp']);
-			}
+			$errors[$checksum] ??= [
+				'error' => $entry['error'],
+				'backtrace' => $entry['backtrace'],
+				'occurrences' => 0,
+				'last_occurrence' => $entry['timestamp'],
+				'critical' => preg_match('#(Parse|Fatal) error:#is', $entry['error']) ? true : false,
+			];
+
+			$errors[$checksum]['occurrences']++;
+			$errors[$checksum]['last_occurrence'] = max($errors[$checksum]['last_occurrence'], $entry['timestamp']);
 		}
 
 		uasort($errors, function($a, $b) {

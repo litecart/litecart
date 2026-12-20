@@ -30,12 +30,8 @@
 			$monthly_sales[$year][$month]['year'] = $year;
 			$monthly_sales[$year][$month]['month'] = $month;
 			$monthly_sales[$year][$month]['label'] = f::datetime_format('%b', $timestamp);
-			if (!isset($monthly_sales[$year][$month]['num_orders'])) {
-				$monthly_sales[$year][$month]['num_orders'] = 0;
-			}
-			if (!isset($monthly_sales[$year][$month]['total_sales'])) {
-				$monthly_sales[$year][$month]['total_sales'] = 0;
-			}
+			$monthly_sales[$year][$month]['num_orders'] ??= 0;
+			$monthly_sales[$year][$month]['total_sales'] ??= 0;
 		}
 
 		ksort($monthly_sales);
@@ -96,12 +92,8 @@
 		for ($timestamp=time(); strtotime('-7 days') < $timestamp; $timestamp = strtotime('-1 day', $timestamp)) {
 			$daily_sales[date('N', $timestamp)]['label'] = f::datetime_format('%a', $timestamp);
 
-			if (!isset($daily_sales[date('N', $timestamp)]['total_sales'])) {
-				$daily_sales[date('N', $timestamp)]['total_sales'] = 0;
-			}
-			if (!isset($daily_sales[date('N', $timestamp)]['average_sales'])) {
-				$daily_sales[date('N', $timestamp)]['average_sales'] = 0;
-			}
+			$daily_sales[date('N', $timestamp)]['total_sales'] ??= 0;
+			$daily_sales[date('N', $timestamp)]['average_sales'] ??= 0;
 		}
 
 ?>

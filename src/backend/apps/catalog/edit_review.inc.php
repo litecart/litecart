@@ -42,7 +42,7 @@
 				throw new Exception(t('error_missing_name', 'You must enter a name'));
 			}
 
-			if (!isset($_POST['status'])) $_POST['status'] = '0';
+			$_POST['status'] ??= '0';
 			if (empty($_POST['attachments'])) $_POST['attachments'] = [];
 
 			foreach ([

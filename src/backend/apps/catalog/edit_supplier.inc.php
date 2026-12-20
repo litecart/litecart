@@ -33,7 +33,7 @@
 				throw new Exception(t('error_must_provide_name', 'You must provide a name'));
 			}
 
-			if (!isset($_POST['status'])) $_POST['status'] = '0';
+			$_POST['status'] ??= '0';
 
 			foreach ([
 				'code',

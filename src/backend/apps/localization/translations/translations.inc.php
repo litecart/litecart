@@ -49,9 +49,7 @@
 	$collections_by_entity = [];
 	foreach ($collections as $collection) {
 		if (empty($collection['translatable'])) continue;
-		if (!isset($collections_by_entity[$collection['entity']])) {
-			$collections_by_entity[$collection['entity']] = $collection;
-		}
+		$collections_by_entity[$collection['entity']] ??= $collection;
 	}
 
 	if (isset($_POST['save'])) {

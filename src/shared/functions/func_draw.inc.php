@@ -570,13 +570,9 @@
 			list($regular_price, $final_price) = [$final_price, $regular_price];
 		}
 
-		if (!isset($currency_code)) {
-			$currency_code = currency::$selected['code'];
-		}
+		$currency_code ??= currency::$selected['code'];
 
-		if (!isset($currency_value)) {
-			$currency_value = currency::$selected['value'];
-		}
+		$currency_value ??= currency::$selected['value'];
 
 		$price_tag = ['<div class="price-tag">'];
 

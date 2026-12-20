@@ -162,13 +162,9 @@
 
 		try {
 
-			if (!isset($_POST['different_shipping_address'])) {
-				$_POST['different_shipping_address'] = 0;
-			}
+			$_POST['different_shipping_address'] ??= 0;
 
-			if (!isset($_POST['newsletter'])) {
-				$_POST['newsletter'] = 0;
-			}
+			$_POST['newsletter'] ??= 0;
 
 			if (empty($_POST['firstname'])) {
 				throw new Exception(t('error_must_provide_firstname', 'You must provide a first name'));

@@ -40,9 +40,7 @@
 
 			$order = new ent_order();
 
-			if (!isset(session::$data['checkout_order'])) {
-				session::$data['checkout_order'] = $order->data;
-			}
+			session::$data['checkout_order'] ??= $order->data;
 
 			// A new checkout starts without a confirmation intent
 			unset(session::$data['checkout']['confirmed'], session::$data['checkout']['confirm_token']);

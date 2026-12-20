@@ -141,9 +141,7 @@
 			self::$settings = settings::get('template_settings') ? json_decode(settings::get('template_settings'), true) : [];
 
 			foreach ($template_config as $setting) {
-				if (!isset(self::$settings[$setting['key']])) {
-					self::$settings[$setting['key']] = $setting['default_value'];
-				}
+				self::$settings[$setting['key']] ??= $setting['default_value'];
 			}
 		}
 
@@ -490,9 +488,7 @@
 
 		public static function add_csp(string $type, string|array $values): void {
 
-			if (!isset(self::$csp[$type])) {
-				self::$csp[$type] = [];
-			}
+			self::$csp[$type] ??= [];
 
 			if (is_string($values)) {
 				$values = f::string_split($values, ' ');

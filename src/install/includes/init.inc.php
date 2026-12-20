@@ -30,7 +30,7 @@
 		foreach ($_SERVER['argv'] as $key => $arg) {
 			if ($key == 0) continue;
 			if (preg_match('#^--([a-z_][a-z0-9_]*)(?:=(.*))?$#', $arg, $matches)) {
-				$_REQUEST[$matches[1]] = isset($matches[2]) ? $matches[2] : false;
+				$_REQUEST[$matches[1]] = $matches[2] ?? false;
 			}
 		}
 	}

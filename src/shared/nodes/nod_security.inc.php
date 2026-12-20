@@ -23,9 +23,7 @@
 				'404_hits' => 0,
 				'page_loads' => 0,
 			] as $key => $default_value) {
-				if (!isset(self::$data[$key])) {
-					self::$data[$key] = $default_value;
-				}
+				self::$data[$key] ??= $default_value;
 			}
 
 			// Do we need to check if human?

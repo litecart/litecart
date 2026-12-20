@@ -84,7 +84,7 @@ table.items tbody tr:nth-child(11) {
 				<div class="col-6 shipping-address">
 					<div class="rounded-rectangle">
 						<div class="label"><?= t('title_shipping_address', 'Shipping Address') ?></div>
-						<div class="value"><?= nl2br(f::escape_html(f::format_address($order['customer']['shipping_address']))) ?></div>
+						<address class="value"><?= nl2br(f::escape_html(f::format_address($order['customer']['shipping_address']))) ?></address>
 					</div>
 
 					<div class="label"><?= t('title_email', 'Email') ?></div>
@@ -158,7 +158,7 @@ table.items tbody tr:nth-child(11) {
 		<div class="grid">
 			<div class="col-3">
 				<div class="label"><?= t('title_address', 'Address') ?></div>
-				<div class="value"><?= nl2br(settings::get('store_postal_address')) ?></div>
+				<address class="value"><?= nl2br(settings::get('store_postal_address')) ?></address>
 			</div>
 
 			<div class="col-3">

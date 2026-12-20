@@ -303,8 +303,8 @@
 
 						// Sort values
 						uasort($attribute_group->data['values'], function($a, $b) {
-							if (!isset($a['priority'])) $a['priority'] = '';
-							if (!isset($b['priority'])) $b['priority'] = '';
+							$a['priority'] ??= '';
+							$b['priority'] ??= '';
 
 							if ($a['priority'] == $b['priority']) {
 								return ($a['name'] < $b['name']) ? -1 : 1;

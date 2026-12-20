@@ -1,5 +1,10 @@
 @use '../../../../assets/litecore/scss/framework/media' as *;
 
+// Allow transitions to intrinsic keywords like height: auto (progressive enhancement)
+:root {
+	interpolate-size: allow-keywords;
+}
+
 .loader-wrapper {
 	position: fixed;
 	top: 50%;
@@ -165,10 +170,17 @@
 		}
 
 		.content {
+			height: 0;
 			max-height: 0;
 			overflow: hidden;
 			text-align: start;
-			transition: max-height 0.25s ease, padding 0.25s ease;
+			transition: height 0.25s ease, max-height 0.25s ease, padding 0.25s ease;
+		}
+
+		@media(prefers-reduced-motion: reduce) {
+			.content {
+				transition: none;
+			}
 		}
 
 		&:hover:not(:has(input[name$="_option[id]"]:checked), :has(input[name$="_option[id]"][disabled])) {
@@ -189,6 +201,7 @@
 			}
 
 			.content {
+				height: auto;
 				max-height: 200px;
 				overflow-y: auto;
 			}

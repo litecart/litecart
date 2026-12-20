@@ -195,8 +195,8 @@
 					$content = ['text' => (string)$content];
 				}
 
-				if (!isset($content['uri'])) $content['uri'] = $uri;
-				if (!isset($content['mimeType'])) $content['mimeType'] = $handler_mime;
+				$content['uri'] ??= $uri;
+				$content['mimeType'] ??= $handler_mime;
 
 				return $content;
 			};
