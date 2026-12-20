@@ -84,10 +84,10 @@
 
     private function _load_vmod($dom) {
 
-      $this->data['name'] = !empty($dom->getElementsByTagName('name')) ? $dom->getElementsByTagName('name')->item(0)->textContent : '';
-      $this->data['description'] = !empty($dom->getElementsByTagName('description')) ? $dom->getElementsByTagName('description')->item(0)->textContent : '';
-      $this->data['version'] = !empty($dom->getElementsByTagName('version')) ? $dom->getElementsByTagName('version')->item(0)->textContent : '';
-      $this->data['author'] = !empty($dom->getElementsByTagName('author')) ? $dom->getElementsByTagName('author')->item(0)->textContent : '';
+      $this->data['name'] = !empty($dom->getElementsByTagName('name')->item(0)) ? $dom->getElementsByTagName('name')->item(0)->textContent : '';
+      $this->data['description'] = !empty($dom->getElementsByTagName('description')->item(0)) ? $dom->getElementsByTagName('description')->item(0)->textContent : '';
+      $this->data['version'] = !empty($dom->getElementsByTagName('version')->item(0)) ? $dom->getElementsByTagName('version')->item(0)->textContent : '';
+      $this->data['author'] = !empty($dom->getElementsByTagName('author')->item(0)) ? $dom->getElementsByTagName('author')->item(0)->textContent : '';
 
       if ($install_node = $dom->getElementsByTagName('install')->item(0)) {
         $install = $install_node->textContent;
@@ -193,9 +193,9 @@
 
     private function _load_vqmod($dom) {
 
-      $this->data['name'] = $dom->getElementsByTagName('id')->item(0)->textContent;
-      $this->data['version'] = $dom->getElementsByTagName('version')->item(0)->textContent;
-      $this->data['author'] = $dom->getElementsByTagName('author')->item(0)->textContent;
+      $this->data['name'] = !empty($dom->getElementsByTagName('id')->item(0)) ? $dom->getElementsByTagName('id')->item(0)->textContent : '';
+      $this->data['version'] = !empty($dom->getElementsByTagName('version')->item(0)) ? $dom->getElementsByTagName('version')->item(0)->textContent : '';
+      $this->data['author'] = !empty($dom->getElementsByTagName('author')->item(0)) ? $dom->getElementsByTagName('author')->item(0)->textContent : '';
 
       $f = 0;
       foreach ($dom->getElementsByTagName('file') as $file_node) {
@@ -304,10 +304,10 @@
 
       $vmod_node = $dom->createElement('vmod');
 
-      $vmod_node->appendChild( $dom->createElement('name', $this->data['name']) );
-      $vmod_node->appendChild( $dom->createElement('version', $this->data['version']) );
-      $vmod_node->appendChild( $dom->createElement('description', $this->data['description']) );
-      $vmod_node->appendChild( $dom->createElement('author', $this->data['author']) );
+      $vmod_node->appendChild( $dom->createElement('name', (string)$this->data['name']) );
+      $vmod_node->appendChild( $dom->createElement('version', (string)$this->data['version']) );
+      $vmod_node->appendChild( $dom->createElement('description', (string)$this->data['description']) );
+      $vmod_node->appendChild( $dom->createElement('author', (string)$this->data['author']) );
 
     // Settings
       foreach ($this->data['settings'] as $setting) {

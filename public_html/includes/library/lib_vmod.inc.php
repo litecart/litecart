@@ -434,15 +434,15 @@
       }
 
       if (empty($dom->getElementsByTagName('name')->item(0))) {
-        throw new Exception('File is missing the name element');
+        throw new Exception("vMod is missing the name element ($file)");
       }
 
       $vmod = [
         'type' => 'vmod',
         'id' => preg_replace('#\.(xml|disabled)$#', '', pathinfo($file, PATHINFO_FILENAME)),
         'name' => $dom->getElementsByTagName('name')->item(0)->textContent,
-        'version' => $dom->getElementsByTagName('version')->item(0)->textContent,
-        'author' => !empty($dom->getElementsByTagName('author')) ? $dom->getElementsByTagName('author')->item(0)->textContent : '',
+        'version' => !empty($dom->getElementsByTagName('version')->item(0)) ? $dom->getElementsByTagName('version')->item(0)->textContent : '',
+        'author' => !empty($dom->getElementsByTagName('author')->item(0)) ? $dom->getElementsByTagName('author')->item(0)->textContent : '',
         'date_modified' => date('Y-m-d H:i:s', filemtime($file)),
         'settings' => [],
         'files' => [],
@@ -466,7 +466,7 @@
       }
 
       if (empty($dom->getElementsByTagName('file'))) {
-        throw new Exception('File has no defined files to modify');
+        throw new Exception("vMod has no defined files to modify ($file)");
       }
 
       foreach ($dom->getElementsByTagName('file') as $file_node) {
@@ -599,7 +599,7 @@
                 break;
 
               default:
-                throw new Exception("Unknown value \"$method\" for operation method (before|after|replace|bottom|top|all)");
+                throw new Exception("Unknown operation method for vMod. Got \"$method\" while expecting before|after|replace|bottom|top|all. ($file)");
                 continue 2;
             }
           }
@@ -624,29 +624,29 @@
     public static function parse_vqmod($dom, $file) {
 
       if ($dom->documentElement->tagName != 'modification') {
-        throw new Exception("File is not a valid vQmod");
+        throw new Exception("File is not a valid vQmod ($file)");
       }
 
       if (empty($dom->getElementsByTagName('id')->item(0))) {
-        throw new Exception("File is missing the id element -- ". pathinfo($file, PATHINFO_FILENAME));
+        throw new Exception("vQmod is missing the id element ($file)");
       }
 
       $mod = [
         'id' => preg_replace('#\.(xml|disabled)$#', '', pathinfo($file, PATHINFO_FILENAME)),
         'type' => 'vqmod',
         'name' => $dom->getElementsByTagName('id')->item(0)->textContent,
-        'version' => $dom->getElementsByTagName('version')->item(0)->textContent,
-        'author' => !empty($dom->getElementsByTagName('author')) ? $dom->getElementsByTagName('author')->item(0)->textContent : '',
+        'version' => !empty($dom->getElementsByTagName('version')->item(0)) ? $dom->getElementsByTagName('version')->item(0)->textContent : '',
+        'author' => !empty($dom->getElementsByTagName('author')->item(0)) ? $dom->getElementsByTagName('author')->item(0)->textContent : '',
         'date_modified' => date('Y-m-d H:i:s', filemtime($file)),
         'files' => [],
       ];
 
-      if (empty($vmod['version'])) {
-        $vmod['version'] = date('Y-m-d', filemtime($file));
+      if (empty($mod['version'])) {
+        $mod['version'] = date('Y-m-d', filemtime($file));
       }
 
       if (empty($dom->getElementsByTagName('file'))) {
-        throw new Exception("File has no defined files to modify");
+        throw new Exception("vQmod has no defined files to modify ($file)");
       }
 
       foreach ($dom->getElementsByTagName('file') as $file_node) {
