@@ -72,7 +72,7 @@
 
 			return [
 				'order_status_id' => $this->settings['order_status_id'],
-				'payment_transaction_id' => '',
+				'transaction_id' => '',
 				'errors' => '',
 			];
 		}

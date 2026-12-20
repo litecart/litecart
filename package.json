@@ -25,10 +25,10 @@
 	"scripts": {
 		"archive": "git archive --format=zip -o latest.zip HEAD",
 		"build": "gulp build",
+		"build:fonticons": "gulp update:icons",
 		"build:watch": "gulp build:watch",
 		"changelog": "git log --oneline 'master'..'dev' > changelog.txt",
 		"hash": "php .git-hooks/post-commit.d/calculate_checksums.php",
-		"update:icons": "gulp update:icons",
 		"lint:js": "eslint \"src/**/*.{js,php,html}\"",
 		"lint:css": "stylelint \"src/**/*.{php,html}\" --fix --allow-empty-input --custom-syntax postcss-html",
 		"lint:scss": "stylelint \"src/**/*.scss\" --fix --allow-empty-input --custom-syntax postcss-scss",
@@ -42,7 +42,7 @@
 		"update": "bun update --latest"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.1",
+		"@playwright/test": "^1.66.0",
 		"@sequencemedia/gulp-clean-css": "^1.0.285",
 		"@sequencemedia/gulp-sourcemaps": "^1.0.301",
 		"editorconfig-checker": "^7.0.0",
@@ -62,7 +62,8 @@
 		"phplint": "^2.0.5",
 		"postcss-html": "^2.0.1",
 		"postcss-scss": "^4.0.9",
-		"stylelint": "^18.1.0",
+		"sass": "^2.0.0",
+		"stylelint": "^18.2.0",
 		"stylelint-config-standard-scss": "^18.0.0"
 	}
 }

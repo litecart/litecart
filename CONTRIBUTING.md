@@ -4,15 +4,31 @@ Github Repository: https://www.github.com/litecart/litecart
 Repository URL: https://www.github.com/litecart/litecart.git
 Branch Name: `dev-major`
 
+## Coding Standards
 
-# Changelog / Commit Messages
+Follow the guidelines in [STANDARD.md](STANDARD.md) and the philosophy in [NoNonsenseCoding.md](NoNonsenseCoding.md).
 
-		! means critical
-		+ means added
-		- means removed
-		* means changed
+Key principles:
 
-	Examples:
+- Keep it simple — no overcomplicated abstractions
+- No third-party dependencies unless absolutely necessary
+- Use full, descriptive names — no cryptic abbreviations
+- Tabs for indentation, single quotes for PHP/JS, double quotes for HTML
+- Functions return data, never echo directly
+
+## Commit Messages
+
+    ! means critical
+    + means added
+    - means removed
+    * means changed
+
+Examples:
+
+    ! Fix critical rendering issue in litebox
+    + Add touch/swipe support to carousel
+    - Remove deprecated panel component
+    * Improve waitFor() timeout handling
 
 		! Fix critical issue where beer was not coming out of the tap
 		* Replaced the smaller plate with a larger one

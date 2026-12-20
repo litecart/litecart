@@ -287,17 +287,18 @@
 
 						</div>
 					</fieldset>
-			</div>
+				</div>
 
-			<div class="col-md-6">
-				<fieldset>
-					<legend><?= t('title_upload_new_addon', 'Upload a New Add-on') ?>:</legend>
+				<div class="col-md-6">
+					<fieldset>
+						<legend><?= t('title_upload_new_addon', 'Upload a New Add-on') ?>:</legend>
 
-					<div class="input-group">
-						<?= f::form_input_file('addon', ['accept' => 'application/zip,application/xml']) ?>
-						<?= f::form_button('upload', t('title_upload', 'Upload'), 'submit') ?>
-					</div>
-				</fieldset>
+						<div class="input-group">
+							<?= f::form_input_file('addon', ['accept' => 'application/zip,application/xml']) ?>
+							<?= f::form_button('upload', t('title_upload', 'Upload'), 'submit') ?>
+						</div>
+					</fieldset>
+				</div>
 			</div>
 		</div>
 

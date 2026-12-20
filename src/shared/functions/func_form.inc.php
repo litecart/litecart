@@ -168,6 +168,7 @@
 				'</div>',
 			]),
 			'send' => f::form_button('send', t('title_send', 'Send'), 'submit', ['class' => 'btn btn-success', ...$attributes], 'send'),
+			default => null,
 		};
 
 		if (!$button) {
@@ -1022,31 +1023,30 @@
 
 		if (is_string($options)) {
 			$options = match($options) {
-
 				'a/i' => [
 					'1' => t('title_active', 'Active'),
 					'0' => t('title_inactive', 'Inactive'),
 				],
-
 				'e/d' => [
 					'1' => t('title_enabled', 'Enabled'),
 					'0' => t('title_disabled', 'Disabled'),
 				],
-
+				'i/o' => [
+					'1' => 'I',
+					'0' => 'O',
+				],
+				'o/o' => [
+					'1' => t('title_on', 'On'),
+					'0' => t('title_off', 'Off'),
+				],
+				't/f' => [
+					'1' => t('title_true', 'True'),
+					'0' => t('title_false', 'False'),
+				],
 				'y/n' => [
 					'1' => t('title_yes', 'Yes'),
 					'0' => t('title_no', 'No'),
 				],
-
-				'o/o' => [
-						'1' => t('title_on', 'On'),
-						'0' => t('title_off', 'Off'),
-					],
-
-				't/f' => [
-						'1' => t('title_true', 'True'),
-						'0' => t('title_false', 'False'),
-					],
 			};
 
 			if (!$options) {
@@ -1086,6 +1086,34 @@
 		}
 
 		return f::draw_element('div', ['class' => 'form-toggle', ...$attributes], $content);
+	}
+
+	function form_toggle_buttons(string $name, array $options, bool|string $input=true, array|string $attributes=[]): string {
+
+		if ($input === true) {
+			$input = form_reinsert_value($name);
+		}
+
+		$attributes = is_array($attributes) ? $attributes : form_attributes($attributes);
+
+		$content = '';
+
+		foreach ($options as $key => $option) {
+
+			if (!is_array($option)) {
+				$option = [$key, $option];
+			}
+
+			$active = ($option[0] == $input);
+
+			$content .= implode(PHP_EOL, [
+				'    <label class="btn btn-default'. ($active ? ' active' : '') .'">',
+				'      <input type="radio" name="'. f::escape_attr($name) .'" value="'. f::escape_attr($option[0]) .'" hidden'. ($active ? ' checked' : '') . (!empty($option[2]) ? ' '. $option[2] : '') .'>'. f::escape_html($option[1]),
+				'    </label>'
+			]);
+		}
+
+		return f::draw_element('div', ['class' => 'btn-group', ...$attributes], $content);
 	}
 
 	##################################
@@ -1768,6 +1796,33 @@
 			return form_select_multiple($name, $options, $input, $attributes);
 		} else {
 			array_unshift($options, ['', '-- '. t('title_select', 'Select') . ' --']);
+			return form_select($name, $options, $input, $attributes);
+		}
+	}
+
+	function form_select_address(string $name, bool|array|string $input=true, array|string $attributes=[], int $customer_id=0): string {
+
+		if (!$customer_id) {
+			$customer_id = (int)(is_array(customer::$data) ? (customer::$data['id'] ?? 0) : 0);
+		}
+
+		$options = [];
+
+		if ($customer_id) {
+			$options = database::query(
+				"select * from ". DB_PREFIX ."customers_addresses
+				where customer_id = ". (int)$customer_id ."
+				order by id asc;"
+			)->fetch_all(function($address){
+				$formatted_address = preg_replace('#\s+#', ' ', f::format_address($address));
+				return [$address['id'], f::escape_html($formatted_address)];
+			});
+		}
+
+		if (preg_match('#\[\]$#', $name)) {
+			return form_select_multiple($name, $options, $input, $attributes);
+		} else {
+			array_unshift($options, ['', '-- '. t('title_select', 'Select') .' --']);
 			return form_select($name, $options, $input, $attributes);
 		}
 	}

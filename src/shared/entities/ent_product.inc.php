@@ -555,7 +555,7 @@
 			}
 
 			if (!is_dir('storage://images/products/')) {
-				mkdir('storage://images/products/', 2775, true);
+				mkdir('storage://images/products/', 02775, true);
 			}
 
 			if (!$image = new ent_image($file)) {

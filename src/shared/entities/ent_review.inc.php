@@ -158,7 +158,7 @@
 			}
 
 			if (!is_dir('storage://reviews/attachments/')) {
-				mkdir('storage://reviews/attachments/', 2775, true);
+				mkdir('storage://reviews/attachments/', 02775, true);
 			}
 
 			$file = null;

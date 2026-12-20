@@ -384,8 +384,9 @@
 						</div>
 					</label>
 
-				</div>
 				<?php } ?>
+
+				</div>
 
 				<div class="col-md-4">
 					<div id="app-permissions" class="form-group">

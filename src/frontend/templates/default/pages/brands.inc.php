@@ -4,9 +4,9 @@
 
 		<article id="box-brands" class="card" aria-label="<?= f::escape_attr(t('title_brands', 'Brands')) ?>">
 
-			<div class="card-header">
+			<header class="card-header">
 				<h1 class="card-title"><?= t('title_brands', 'Brands') ?></h1>
-			</div>
+			</header>
 
 			<div class="card-body">
 				<ul class="listing brands" role="list">

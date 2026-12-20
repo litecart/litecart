@@ -411,8 +411,8 @@
 
 					$data = implode("\r\n", [
 						...$headers,
-						$body,
 						'',
+						preg_replace('#^\.#m', '..', $body),
 						'',
 					]);
 

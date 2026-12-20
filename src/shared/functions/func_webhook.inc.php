@@ -39,7 +39,7 @@
 
 				database::query(
 					"update ". DB_PREFIX ."webhooks
-					set last_sent = '". database::input(date('Y-m-d H:i:s')) ."'
+					set sent_at = '". database::input(date('Y-m-d H:i:s')) ."'
 					where id = ". (int)$webhook['id'] ."
 					limit 1;"
 				);

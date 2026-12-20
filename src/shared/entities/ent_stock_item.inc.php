@@ -318,7 +318,7 @@
 			}
 
 			if (!is_dir('storage://images/stock_items/')){
-				mkdir('storage://images/stock_items/', 2775, true);
+				mkdir('storage://images/stock_items/', 02775, true);
 			}
 
 			$image = new ent_image($file);
@@ -376,7 +376,7 @@
 			}
 
 			if (!is_dir('storage://files/')){
-				mkdir('storage://files/', 2775, true);
+				mkdir('storage://files/', 02775, true);
 			}
 
 			if (is_file($this->data['file'])) {

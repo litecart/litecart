@@ -121,7 +121,7 @@
 			}
 
 			foreach (array_keys($_FILES['files']['tmp_name']) as $key) {
-				$new_file = $addon->data['location'] . f::file_strip_path($_POST['paths'][$key]);
+				$new_file = $addon->data['location'] . ltrim(f::file_resolve_path($_POST['paths'][$key]), '/');
 				mkdir(dirname($new_file), 02775, true);
 				move_uploaded_file($_FILES['files']['tmp_name'][$key], $new_file);
 			}
@@ -147,7 +147,7 @@
 				throw new Exception(t('error_must_provide_file', 'You must provide a file'));
 			}
 
-			$file = $addon->data['location'] . f::file_strip_path($_POST['file']);
+			$file = $addon->data['location'] . ltrim(f::file_resolve_path($_POST['file']), '/');
 
 			if (!file_exists($file)) {
 				throw new Exception(t('error_file_does_not_exist', 'File does not exist'));
@@ -166,7 +166,7 @@
 						throw new Exception(t('error_must_provide_new_name', 'You must provide a new name'));
 					}
 
-					f::file_move($file, $addon->data['location'] . f::file_strip_path($_POST['new_name']));
+					f::file_move($file, $addon->data['location'] . ltrim(f::file_resolve_path($_POST['new_name']), '/'));
 
 					break;
 
@@ -416,12 +416,12 @@ textarea.warning {
 }
 </style>
 
-<div class="card">
-	<div class="card-header">
+<article class="card">
+	<header class="card-header">
 		<div class="card-title">
 			<?= $app_icon ?> <?= !empty($addon->data['id']) ? t('title_edit_addon', 'Edit Add-on') : t('title_create_new_addon', 'Create New Add-on') ?>
 		</div>
-	</div>
+	</header>
 
 	<?= f::form_begin('addon_form', 'post', false, true) ?>
 
@@ -435,7 +435,7 @@ textarea.warning {
 
 		<div class="card-body">
 			<div class="tab-contents">
-				<div id="tab-general" class="tab-content active">
+				<section id="tab-general" class="tab-content active">
 
 					<div class="grid">
 						<div class="col-md-4">
@@ -533,9 +533,9 @@ textarea.warning {
 						</div>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-modifications" class="tab-contents">
+				<section id="tab-modifications" class="tab-content">
 
 					<h2><?= t('title_modifications', 'Modifications') ?></h2>
 
@@ -551,7 +551,7 @@ textarea.warning {
 					<div id="files" class="tab-contents">
 
 						<?php if (!empty($_POST['files'])) foreach (array_keys($_POST['files']) as $f) { ?>
-						<div id="tab-<?= $f ?>" class="tab-contents" data-tab-index="<?= $f ?>">
+						<section id="tab-<?= $f ?>" class="tab-content<?= (isset($_POST['files'][$f]['disabled']) && $_POST['files'][$f]['disabled'] == '1') ? ' disabled' : '' ?>" data-tab-index="<?= $f ?>">
 
 							<div class="grid">
 								<div class="col-md-6">
@@ -572,7 +572,7 @@ textarea.warning {
 
 									<div class="operations">
 										<?php $i=1; foreach (array_keys($_POST['files'][$f]['operations']) as $o) { ?>
-										<fieldset class="operation">
+										<fieldset class="operation<?= (isset($_POST['files'][$f]['operations'][$o]['disabled']) && $_POST['files'][$f]['operations'][$o]['disabled'] == '1') ? ' disabled' : '' ?>">
 
 											<div class="float-end">
 												<a class="btn btn-default btn-sm move-up" href="#"><?= f::draw_fonticon('move-up') ?></a>
@@ -660,13 +660,12 @@ textarea.warning {
 								</div>
 							</div>
 
-						</div>
+						</section>
 						<?php } ?>
 					</div>
+				</section>
 
-				</div>
-
-				<div id="tab-aliases" class="tab-contents">
+				<section id="tab-aliases" class="tab-content">
 
 					<h2><?= t('title_aliases', 'Aliases') ?></h2>
 
@@ -709,9 +708,9 @@ textarea.warning {
 						<?= f::form_button('add_alias', t('title_add_alias', 'Add Alias'), 'button', ['class' => 'btn btn-default'], 'add') ?>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-settings" class="tab-contents">
+				<section id="tab-settings" class="tab-content">
 
 					<h2><?= t('title_settings', 'Settings') ?></h2>
 
@@ -773,9 +772,9 @@ textarea.warning {
 						<?= f::form_button('add_setting', t('title_add_setting', 'Add Setting'), 'button', ['class' => 'btn btn-default'], 'add') ?>
 					</div>
 
-				</div>
+				</section>
 
-				<div id="tab-install" class="tab-contents">
+				<section id="tab-install" class="tab-content">
 
 					<div class="grid">
 						<div class="col-md-6">
@@ -818,7 +817,7 @@ textarea.warning {
 						<?= f::form_button('add_patch', t('title_add_patch', 'Add Patch'), 'button', ['class' => 'btn btn-default'], 'add') ?>
 					</div>
 
-				</div>
+				</section>
 			</div>
 
 			<div class="card-action">
@@ -828,7 +827,7 @@ textarea.warning {
 			</div>
 		</div>
 	<?= f::form_end() ?>
-</div>
+</article>
 
 <div id="modal-uninstall" style="display: none;">
 	<?= f::form_begin('uninstall_form', 'post') ?>
@@ -848,7 +847,7 @@ textarea.warning {
 </div>
 
 <div id="new-tab-content-template" style="display: none;">
-	<div id="tab-new_tab_index" class="tab-contents">
+	<section id="tab-new_tab_index" class="tab-content">
 
 		<div class="grid">
 			<div class="col-md-6">
@@ -871,13 +870,14 @@ textarea.warning {
 			</div>
 		</div>
 
-	</div>
+	</section>
 </div>
 
 <div id="new-operation-template" style="display: none;">
 	<fieldset class="operation">
 
 		<div class="float-end">
+			<?= f::form_toggle_buttons('files[current_tab_index][operations][new_operation_index][disabled]', $disabled_options, '0', ['class' => 'btn-group operation-status']) ?>
 			<a class="btn btn-default btn-sm move-up" href="#"><?= f::draw_fonticon('move-up') ?></a>
 			<a class="btn btn-default btn-sm move-down" href="#"><?= f::draw_fonticon('move-down') ?></a>
 			<a class="btn btn-default btn-sm remove" href="#"><?= f::draw_fonticon('remove') ?></a>

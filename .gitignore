@@ -6,15 +6,17 @@
 !/src/**/.htaccess
 !/src/vendor/composer.json
 
+/migrations/.migrated
 /src/.well-known/
 /src/assets/litecore/svgs/
 /src/cgi-bin/
-/src/storage/
+/src/storage/addons/
 /src/storage/backups/
 /src/storage/cache/
 /src/storage/data/
 /src/storage/images/products/
 /src/storage/logs/
+/src/storage/vmods/
 /src/vendor/
 
 /src/storage/config.inc.php
@@ -25,7 +27,6 @@
 /src/google*.html
 /src/php.ini
 /src/robots.txt
-/migrations/.migrated
 /bun.lock
 /package-lock.json
 

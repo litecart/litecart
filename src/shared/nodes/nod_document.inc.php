@@ -203,13 +203,13 @@
 
 			// Custom CSS overrides
 			$custom_css_file = match(route::$selected['endpoint'] ?? null) {
-				'backend' => WS_DIR_APP . 'backend/template/css/custom.css',
-				'frontend' => WS_DIR_APP . 'frontend/templates/'.settings::get('template').'/css/custom.css',
-				default => WS_DIR_APP . 'frontend/templates/'.settings::get('template').'/css/custom.css',
+				'backend' => 'app://backend/template/css/custom.css',
+				'frontend' => 'app://frontend/templates/'.settings::get('template').'/css/custom.css',
+				default => 'app://frontend/templates/'.settings::get('template').'/css/custom.css',
 			};
 
 			if (is_file($custom_css_file)) {
-				self::load_style($custom_css_file);
+				self::load_style($custom_css_file, 'custom_css');
 			}
 		}
 

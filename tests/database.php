@@ -42,7 +42,7 @@
 				FROM information_schema.columns, (SELECT @row := 0) r
 				LIMIT 50
 			) t;"
-		)->fetch_page(null, null, $page, 25, $num_rows, $num_pages);
+		)->fetch_page(null, null, 1, 25, $num_rows, $num_pages);
 
 		if (count($rows) != 25) {
 			throw new Exception('Expected 25 rows on first page, got '. count($rows));

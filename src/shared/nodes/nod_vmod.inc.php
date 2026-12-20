@@ -3,7 +3,7 @@
 	class vmod {
 
 		public static  $enabled = true;                // Bool whether or not to enable this feature
-		private static $aliases = [];                  // Array of path aliases ['pattern' => 'replace']
+		public static  $aliases = [];                  // Array of path aliases ['pattern' => 'replace']
 		private static $_checked = [];                 // Array of files that have already passed check() and
 		private static $_checksums = [];               // Array of checksums for time comparison
 		private static $_files_to_modifications = [];  // Array of references to modifications
@@ -636,12 +636,18 @@
 
 			foreach ($dom->getElementsByTagName('file') as $file_node) {
 
+				// Skip disabled file directives
+				if ($file_node->hasAttribute('disabled')) continue;
+
 				$vmod_file = [
 					'name' => $file_node->getAttribute('name'),
 					'operations' => [],
 				];
 
 				foreach ($file_node->getElementsByTagName('operation') as $operation_node) {
+
+					// Skip disabled operations
+					if ($operation_node->hasAttribute('disabled')) continue;
 
 					// On Error
 					$onerror = $operation_node->getAttribute('onerror');

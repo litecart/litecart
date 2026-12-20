@@ -341,6 +341,10 @@
 			// URL decode any encoded path segments
 			$path = urldecode(parse_url($path, PHP_URL_PATH));
 
+			// Remove control characters and traversal segments that survived the decoding
+			$path = preg_replace('#[\x00-\x1F\x7F]+#', '', (string)$path);
+			$path = implode('/', array_filter(explode('/', $path), fn($s) => $s !== '..' && $s !== '.'));
+
 			// Remove path to the application directory
 			$path = preg_replace('#^'. WS_DIR_APP .'#', '', $path);
 

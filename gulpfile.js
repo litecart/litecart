@@ -14,7 +14,7 @@ import { Transform } from 'stream';
 import packageData from './package.json' with { type: 'json' };
 
 const sass = gulpSass(dartSass);
-const sassOptions = { charset: false, silenceDeprecations: ['legacy-js-api'] };
+const sassOptions = { charset: false };
 
 const banner = [
 	'/*!',
@@ -97,14 +97,14 @@ gulp.task('js-framework', function() {
 });
 
 gulp.task('scss-backend', function() {
-	gulp.src('src/backend/template/scss/vari*bles.scss')
+	const variables = gulp.src('src/backend/template/scss/[v]aribles.scss') // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify())
 		.pipe(gulp.dest('src/backend/template/css/', { overwrite: true }));
 
 	// Unminified app.css (no sourcemap)
-	gulp.src(['src/backend/template/scss/app/[m]ain.scss']) // Glob star to prevent error "File not found with singular glob"
+	const regular = gulp.src(['src/backend/template/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify())
@@ -112,15 +112,17 @@ gulp.task('scss-backend', function() {
 		.pipe(gulp.dest('src/backend/template/css/', { overwrite: true }));
 
 	// Minified app.min.css with sourcemap referencing app.scss
-	return gulp.src(['src/backend/template/scss/app/[m]ain.scss']) // Glob star to prevent error "File not found with singular glob"
+	const minified = gulp.src(['src/backend/template/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sourcemaps.init())
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
-		.pipe(tabify())
+		.pipe(tabify()) // Use tab indentation
 		.pipe(cleancss())
 		.pipe(rename({ basename: 'app', extname: '.min.css' }))
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/backend/template/css/', { overwrite: true }));
+
+	return Promise.all([variables, regular, minified])
 });
 
 // Build and uglify JS files
@@ -150,14 +152,14 @@ gulp.task('js-trumbowyg', function() {
 });
 
 gulp.task('scss-frontend', function() {
-	gulp.src('src/frontend/templates/default/scss/vari*bles.scss')
+	const variables = gulp.src('src/frontend/templates/default/scss/[v]ari*bles.scss') // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify()) // Use tab indentation
 		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
 
 	// Store-front application styles: scss/app/main.scss → css/app.css
-	const appStyles = gulp.src(['src/frontend/templates/default/scss/app/[m]ain.scss']) // Glob star to prevent error "File not found with singular glob"
+	const appStyles = gulp.src(['src/frontend/templates/default/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sourcemaps.init())
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(tabify()) // Use tab indentation
@@ -181,7 +183,7 @@ gulp.task('scss-frontend', function() {
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
 
-	return Promise.all([appStyles, pageStyles]);
+	return Promise.all([variables, appStyles, pageStyles]);
 });
 
 gulp.task('js-frontend', function() {
@@ -212,7 +214,7 @@ gulp.task('scss-trumbowyg', function() {
 
 // Lint PHP files
 gulp.task('phplint', function() {
-  return gulp
+	return gulp
 		.src('src/**/*.php')
 		.pipe(phplint())
 		.pipe(phplint.reporter('fail'));

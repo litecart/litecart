@@ -144,7 +144,7 @@
 	function array_get_random(array $array):mixed {
 		if (!$array || !is_array($array)) return false;
 		shuffle($array);
-		return current($array) || false;
+		return current($array);
 	}
 
 	// Determine the maximum depth of a multidimensional array

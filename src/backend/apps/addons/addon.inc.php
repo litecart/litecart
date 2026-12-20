@@ -61,6 +61,10 @@
 
 	$vmod = vmod::parse_xml(null, $addon->data['location'] . 'vmod.xml');
 
+	if ($vmod === null) {
+		throw new Exception('Not a valid vMod file');
+	}
+
 ?>
 <style>
 pre {

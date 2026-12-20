@@ -18,7 +18,7 @@
 			}
 
 			if (!is_dir($dir = 'storage://cache/sitemap/')) {
-				mkdir($dir, 2775, true);
+				mkdir($dir, 02775, true);
 			}
 
 			// Clean up previous sitemaps
