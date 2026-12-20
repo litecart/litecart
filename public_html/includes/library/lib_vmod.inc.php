@@ -258,8 +258,10 @@
         return FS_DIR_STORAGE . (self::$_checked[$original_file] = $original_file);
       }
 
-    // Write modified file
-      file_put_contents(FS_DIR_STORAGE . $modified_file, $buffer, LOCK_EX);
+    // Write modified file atomically, a half written file cannot be required
+      $temp_file = FS_DIR_STORAGE . $modified_file .'.'. getmypid() .'.tmp';
+      file_put_contents($temp_file, $buffer, LOCK_EX);
+      rename($temp_file, FS_DIR_STORAGE . $modified_file);
 
     // Update checked cache
       if (!isset(self::$_checked[$original_file]) || self::$_checksums[$original_file] != $checksum) {
