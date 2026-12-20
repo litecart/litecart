@@ -245,17 +245,28 @@
     $_SERVER['REQUEST_URI'] = '/';
     $_SERVER['SERVER_NAME'] = 'localhost';
     $_SERVER['SERVER_PORT'] = '80';
-    $_SERVER['SERVER_PROTOCOL'] = 'https';
+    $_SERVER['SERVER_PROTOCOL'] = 'http';
     $_SERVER['SERVER_SOFTWARE'] = 'CLI';
     $_SERVER['SCRIPT_FILENAME'] = isset($argv[0]) ? $argv[0] : 'index.php';
   }
 
-  if (!isset($_SERVER['SERVER_SOFTWARE'])) {
-    $_SERVER['SERVER_SOFTWARE'] = 'Unknown';
-  }
-
-  if (empty($_SERVER['HTTPS'])) {
-    $_SERVER['HTTPS'] = 'off';
+  // Set defaults for some $_SERVER variables that can be missing in some environments
+  foreach ([
+    'DOCUMENT_ROOT' => realpath(__DIR__.'/..'),
+    'HTTPS' => 'off',
+    'REMOTE_ADDR' => '127.0.0.1',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_URI' => '/',
+    'SERVER_NAME' => 'localhost',
+    'SERVER_PORT' => '80',
+    'SERVER_PROTOCOL' => 'http',
+    'SERVER_SOFTWARE' => 'Unknown',
+    'SCRIPT_FILENAME' => isset($argv[0]) ? $argv[0] : 'index.php',
+    'HTTP_USER_AGENT' => '',
+  ] as $key => $value) {
+    if (!isset($_SERVER[$key])) {
+      $_SERVER[$key] = $value;
+    }
   }
 
   // Unset a bogus Host header (validate without the :port suffix)
@@ -268,10 +279,6 @@
 
   if (empty($_SERVER['HTTP_HOST'])) {
     $_SERVER['HTTP_HOST'] = $_SERVER['SERVER_NAME'];
-  }
-
-  if (!isset($_SERVER['HTTP_USER_AGENT'])) {
-    $_SERVER['HTTP_USER_AGENT'] = '';
   }
 
 // Polyfill PHP_AUTH_USER/PHP_AUTH_PW from HTTP_AUTHORIZATION when running under CGI/FastCGI
