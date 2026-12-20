@@ -135,6 +135,7 @@
 
         $this->data['files'][$f] = [
           'name' => $file_node->getAttribute('name'),
+          'disabled' => ($file_node->hasAttribute('disabled') ? true : false),
           'operations' => [],
         ];
 
@@ -147,6 +148,7 @@
             'find' => [],
             'insert' => [],
             'onerror' => $operation_node->getAttribute('onerror'),
+            'disabled' => ($operation_node->hasAttribute('disabled') ? true : false),
           ];
 
           if ($find_node = $operation_node->getElementsByTagName('find')->item(0)) {
@@ -205,6 +207,7 @@
 
         $this->data['files'][$f] = [
           'name' => implode(',', $patterns),
+          'disabled' => $file_node->hasAttribute('disabled'),
           'operations' => [],
         ];
 
@@ -216,6 +219,7 @@
             'find' => [],
             'insert' => [],
             'onerror' => '',
+            'disabled' => $operation_node->hasAttribute('disabled'),
           ];
 
           switch ($file_node->getAttribute('name')) {
@@ -366,6 +370,12 @@
         $attribute->value = $file['name'];
         $file_node->appendChild($attribute);
 
+      // Disabled
+        if (!empty($file['disabled'])) {
+          $attribute = $dom->createAttribute('disabled');
+          $file_node->setAttributeNode($attribute);
+        }
+
         foreach ($file['operations'] as $operation) {
           $operation_node = $dom->createElement('operation');
 
@@ -375,6 +385,12 @@
               $attribute->value = $operation[$attribute_name];
               $operation_node->appendChild($attribute);
             }
+          }
+
+        // Disabled
+          if (!empty($operation['disabled'])) {
+            $attribute = $dom->createAttribute('disabled');
+            $operation_node->setAttributeNode($attribute);
           }
 
         // Find

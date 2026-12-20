@@ -206,6 +206,18 @@ html.dark-mode .operation {
   background: #232a3e;
 }
 
+/* Disabled directives are faded out */
+.tab-pane.disabled,
+.operation.disabled {
+  opacity: 0.5;
+}
+
+/* Disabled directive toggles are compact */
+.btn-group.file-status,
+.btn-group.operation-status {
+  font-size: .8em;
+}
+
 .nav-tabs .fa-times {
   color: #c00;
 }
@@ -358,8 +370,10 @@ textarea.warning {
                     </div>
 
                     <div class="col-md-2" style="align-self: center;">
-                      <?php echo functions::form_draw_button('aliases[new_alias_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>
-                      <?php echo functions::form_draw_button('aliases[new_alias_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>
+                      <div class="btn-group">
+                        <?php echo functions::form_draw_button('aliases[new_alias_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>
+                        <?php echo functions::form_draw_button('aliases[new_alias_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>
+                      </div>
                       <?php echo functions::form_draw_button('aliases[new_alias_index][remove]', functions::draw_fonticon('remove'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_remove', 'Remove')) .'"'); ?>
                     </div>
                   </div>
@@ -389,12 +403,22 @@ textarea.warning {
           <div id="files" class="tab-content">
 
             <?php if (!empty($_POST['files'])) foreach (array_keys($_POST['files']) as $f) { ?>
-            <div id="tab-<?php echo $f; ?>" data-tab-index="<?php echo $f; ?>" class="tab-pane">
+            <div id="tab-<?php echo $f; ?>" data-tab-index="<?php echo $f; ?>" class="tab-pane<?= (isset($_POST['files'][$f]['disabled']) && $_POST['files'][$f]['disabled'] == '1') ? ' disabled' : '' ?>">
 
               <div class="row">
                 <div class="col-md-6">
 
-                  <h3><?php echo language::translate('title_file_to_modify', 'File To Modify'); ?></h3>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <h3><?php echo language::translate('title_file_to_modify', 'File To Modify'); ?></h3>
+                    </div>
+
+                    <div class="col-md-4">
+                      <div class="float-end">
+                        <?php echo functions::form_draw_toggle_buttons('files['.$f.'][disabled]', [['I', 0], ['O', 1]], (isset($_POST['files'][$f]['disabled']) && $_POST['files'][$f]['disabled'] == '1') ? '1' : '0', 'class="btn-group file-status"'); ?>
+                      </div>
+                    </div>
+                  </div>
 
                   <div class="form-group">
                     <label><?php echo language::translate('title_file_pattern', 'File Pattern'); ?></label>
@@ -410,11 +434,14 @@ textarea.warning {
 
                   <div class="operations">
                     <?php $i=1; foreach (array_keys($_POST['files'][$f]['operations']) as $o) { ?>
-                    <fieldset class="operation">
+                    <fieldset class="operation<?= (isset($_POST['files'][$f]['operations'][$o]['disabled']) && $_POST['files'][$f]['operations'][$o]['disabled'] == '1') ? ' disabled' : '' ?>">
 
                       <div class="float-end">
-                        <a class="btn btn-default btn-sm move-up" href="#"><?php echo functions::draw_fonticon('move-up'); ?></a>
-                        <a class="btn btn-default btn-sm move-down" href="#"><?php echo functions::draw_fonticon('move-down'); ?></a>
+                        <?php echo functions::form_draw_toggle_buttons('files['.$f.'][operations]['.$o.'][disabled]', [['I', 0], ['O', 1]], (isset($_POST['files'][$f]['operations'][$o]['disabled']) && $_POST['files'][$f]['operations'][$o]['disabled'] == '1') ? '1' : '0', 'class="btn-group operation-status"'); ?>
+                        <div class="btn-group">
+                          <a class="btn btn-default btn-sm move-up" href="#" title="<?php echo language::translate('title_move_up', 'Move Up'); ?>"><?php echo functions::draw_fonticon('move-up'); ?></a>
+                          <a class="btn btn-default btn-sm move-down" href="#" title="<?php echo language::translate('title_move_down', 'Move Down'); ?>"><?php echo functions::draw_fonticon('move-down'); ?></a>
+                        </div>
                         <a class="btn btn-default btn-sm remove" href="#"><?php echo functions::draw_fonticon('remove'); ?></a>
                       </div>
 
@@ -514,8 +541,10 @@ textarea.warning {
                 </div>
 
                 <div class="col-md-2 text-center" style="align-self: center;">
-                  <?php echo functions::form_draw_button('settings['.$key.'][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>
-                  <?php echo functions::form_draw_button('settings['.$key.'][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>
+                  <div class="btn-group">
+                    <?php echo functions::form_draw_button('settings['.$key.'][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>
+                    <?php echo functions::form_draw_button('settings['.$key.'][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>
+                  </div>
                   <?php echo functions::form_draw_button('settings['.$key.'][remove]', functions::draw_fonticon('remove'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_remove', 'Remove')) .'"'); ?>
                 </div>
               </div>
@@ -625,6 +654,18 @@ textarea.warning {
     <div class="row">
       <div class="col-md-6">
 
+        <div class="row">
+          <div class="col-md-8">
+            <h3><?php echo language::translate('title_file_to_modify', 'File To Modify'); ?></h3>
+          </div>
+
+          <div class="col-md-4">
+            <div class="float-end">
+              <?php echo functions::form_draw_toggle_buttons('files[new_tab_index][disabled]', [['I', 0], ['O', 1]], '0', 'class="btn-group file-status"'); ?>
+            </div>
+          </div>
+        </div>
+
         <div class="form-group">
           <label><?php echo language::translate('title_file_pattern', 'File Pattern'); ?></label>
           <?php echo functions::form_draw_text_field('files[new_tab_index][name]', true, 'placeholder="path/to/file.php" list="scripts"'); ?>
@@ -646,6 +687,7 @@ textarea.warning {
   <fieldset class="operation">
 
     <div class="float-end">
+      <?php echo functions::form_draw_toggle_buttons('files[current_tab_index][operations][new_operation_index][disabled]', [['I', 0], ['O', 1]], '0', 'class="btn-group operation-status"'); ?>
       <a class="btn btn-default btn-sm move-up" href="#"><?php echo functions::draw_fonticon('move-up'); ?></a>
       <a class="btn btn-default btn-sm move-down" href="#"><?php echo functions::draw_fonticon('move-down'); ?></a>
       <a class="btn btn-default btn-sm remove" href="#"><?php echo functions::draw_fonticon('remove'); ?></a>
@@ -883,6 +925,20 @@ textarea.warning {
     $operations.find(':input[name$="[find][content]"]').trigger('input');
   });
 
+// Disabled directive toggle
+
+$('#files').on('change', ':input[type="radio"][name$="[disabled]"]', function() {
+
+  // Disabled directives are faded out
+  let disabled = $(this).val() == '1';
+
+  if ($(this).closest('.file-status').length) {
+    $(this).closest('.tab-pane').toggleClass('disabled', disabled);
+  } else {
+    $(this).closest('.operation').toggleClass('disabled', disabled);
+  }
+});
+
 // Validate operation
   $('#files').on('input', ':input[name*="[find]"]', function() {
 
@@ -896,6 +952,10 @@ textarea.warning {
       offset_after = $operation.find(':input[name$="[offset-after]"]').val()
       onerror = $operation.find(':input[name$="[onerror]"]').val(),
       regex_flags = 's';
+
+    // Disabled directives are not validated
+      let disabled = $tab.find('.file-status input:checked').val() == '1'
+        || $operation.find('.operation-status input:checked').val() == '1';
 
     try {
 
@@ -962,20 +1022,23 @@ textarea.warning {
           throw new Error('Unknown error');
       }
 
-      $.each($tab.find('.script'), function(){
+      if (!disabled) {
 
-        let regex = new RegExp(find, regex_flags),
-          source = $(this).find('.form-code').text(),
-          matches = (source.match(regex) || []).length;
+        $.each($tab.find('.script'), function(){
 
-        if (!matches) {
-          throw new Error('Failed matching content');
-        }
+          let regex = new RegExp(find, regex_flags),
+            source = $(this).find('.form-code').text(),
+            matches = (source.match(regex) || []).length;
 
-        if (indexes && Math.max(indexes) > (matches+1)) {
-          throw new Error('Failed matching an index');
-        }
-      });
+          if (!matches) {
+            throw new Error('Failed matching content');
+          }
+
+          if (indexes && Math.max(indexes) > (matches+1)) {
+            throw new Error('Failed matching an index');
+          }
+        });
+      }
 
       $operation.find(':input[name$="[find][content]"]').removeAttr('title').removeClass('warning');
 
@@ -1017,8 +1080,10 @@ textarea.warning {
       '    </div>',
       '',
       '    <div class="col-md-2" style="align-self: center;">',
-      '     <?php echo functions::form_draw_button('aliases[new_alias_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>',
-      '     <?php echo functions::form_draw_button('aliases[new_alias_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>',
+      '     <div class="btn-group">',
+      '       <?php echo functions::form_draw_button('aliases[new_alias_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>',
+      '       <?php echo functions::form_draw_button('aliases[new_alias_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>',
+      '     </div>',
       '     <?php echo functions::form_draw_button('aliases[new_alias_index][remove]', functions::draw_fonticon('remove'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_remove', 'Remove')) .'"'); ?>',
       '    </div>',
       '  </div>',
@@ -1072,8 +1137,10 @@ textarea.warning {
       '    </div>',
       '',
       '    <div class="col-md-2 text-center" style="align-self: center;">',
-      '     <?php echo functions::form_draw_button('settings[new_setting_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>',
-      '     <?php echo functions::form_draw_button('settings[new_setting_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>',
+      '     <div class="btn-group">',
+      '       <?php echo functions::form_draw_button('settings[new_setting_index][move_up]', functions::draw_fonticon('move-up'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_up', 'Move Up')) .'"'); ?>',
+      '       <?php echo functions::form_draw_button('settings[new_setting_index][move_down]', functions::draw_fonticon('move-down'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_move_down', 'Move Down')) .'"'); ?>',
+      '     </div>',
       '     <?php echo functions::form_draw_button('settings[new_setting_index][remove]', functions::draw_fonticon('remove'), 'button', 'class="btn btn-default btn-sm" title="'. functions::escape_html(language::translate('title_remove', 'Remove')) .'"'); ?>',
       '    </div>',
       '  </div>',

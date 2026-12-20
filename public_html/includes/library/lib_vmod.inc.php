@@ -471,12 +471,18 @@
 
       foreach ($dom->getElementsByTagName('file') as $file_node) {
 
+      // Skip disabled operations
+        if ($file_node->hasAttribute('disabled')) continue;
+
         $vmod_file = [
           'name' => $file_node->getAttribute('name'),
           'operations' => [],
         ];
 
         foreach ($file_node->getElementsByTagName('operation') as $operation_node) {
+
+        // Skip disabled operations
+          if ($operation_node->hasAttribute('disabled')) continue;
 
         // On Error
           $onerror = $operation_node->getAttribute('onerror');
