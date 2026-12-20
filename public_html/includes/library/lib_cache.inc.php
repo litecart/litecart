@@ -243,7 +243,7 @@
         case 'memory':
 
           switch (true) {
-            case (function_exists('apcu_fetch')):
+            case (function_exists('apcu_fetch') && apcu_enabled()):
               return apcu_fetch($_SERVER['HTTP_HOST'].':'.$token['id']);
 
             case (function_exists('apc_fetch')):
@@ -302,7 +302,7 @@
         case 'memory':
 
           switch (true) {
-            case (function_exists('apcu_store')):
+            case (function_exists('apcu_store') && apcu_enabled()):
               return apcu_store($_SERVER['HTTP_HOST'].':'.$token['id'], $data, $token['ttl']);
 
             case (function_exists('apc_store')):
@@ -375,7 +375,7 @@
 
         case 'memory':
           switch (true) {
-            case (function_exists('apcu_delete')):
+            case (function_exists('apcu_delete') && apcu_enabled()):
               return apcu_delete($_SERVER['HTTP_HOST'].':'.$token['id']);
             case (function_exists('apc_delete')):
               return apc_delete($_SERVER['HTTP_HOST'].':'.$token['id']);
@@ -443,7 +443,7 @@
       }
 
     // Clear memory
-      if (function_exists('apcu_delete')) {
+      if (function_exists('apcu_delete') && apcu_enabled()) {
         if (!empty($keyword)) {
           $cached_keys = new APCUIterator('#^'. preg_quote($_SERVER['HTTP_HOST'], '#') .':.*'. preg_quote($keyword, '#') .'.*#', APC_ITER_KEY);
         } else {
