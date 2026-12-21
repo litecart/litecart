@@ -105,6 +105,25 @@
 
 			$access_key->data['permissions'] = $_POST['permissions'];
 
+			// The expiry is optional. An empty field keeps the key without one,
+			// which is a key that never runs out.
+			$expires_at = trim((string)($_POST['expires_at'] ?? ''));
+
+			if ($expires_at === '') {
+
+				$access_key->data['expires_at'] = null;
+
+			} else {
+
+				$expiry = strtotime($expires_at);
+
+				if ($expiry === false) {
+					throw new Exception(t('error_access_key_expiry_invalid', 'The expiry of the key is not a valid date and time.'));
+				}
+
+				$access_key->data['expires_at'] = date('Y-m-d H:i:s', $expiry);
+			}
+
 			$access_key->save();
 
 			if ($is_new) {
@@ -210,6 +229,12 @@
 						<?php } ?>
 					</div>
 					<?php } ?>
+
+					<div class="form-group">
+						<div class="form-label"><?= t('title_access_key_expires_at', 'Expires At') ?></div>
+						<?= f::form_input_datetime('expires_at', $_POST['expires_at'] ?? '') ?>
+						<div class="form-help"><?= t('text_access_key_expires_at_help', 'The key stops working at this time. Empty means the key never expires.') ?></div>
+					</div>
 				</div>
 
 				<div class="col-md-6">

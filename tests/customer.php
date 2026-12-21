@@ -20,6 +20,7 @@
 			'email' => 'john.doe@example.com',
 			'phone' => '123456789',
 			'password' => 'password123',
+			'two_factor_auth' => 1,
 		];
 
 		########################################################################
@@ -56,6 +57,7 @@
 			'email' => 'jane.smith@example.com',
 			'phone' => '987654321',
 			'password' => 'newpassword123',
+			'two_factor_auth' => 0,
 		];
 
 		$customer->data = f::array_update($customer->data, $data);

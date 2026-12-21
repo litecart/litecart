@@ -70,11 +70,13 @@
 
 			$xml = file_get_contents($_FILES['vmod']['tmp_name']); // DOMDocument::load() does not support Windows paths so we use DOMDocument::loadXML()
 
-			if (!@$dom->loadXML($xml)) {
+			try {
+				$vmod = new ent_vmod($_FILES['vmod']['tmp_name']);
+			} catch (Exception $e) {
 				throw new Exception(t('error_invalid_xml_file', 'Invalid XML file'));
 			}
 
-			if (!$dom->getElementsByTagName('modification')) {
+			if ($vmod->dom->documentElement->tagName != 'vmod') {
 				throw new Exception(t('error_xml_file_is_not_valid_vmod', 'XML file is not a valid vMod file'));
 			}
 
@@ -105,10 +107,13 @@
 		$xml = file_get_contents($file); // DOMDocument::load() does not support Windows paths so we use DOMDocument::loadXML()
 
 		if (!@$dom->loadXML($xml)) {
+		try {
+			$vmod = vmod::parse_xml($xml, $file);
+		} catch (Exception $e) {
 			throw new Exception(t('error_invalid_xml_file', 'Invalid XML file'));
 		}
 
-		$vmod = vmod::parse_xml($dom, $file);
+		if ($vmod === null) continue; // Legacy vQmod files are not supported
 
 		$vmod = array_merge($vmod, [
 			'id' => pathinfo($file, PATHINFO_FILENAME),
@@ -279,17 +284,18 @@
 
 						</div>
 					</fieldset>
-			</div>
+				</div>
 
-			<div class="col-md-6">
-				<fieldset>
-					<legend><?= t('title_upload_new_vmod', 'Upload a New vMod') ?>:</legend>
+				<div class="col-md-6">
+					<fieldset>
+						<legend><?= t('title_upload_new_vmod', 'Upload a New vMod') ?>:</legend>
 
-					<div class="input-group">
-						<?= f::form_input_file('vmod', ['accept' => 'application/zip']) ?>
-						<?= f::form_button('upload', t('title_upload', 'Upload'), 'submit') ?>
-					</div>
-				</fieldset>
+						<div class="input-group">
+							<?= f::form_input_file('vmod', ['accept' => 'application/zip']) ?>
+							<?= f::form_button('upload', t('title_upload', 'Upload'), 'submit') ?>
+						</div>
+					</fieldset>
+				</div>
 			</div>
 		</div>
 

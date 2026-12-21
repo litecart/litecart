@@ -892,7 +892,9 @@
 						return $this->save(preg_replace('#\.jxl$#i', '.jpg', $destination), $quality, $interlaced);
 					}
 
-					if (function_exists('exif_read_data')) {
+					// Only a JPEG carries the EXIF data that holds the orientation.
+					// Asking for it on any other format raises a warning.
+					if (function_exists('exif_read_data') && $this->type == 'jpg') {
 
 						// Get the EXIF data of the image
 						$exif = exif_read_data($this->_file);

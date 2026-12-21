@@ -24,6 +24,11 @@
 			$_GET['languages'] = [$_GET['languages']];
 		}
 
+		// A single collection code may arrive as a scalar, the rest of the page expects a list
+		if (!empty($_GET['collections']) && !is_array($_GET['collections'])) {
+			$_GET['collections'] = [$_GET['collections']];
+		}
+
 		// Validate requested language codes before they are used in SQL identifier contexts.
 		$allowed_language_codes = array_keys(language::$languages);
 
@@ -130,6 +135,8 @@
 
 			foreach ($_POST['translations'] as $translation) {
 
+				if (empty($translation['checked'])) continue;
+
 				if ($translation['entity'] != 'translation') {
 					throw new Exception('Cannot delete entity information');
 				}
@@ -163,6 +170,33 @@
 		);
 	}
 
+	if (empty($_GET['collections']) || in_array('translations', $_GET['collections'])) {
+		$sql_union[] = (
+			"select 'translation' as entity, frontend, backend, code, updated_at, html,
+				". implode(", ", f::array_each($_GET['languages'], fn($language_code) => "json_unquote(coalesce(json_value(`text`, '$.". database::input($language_code) ."'), '')) as `text_". database::identifier($language_code) ."`")) ."
+			from ". DB_PREFIX ."translations
+			where code not regexp '^(settings_group:|settings_key:|cm|job|om|ot|pm|sm)_'"
+		);
+	}
+
+	if (empty($_GET['collections']) || in_array('settings_groups', $_GET['collections'])) {
+		$sql_union[] = (
+			"select 'translation' as entity, frontend, backend, code, updated_at, html,
+				". implode(", ", f::array_each($_GET['languages'], fn($language_code) => "json_unquote(coalesce(json_value(`text`, '$.". database::input($language_code) ."'), '')) as `text_". database::identifier($language_code) ."`")) ."
+			from ". DB_PREFIX ."translations
+			where code regexp '^settings_group:'"
+		);
+	}
+
+	if (empty($_GET['collections']) || in_array('settings', $_GET['collections'])) {
+		$sql_union[] = (
+			"select 'translation' as entity, frontend, backend, code, updated_at, html,
+				". implode(", ", f::array_each($_GET['languages'], fn($language_code) => "json_unquote(coalesce(json_value(`text`, '$.". database::input($language_code) ."'), '')) as `text_". database::identifier($language_code) ."`")) ."
+			from ". DB_PREFIX ."translations
+			where code regexp '^settings_key:'"
+		);
+	}
+
 	$union_select = function($id, $entity, $column) {
 		return (
 			"select '$entity' as entity, '1' as frontend, '1' as backend, concat('[". database::input($entity) ."', ':', id, ']". database::input($column) ."') as code, '' as updated_at,
@@ -174,6 +208,7 @@
 
 	foreach ($collections as $collection) {
 		if (empty($collection['translatable'])) continue;
+		if ($collection['id'] == 'translations') continue; // Listed by code in its own branch above
 		if (empty($_GET['collections']) || in_array($collection['id'], $_GET['collections'])) {
 			foreach ($collection['translatable'] as $column) {
 				$sql_union[] = $union_select($collection['id'], $collection['entity'], $column);

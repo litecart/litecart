@@ -18,7 +18,7 @@
 
 							<div id="billing-address">
 
-								<?= f::form_input_hidden('customer[type]', 'business') ?>
+								<?= f::form_input_hidden('customer[type]', !empty($_POST['customer']['type']) ? $_POST['customer']['type'] : 'individual') ?>
 
 								<?php if (settings::get('customer_field_company')) { ?>
 								<div id="business-details" class="grid"<?= (isset($_POST['customer']['type']) && $_POST['customer']['type'] == 'individual') ? ' style="display: none;"' : '' ?>>

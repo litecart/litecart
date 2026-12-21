@@ -11,6 +11,8 @@
 	$module_id = basename($_GET['module_id']);
 
 	list($type, $return_doc) = match(true) {
+		str_starts_with($module_id, 'am_') => ['authentication', 'authentication'],
+		str_starts_with($module_id, 'chk_') => ['checkout', 'checkout'],
 		str_starts_with($module_id, 'cm_') => ['customer', 'customer'],
 		str_starts_with($module_id, 'job_') => ['job', 'jobs'],
 		str_starts_with($module_id, 'om_') => ['order', 'order'],
@@ -43,7 +45,8 @@
 
 		$secret_keys[] = $key;
 
-		$_POST['settings'][$key] = '';
+		// The stored value is blanked, but a value typed in this request is kept
+		if (!isset($_POST['save'])) $_POST['settings'][$key] = '';
 	}
 
 	if (isset($_POST['save'])) {

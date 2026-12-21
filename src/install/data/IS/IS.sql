@@ -12,7 +12,7 @@ INSERT INTO `lc_geo_zones` (`code`, `name`, `description`, `updated_at`, `create
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`) VALUES
-(@VAT_ZONE_ID, 'IS', '', CURRENT_TIMESTAMP);
+(@VAT_ZONE_ID, 'IS',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`) VALUES
 ('IS_STANDARD', 'Iceland Standard VAT', 'Standard 24% VAT rate', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
@@ -24,6 +24,5 @@ INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `crea
 -- -----
 SET @TAX_CLASS_ID_2 = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
-(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Iceland VAT', '24%', '24.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(@TAX_CLASS_ID_2, @VAT_ZONE_ID, 'percent', 'Iceland VAT (Reduced)', '11%', '11.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
+(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Iceland VAT', '24%', '24.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),(@TAX_CLASS_ID_2, @VAT_ZONE_ID, 'Iceland VAT (Reduced)', '11%', '11.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

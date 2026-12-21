@@ -389,7 +389,7 @@
 	$_page->snippets['total_discount'] = [
 		'display_value' => tax::get_price($order->data['discount'], null, $order->data['display_prices_including_tax'], $order->data['customer']),
 		'value' => $order->data['discount'],
-		'tax' => $order->data['discount_tax'],
+		'tax' => $order->data['discount_tax'] ?? 0,
 	];
 
 	$_page->snippets['shipping'] = [

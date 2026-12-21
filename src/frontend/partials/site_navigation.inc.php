@@ -109,9 +109,14 @@
 	}
 
 	// Favorites
+	// A customer favorite belongs to the customer, a guest favorite belongs to the cart
+	$sql_where = customer::check_login()
+		? "customer_id = ". (int)customer::$data['id']
+		: "customer_id is null and cart_uid = '". database::input(cart::$data['uid']) ."'";
+
 	$num_favorites = database::query(
 		"select count(*) as num_items from ". DB_PREFIX ."favorites
-		where customer_id = ". (int)customer::$data['id'] .";"
+		where ". $sql_where .";"
 	)->fetch('num_items');
 
 	$snippets['favorites'] = [
@@ -125,7 +130,7 @@
 		"select p.id, json_value(p.name, '$.". database::input(language::$selected['code']) ."') as name, p.default_image as image
 		from ". DB_PREFIX ."favorites f
 		left join ". DB_PREFIX ."products p on (p.id = f.product_id)
-		where f.customer_id = ". (int)customer::$data['id'] .";"
+		where ". $sql_where .";"
 	)->fetch_all(function(&$item) {
 		$item['image'] = $item['image'] ? 'storage://images/products/' . $item['image'] : null;
 	});

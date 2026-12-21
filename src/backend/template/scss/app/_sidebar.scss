@@ -37,13 +37,17 @@
 		align-items: center;
 		padding: .5em;
 		color: var(--copyright-text-color);
-		border: 1px solid var(--default-border-color, #ccc);
+		border: 1px solid transparent;
 		border-radius: var(--border-radius);
 
 		&:hover {
 			background: #f4f4f4;
+			border: 1px solid var(--default-border-color, #ccc);
 			border-color: rgb(230 228 235);
 			text-decoration: none;
+			.app-icon {
+				color: var(--app-color);
+			}
 		}
 
 		img {
@@ -59,7 +63,7 @@
 
 		.name {
 			letter-spacing: 1pt;
-			font-weight: 700;
+			font-weight: 600;
 			text-align: center;
 		}
 	}
@@ -80,37 +84,116 @@
 	}
 }
 
-#sidebar:has(#sidebar-compact-toggle:checked) {
-	flex-basis: auto;
-	padding: 0;
+/* Off-canvas drawer
+ *
+ * On a narrow screen the sidebar stands over the content instead of beside
+ * it. The button in the top bar slides it in from the side, and the backdrop,
+ * the Escape key and the button itself slide it out again.
+ */
 
-	.app {
-		&:hover {
-			transform: scale(1.25);
-		}
-		> a {
-			text-align: center;
-			padding: 0 .25em;
-		}
-		.app-icon {
-			font-size: 1.5em;
+#sidebar-backdrop {
+	display: none;
+}
+
+@media (width < 1024px) {
+
+	// The scrollbar keeps its place when the page behind the drawer is locked
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	body.sidebar-open {
+		overflow: hidden;
+	}
+
+	#sidebar {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-start: 0;
+		z-index: 1001;
+		width: var(--sidebar-width);
+		max-width: 85vw;
+		height: auto;
+		transform: translateX(-100%);
+		// A closed drawer is out of sight and out of the way of the keyboard.
+		// The visibility waits for the slide out, so the drawer is seen on its way
+		visibility: hidden;
+		transition: transform .25s ease, visibility 0s linear .25s;
+		box-shadow: 0 0 2rem rgb(0 0 0 / 20%);
+
+		&:focus {
+			outline: none;
 		}
 	}
 
-	.group > .title {
-		display: none;
+	// The drawer comes in from the other side in a right to left language
+	html[dir="rtl"] #sidebar {
+		transform: translateX(100%);
 	}
 
-	.name, .docs, .app-toggle {
-		display: none;
+	body.sidebar-open #sidebar {
+		transform: translateX(0);
+		visibility: visible;
+		transition: transform .25s ease, visibility 0s;
 	}
 
-	.logotype,
-	.filter,
-	//.platform .name,
-	.platform,
-	.copyright {
-		display: none;
+	#sidebar-backdrop {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 1000;
+		background: rgb(0 0 0 / 45%);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity .25s ease;
+	}
+
+	body.sidebar-open #sidebar-backdrop {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+/* Compact mode
+ *
+ * The sidebar is folded to its icons on a wide screen. On a narrow screen it
+ * is a drawer, and there is nothing to fold.
+ */
+
+@media (width >= 1024px) {
+
+	#sidebar:has(#sidebar-compact-toggle:checked) {
+		flex-basis: auto;
+		padding: 0;
+
+		.app {
+			&:hover {
+				transform: scale(1.25);
+			}
+			> a {
+				text-align: center;
+				padding: 0 .25em;
+			}
+			.app-icon {
+				font-size: 1.5em;
+			}
+		}
+
+		.group > .title {
+			display: none;
+		}
+
+		.name, .docs, .app-toggle {
+			display: none;
+		}
+
+		.logotype,
+		.filter,
+		//.platform .name,
+		.platform,
+		.copyright {
+			display: none;
+		}
 	}
 }
 
@@ -153,7 +236,7 @@
 		position: relative;
 		display: block;
 		border: var(--sidebar-app-border-size) solid transparent;
-		margin: -.5em 0;
+		margin: -.25em 0;
 		border-radius: var(--border-radius);
 		transition: all 100ms linear;
 		overflow: hidden;
@@ -184,17 +267,21 @@
 				font-size: 1em;
 			}
 
-			// Disclosure toggle: square plus/minus glyph indicates if the app has docs
+			// Disclosure toggle: chevron glyph indicates if the app has docs
 			// and whether the docs subset is currently open.
 			.app-toggle {
 				position: relative;
 				flex: 0 0 auto;
 				margin-inline-start: auto;
 				opacity: .6;
+				// The glyph sits on the text baseline, so the line height of the
+				// row would drop it to the bottom of the box. A line height of
+				// one keeps it in the middle of the box.
+				line-height: 1;
 				transition: opacity 100ms linear;
 
 				// Both glyphs are stacked on top of each other and cross-faded,
-				// so the plus morphs into a minus when the app is expanded.
+				// so the chevron turns up when the app is expanded.
 				&::before,
 				&::after {
 					position: absolute;
@@ -203,7 +290,7 @@
 				}
 
 				&::after {
-					content: "\e035"; // icon-square-minus
+					content: "\e0c9"; // icon-chevron-up
 					opacity: 0;
 					transform: scale(.5);
 				}
@@ -222,7 +309,7 @@
 			font-weight: 500;
 		}
 
-		// Open state: the disclosure glyph turns into a minus
+		// Open state: the disclosure chevron turns upwards
 		&.expanded > a > .app-toggle {
 			&::before {
 				opacity: 0;
@@ -337,6 +424,12 @@
 	#sidebar-menu .app .docs > .doc-list > .doc,
 	#sidebar-menu .app .app-toggle::before,
 	#sidebar-menu .app .app-toggle::after {
+		transition: none;
+	}
+
+	// The drawer comes and goes without moving
+	#sidebar,
+	#sidebar-backdrop {
 		transition: none;
 	}
 }

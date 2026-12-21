@@ -20,8 +20,8 @@
 
 		return implode(PHP_EOL, [
 			'<li class="'. ($is_dropdown_item ? 'dropdown-item' : 'nav-item') . (!empty($item['hidden-xs']) ? ' hidden-xs' : '') .'"'. (!empty($item['id']) ? ' data-id="'. f::escape_attr($item['id']) .'"' : '') .'>',
-			'	<a class="nav-link" href="'. f::escape_attr($item['link']) .'" target="'. (!empty($item['target']) ? 'target="'. f::escape_attr($item['target']) .'"' : '') .'">',
-			'		'. (!empty($item['icon']) ? f::draw_fonticon($item['icon']) : '') . (empty($item['icon_only']) ? ' '. f::escape_html($item['title']) : ''),
+			'	<a class="nav-link" href="'. f::escape_attr($item['link']) .'"'. (!empty($item['target']) ? ' target="'. f::escape_attr($item['target']) .'"' : '') .'>',
+			'		'. (!empty($item['icon']) ? f::draw_fonticon($item['icon']) : '') . (empty($item['icon_only']) ? ' <span class="nav-link-text hidden-xs hidden-sm hidden-md hidden-lg hidden-xl">'. f::escape_html($item['title']) .'</span>' : ''),
 			!empty($item['badge']) ? '		<div class="badge badge-default">'. $item['badge'] .'</div>' : '',
 			'	</a>',
 			'</li>',
@@ -38,20 +38,6 @@
 					'title' => $language['name'],
 					'link' => document::ilink(null, [], [], [], $language['code']),
 				]),
-			],
-			[
-				'title' => t('title_webmail', 'Webmail'),
-				'link' => ($webmail_link = settings::get('webmail_link')) ? f::escape_html($webmail_link) : document::ilink('settings/advanced', ['key' => 'webmail_link', 'action' => 'edit']),
-				'icon' => 'icon-envelope',
-				'target' => '_blank',
-				'icon_only' => true,
-			],
-			[
-				'title' => t('title_control_panel', 'Control Panel'),
-				'link' => ($control_panel_link = settings::get('control_panel_link')) ? f::escape_html($control_panel_link) : document::ilink('settings/advanced', ['key' => 'control_panel_link', 'action' => 'edit']),
-				'icon' => 'icon-cogs',
-				'target' => '_blank',
-				'icon_only' => true,
 			],
 			[
 				'title' => t('title_frontend', 'Frontend'),

@@ -100,7 +100,7 @@
 		$product->data['code'] = 'TEST-CHECKOUT-' . uniqid();
 		$product->data['name'] = ['en' => 'Checkout Variant Product'];
 		$product->data['status'] = 1;
-		$product->data['stock_option_type'] = 'variant';
+		$product->data['stock_option_type'] = 'variants';
 		$product->data['stock_options'] = [
 			[
 				'stock_item_id' => $stock_item_id,
@@ -247,6 +247,36 @@
 		if ($remaining_lines) {
 			throw new Exception('AC-C5: Order lines should be removed after order deletion');
 		}
+
+		########################################################################
+		## The test data is removed, the order save commits the transaction
+		########################################################################
+
+			$order = new ent_order($order_id);
+			$order->delete();
+
+			$multi_order = new ent_order($multi_order_id);
+			$multi_order->delete();
+
+			$product = new ent_product($product_id);
+			$product->delete();
+
+			// The stock transactions of the stock item are removed with it,
+			// otherwise they count towards the expected quantity of a later test
+			$transaction_ids = database::query(
+				"select distinct transaction_id from ". DB_PREFIX ."stock_transactions_contents
+				where stock_item_id = ". (int)$stock_item_id .";"
+			)->fetch_all(function($row) {
+				return (int)$row['transaction_id'];
+			});
+
+			foreach ($transaction_ids as $transaction_id) {
+				database::query("delete from ". DB_PREFIX ."stock_transactions_contents where stock_item_id = ". (int)$stock_item_id .";");
+				database::query("delete from ". DB_PREFIX ."stock_transactions where id = ". (int)$transaction_id ." and not exists (select 1 from ". DB_PREFIX ."stock_transactions_contents where transaction_id = ". (int)$transaction_id .");");
+			}
+
+			$stock_item = new ent_stock_item($stock_item_id);
+			$stock_item->delete();
 
 		return true;
 

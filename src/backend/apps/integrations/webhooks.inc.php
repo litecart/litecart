@@ -49,6 +49,7 @@
 	</div>
 
 	<div class="card-action">
+		<?= f::form_button_link(document::ilink(__APP__.'/requests'), t('title_request_history', 'Request History'), '', 'icon-history') ?>
 		<?= f::form_button_link(document::ilink(__APP__.'/edit_webhook'), t('title_create_new_webhook', 'Create New Webhook'), '', 'add') ?>
 	</div>
 

@@ -34,7 +34,7 @@
 		database::query(
 			"insert into ". DB_PREFIX ."zones_to_geo_zones
 			(geo_zone_id, country_code, zone_code, city)
-			values (". (int)$geo_zone_id .", 'DE', '', '');"
+			values (". (int)$geo_zone_id .", 'DE', null, '');"
 		);
 
 		database::query(

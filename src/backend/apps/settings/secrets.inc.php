@@ -26,21 +26,23 @@
 
 				// Everything blank is a page save, not a replace
 				if (!$filled && ent_secret::has($key)) {
-
 					notices::add('success', t('success_secret_unchanged', 'Secret left unchanged'));
-
 				} else {
-
 					ent_secret::set($key, json_encode(array_map('strval', $fields), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-
 					notices::add('success', t('success_secret_saved', 'Secret saved'));
 				}
 
 			} else {
 
-				ent_secret::set($key, (string)($_POST['value'] ?? ''));
+				$value = (string)($_POST['value'] ?? '');
 
-				notices::add('success', t('success_secret_saved', 'Secret saved'));
+				// A blank field leaves the stored value alone, the same as the structured editor
+				if ($value === '') {
+					notices::add('success', t('success_secret_unchanged', 'Secret left unchanged'));
+				} else {
+					ent_secret::set($key, $value);
+					notices::add('success', t('success_secret_saved', 'Secret saved'));
+				}
 			}
 
 		} catch (Exception $e) {
@@ -122,6 +124,8 @@
 
 	// A secret declared by a module lives in the module settings blob, edited on the module screen
 	$module_dirs = [
+		'am_' => ['authentication', 'edit_authentication'],
+		'chk_' => ['checkout', 'edit_checkout'],
 		'cm_' => ['customer', 'edit_customer'],
 		'job_' => ['jobs', 'edit_job'],
 		'om_' => ['order', 'edit_order'],
@@ -221,11 +225,11 @@
 						<?php $render_secret_input($secret['key']); ?>
 					</td>
 					<td class="text-end">
-						<?= f::form_button_predefined('save_secret') ?>
+						<?= f::form_button('save_secret', t('title_save', 'Save'), 'submit', ['class' => 'btn btn-success'], 'save') ?>
 						<?= f::form_button_predefined('cancel') ?>
 					</td>
 					<td class="text-end">
-						<?= f::form_button_predefined('delete_secret') ?>
+						<?= f::form_button('delete_secret', t('title_delete', 'Delete'), 'submit', ['formnovalidate' => true, 'class' => 'btn btn-danger', 'data-toggle' => 'confirm', 'data-confirm' => t('text_are_you_sure', 'Are you sure?')], 'delete') ?>
 					</td>
 				</tr>
 				<?php } else { ?>
@@ -247,7 +251,7 @@
 						<?php $render_secret_input($editing); ?>
 					</td>
 					<td class="text-end"><?= t('title_new', 'New') ?></td>
-					<td class="text-end"><?= f::form_button_predefined('save_secret') ?></td>
+					<td class="text-end"><?= f::form_button('save_secret', t('title_save', 'Save'), 'submit', ['class' => 'btn btn-success'], 'save') ?></td>
 				</tr>
 				<?php } ?>
 			</tbody>

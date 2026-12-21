@@ -17,3 +17,29 @@ setup('authenticate as admin', async ({ page }) => {
   // Save signed-in state
   await page.context().storageState({ path: authFile });
 });
+
+// Every new customer fires the webhooks of the shop, and the receiver of the
+// tests is not there, so a webhook of an earlier run slows every test down.
+// The webhooks of the tests are disabled before they start.
+setup('disable the webhooks of an earlier run', async ({ page }) => {
+
+  for (let attempt = 0; attempt < 20; attempt++) {
+
+    await page.goto('integrations/webhooks');
+
+    // A webhook that is disabled is marked as such in the row
+    const rows = page.locator('tbody tr:not(.semi-transparent)', { hasText: '127.0.0.1:1/e2e' });
+
+    const count = await rows.count();
+
+    if (!count) return;
+
+    for (let i = 0; i < count; i++) {
+      await rows.nth(i).locator('input[name="webhooks[]"]').check();
+    }
+
+    await page.locator('button[name="disable"]').click();
+    await page.waitForLoadState('load');
+  }
+});
+

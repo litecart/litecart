@@ -95,7 +95,6 @@
 
 	<div class="card-action">
 		<?= f::form_button_link(document::ilink(__APP__.'/edit_order_status'), t('title_create_new_order_status', 'Create New Order Status'), '', 'create') ?>
-		</ul>
 	</div>
 
 	<?= f::form_begin('order_statuses_form', 'post') ?>

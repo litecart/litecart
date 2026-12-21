@@ -169,7 +169,7 @@
 
 			<nav class="tabs">
 				<?php foreach (language::$languages as $language) { ?>
-				<a class="tab-item<?php if ($language['code'] == language::$selected['code']) echo ' active'; ?>"" data-toggle="tab" href="#<?= $language['code'] ?>"><?= $language['name'] ?></a>
+				<a class="tab-item<?php if ($language['code'] == language::$selected['code']) echo ' active'; ?>" data-toggle="tab" href="#<?= $language['code'] ?>"><?= $language['name'] ?></a>
 				<?php } ?>
 			</nav>
 

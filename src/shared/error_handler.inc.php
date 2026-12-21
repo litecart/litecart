@@ -121,10 +121,10 @@
 			}
 
 			$output = array_merge($output, array_filter([
-				$is_cli ? 'Command: '. redact_argv_line($GLOBALS['argv']) : '',
-				!empty($_SERVER['REQUEST_URI']) ? 'Request: '. $_SERVER['REQUEST_METHOD'] .' '. redact_query_string($_SERVER['REQUEST_URI']) .' '. $_SERVER['SERVER_PROTOCOL'] : '',
-				!empty($_SERVER['HTTP_HOST']) ? 'Host: '. $_SERVER['HTTP_HOST'] : '',
-				!empty($remote_addr) ? 'Client: '. $remote_addr .' ('. $hostname .')' : '',
+				$is_cli ? 'Command: '. (isset($GLOBALS['argv']) ? redact_argv_line($GLOBALS['argv']) : '') : '',
+				!$is_cli && !empty($_SERVER['REQUEST_URI']) ? 'Request: '. $_SERVER['REQUEST_METHOD'] .' '. redact_query_string($_SERVER['REQUEST_URI']) .' '. $_SERVER['SERVER_PROTOCOL'] : '',
+				!$is_cli && !empty($_SERVER['HTTP_HOST']) ? 'Host: '. $_SERVER['HTTP_HOST'] : '',
+				!$is_cli && !empty($remote_addr) ? 'Client: '. $remote_addr .' ('. $hostname .')' : '',
 				!empty($_SERVER['HTTP_USER_AGENT']) ? 'User Agent: '. $_SERVER['HTTP_USER_AGENT'] : '',
 				!empty($_SERVER['HTTP_REFERER']) ? 'Referer: '. redact_query_string($_SERVER['HTTP_REFERER']) : '',
 			]));
@@ -187,7 +187,11 @@
 		$error_handling = true;
 
 		try {
-			$backtrace = array_slice($e->getTrace(), 1);
+
+			// The first frame is the call site of the failing code, so it is only dropped when there are further frames
+			$trace = $e->getTrace();
+			$backtrace = count($trace) > 1 ? array_slice($trace, 1) : $trace;
+
 			error_handler(E_ERROR, $e->getMessage(), $e->getFile(), $e->getLine(), $backtrace);
 		} catch (Throwable $reporter_error) {
 			error_log('Uncaught '. get_class($e) .': '. $e->getMessage() .' in '. $e->getFile() .' on line '. $e->getLine() . PHP_EOL);

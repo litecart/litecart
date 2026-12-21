@@ -402,6 +402,20 @@
 			throw new McpException('The access key is invalid or has been revoked', 401, -32000);
 		}
 
+		// A key with an expiry stops working when the time is reached
+		if (!empty($access_key['expires_at']) && strtotime((string)$access_key['expires_at']) <= time()) {
+
+			database::insert('rate_limiting', [
+				'action' => 'mcp_auth_failed',
+				'ip_address' => $_SERVER['REMOTE_ADDR'],
+				'hostname' => reverse_dns($_SERVER['REMOTE_ADDR']),
+				'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? '',
+				'created_at' => date('Y-m-d H:i:s'),
+			]);
+
+			throw new McpException('The access key has expired', 401, -32000);
+		}
+
 		// Record key usage so unused keys stay visible in the manager
 		$now = date('Y-m-d H:i:s');
 		database::query(

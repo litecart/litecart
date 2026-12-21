@@ -139,7 +139,7 @@
 							<tbody>
 								<?php foreach ($product->stock_options as $stock_option) { ?>
 								<tr>
-									<td><?= f::form_radio_button('stock_item_id', $stock_option['stock_item_id'], true, ['required' => true]) ?></td>
+									<td><?= f::form_radio_button('stock_option_id', $stock_option['id'], true, ['required' => true, 'data-stock-item-id' => $stock_option['stock_item_id']]) ?></td>
 									<td><?= $stock_option['name'] ?></td>
 									<td><?= $stock_option['sku'] ?></td>
 									<td class="text-end"><?= (float)$stock_option['quantity'] ?></td>
@@ -176,27 +176,23 @@
 		e.preventDefault();
 
 		let $form = $(this).closest('form'),
-			callback = $.litebox.current().$currentTarget.data('callback');
+			callback = <?= json_encode($_GET['callback'] ?? '') ?>,
+			stockOption = $(':input[name="stock_option_id"]:checked', $form),
 			item = {
 				id: '',
 				product_id: $(':input[name="product_id"]', $form).val(),
-				stock_option_id: $(':input[name="stock_option_id"]', $form).val(),
+				stock_option_id: stockOption.val() || '',
+				stock_item_id: stockOption.data('stock-item-id') || '',
 				name: $(':input[name="name"]', $form).val(),
-				sku: $(':input[name="sku"]', $form).val(),
-				gtin: $(':input[name="gtin"]', $form).val(),
-				taric: $(':input[name="taric"]', $form).val(),
-				weight: parseFloat($(':input[name="weight"]', $form).val() || 0),
-				weight_unit: $(':input[name="weight_unit"]', $form).val(),
-				length: parseFloat($(':input[name="length"]', $form).val() || 0),
-				width: parseFloat($(':input[name="width"]', $form).val() || 0),
-				height: parseFloat($(':input[name="height"]', $form).val() || 0),
-				length_unit: $(':input[name="length_unit"]', $form).val(),
 				quantity: parseFloat($(':input[name="quantity"]', $form).val() || 0),
 				price: parseFloat($(':input[name="price"]', $form).val() || 0),
 				tax: parseFloat($(':input[name="tax"]', $form).val() || 0)
 			};
 
-		window[callback](product);
+		if (callback) {
+			window[callback](item);
+		}
+
 		$.litebox.close();
 	});
 </script>

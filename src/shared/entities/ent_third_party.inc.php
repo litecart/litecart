@@ -88,7 +88,7 @@
 					description = '". database::input(f::format_json($this->data['description'])) ."',
 					collected_data = '". database::input(f::format_json($this->data['collected_data'])) ."',
 					purposes = '". database::input(f::format_json($this->data['purposes'])) ."',
-					country_code = '". database::input($this->data['country_code']) ."',
+					country_code = ". ($this->data['country_code'] ? "'". database::input($this->data['country_code']) ."'" : 'null') .",
 					homepage = '". database::input($this->data['homepage']) ."',
 					cookie_policy_url = '". database::input($this->data['cookie_policy_url']) ."',
 					privacy_policy_url = '". database::input($this->data['privacy_policy_url']) ."',

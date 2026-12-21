@@ -4,6 +4,7 @@
 @use 'base';
 @use 'boxes';
 @use 'catalog';
+@use 'detailed_list';
 @use 'footer';
 @use 'loader';
 @use 'momentum_scroll';
@@ -11,3 +12,8 @@
 @use 'privacy_consent';
 @use 'product';
 @use 'reviews';
+
+// Allow transitions to intrinsic keywords like height: auto (progressive enhancement)
+:root {
+	interpolate-size: allow-keywords;
+}

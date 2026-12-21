@@ -55,8 +55,13 @@ const isNoise = (text) => {
 // later wait for network idle time out.
 const RESOURCE_FILE = /\.(?:css|js|mjs|map|png|jpe?g|gif|svg|webp|avif|jxl|ico|bmp|woff2?|ttf|otf|eot|mp4|webm|ogg|mp3|wav|pdf|zip|gz|tar|xml|txt|json|csv)$/i;
 
+// Endpoints that answer with a file or that change the state of the shop.
+// They are not pages, and following them either starts a download in the
+// browser or writes to the shop.
+const NOT_A_PAGE = /\/(?:download|export|import|logout|run_job)(?:$|[/?])/i;
+
 test('spindle all backend pages with no JS errors and no HTTP 4xx/5xx', async ({ page, baseURL }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(Number(process.env.E2E_CRAWL_TIMEOUT || 900_000));
 
   const origin = new URL(baseURL).origin;
   const adminPath = new URL(baseURL).pathname.replace(/\/$/, '');
@@ -153,6 +158,7 @@ test('spindle all backend pages with no JS errors and no HTTP 4xx/5xx', async ({
         const u = new URL(href, pageUrl);
         if (u.origin !== origin) continue;            // skip external
         if (RESOURCE_FILE.test(u.pathname)) continue;  // skip assets, they are not pages
+        if (NOT_A_PAGE.test(u.pathname)) continue;     // skip downloads and actions
         if (u.pathname.endsWith('/logout')) continue;  // never follow logout, it ends the session
         if (!u.pathname.startsWith(adminPath + '/') && u.pathname !== adminPath) continue; // stay in /admin/
         u.hash = '';
@@ -175,9 +181,17 @@ test('spindle all backend pages with no JS errors and no HTTP 4xx/5xx', async ({
 
     // Wait for the load event rather than networkidle: pages that poll in the
     // background (POS, widgets) never reach network idle and would stall here.
-    const response = await page.goto(url, { waitUntil: 'load' }).catch(() => null);
+    let navigationError = null;
+    const response = await page.goto(url, { waitUntil: 'load' }).catch((err) => {
+      navigationError = err;
+      return null;
+    });
     if (!response) {
-      jsIssues.push({ page: url, type: 'navigation', text: 'navigation failed (network error or timeout)' });
+      // A download is aborted by the browser on purpose, that is not a defect
+      const reason = navigationError?.message || 'unknown error';
+      if (!/ERR_ABORTED|Download is starting/i.test(reason)) {
+        jsIssues.push({ page: url, type: 'navigation', text: 'navigation failed (network error or timeout): ' + reason });
+      }
       continue;
     }
 

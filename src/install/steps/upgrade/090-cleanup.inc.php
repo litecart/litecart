@@ -1,26 +1,5 @@
 <?php
 
-	### Reset Error Log ###################################################
-
-	try {
-
-		echo '<p>Reset error log... ';
-
-		if (file_put_contents(FS_DIR_STORAGE . 'logs/errors.log', '') === false) {
-			throw new Exception('Could not reset error log');
-		}
-
-		echo '<span class="ok">[OK]</span></p>' . PHP_EOL . PHP_EOL;
-
-	} catch (Throwable $t) {
-		echo implode(PHP_EOL, [
-			'<span class="error">[Error]</span>',
-			'<div class="error-message">'. $t->getMessage() .'</div></p>',
-			'',
-			'',
-		]);
-	}
-
 	### Clear Cache ########################################################
 
 	try {

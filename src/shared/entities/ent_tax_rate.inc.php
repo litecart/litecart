@@ -61,8 +61,8 @@
 
 			database::query(
 				"update ". DB_PREFIX ."tax_rates
-				set tax_class_id = ". (int)$this->data['tax_class_id'] .",
-					geo_zone_id = ". (int)$this->data['geo_zone_id'] .",
+				set tax_class_id = ". ((int)$this->data['tax_class_id'] ?: 'null') .",
+					geo_zone_id = ". ((int)$this->data['geo_zone_id'] ?: 'null') .",
 					code = '". database::input($this->data['code']) ."',
 					name = '". database::input($this->data['name']) ."',
 					description = '". database::input($this->data['description']) ."',

@@ -7,7 +7,7 @@ const BASE_URL = `http://localhost:${PORT}`;
 
 // When targeting a remote backend (e.g. litecart-major.local) we must NOT
 // start the PHP built-in server — assume the remote URL is already live.
-const usingRemoteBackend = !!process.env.E2E_BACKEND_URL;
+const usingRemoteBackend = !!(process.env.E2E_BACKEND_URL || process.env.E2E_FRONTEND_URL);
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -16,7 +16,10 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 1,
   reporter: process.env.CI ? [['html', { open: 'never' }], ['github']] : [['html', { open: 'on-failure' }]],
-  timeout: 10_000,
+  // The panel loads a page with a dozen assets, and the built-in server
+  // answers one request at a time. A full page takes seconds, not
+  // milliseconds, so the timeout has to be generous.
+  timeout: 30_000,
 
   use: {
     baseURL: BASE_URL,
@@ -55,9 +58,16 @@ export default defineConfig({
   webServer: usingRemoteBackend
     ? undefined
     : {
-        command: `php -S localhost:${PORT} -t src`,
+        // The built-in server ignores .htaccess, so the router script
+        // reproduces the rewrite rules that send every path-style URL to
+        // src/index.php. Without it /p/1/slug and /admin/catalog/brands 404.
+        command: `php -S localhost:${PORT} -t src tests/e2e/router.php`,
+        // The built-in server handles one request at a time, which makes a
+        // page with a dozen assets crawl. Several workers fix that. The
+        // variable is ignored on Windows.
+        env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
         url: BASE_URL,
-        timeout: 10_000,
+        timeout: 60_000,
         reuseExistingServer: !process.env.CI,
         stdout: 'ignore',
         stderr: 'pipe',

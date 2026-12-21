@@ -85,8 +85,12 @@
 	}
 
   // Unset a bogus Host header
-  if (isset($_SERVER['HTTP_HOST']) && !filter_var(trim($_SERVER['HTTP_HOST'], '[]'), FILTER_VALIDATE_IP) && !filter_var($_SERVER['HTTP_HOST'], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
-    unset($_SERVER['HTTP_HOST']);
+  if (isset($_SERVER['HTTP_HOST'])) {
+    $host_header = trim($_SERVER['HTTP_HOST'], '[]');
+    $host_only = preg_replace('#:\d+$#', '', $host_header);
+    if (!filter_var($host_only, FILTER_VALIDATE_IP) && !filter_var($host_only, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+      unset($_SERVER['HTTP_HOST']);
+    }
   }
 
 	if (empty($_SERVER['HTTP_HOST'])) {

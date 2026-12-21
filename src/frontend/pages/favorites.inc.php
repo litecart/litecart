@@ -21,10 +21,14 @@
 				throw new Exception(t('error_must_provide_product', 'You must provide a product'));
 			}
 
+			// A favourite belongs to the customer, a guest favourite belongs to the cart
+			$customer_id = customer::check_login() ? (int)customer::$data['id'] : null;
+			$cart_uid = customer::check_login() ? null : cart::$data['uid'];
+
 			database::query(
 				"insert ignore into ". DB_PREFIX ."favorites
 				(customer_id, cart_uid, product_id, created_at)
-				values (" . (int)customer::$data['id'] .", '". database::input(cart::$data['uid']) ."', ". (int)$_POST['product_id'] .", '". date('Y-m-d H:i:s') ."');",
+				values (". ($customer_id ? $customer_id : 'null') .", ". ($cart_uid ? "'". database::input($cart_uid)."'" : 'null') .", ". (int)$_POST['product_id'] .", '". date('Y-m-d H:i:s') ."');",
 			);
 
 			// Headless requests
@@ -58,10 +62,9 @@
 
 			database::query(
 				"delete from ". DB_PREFIX ."favorites
-				where (
-					customer_id = ". (int) customer::$data['id'] ."
-					or cart_uid = '". database::input(cart::$data['uid']) ."'
-				)
+				where ". (customer::check_login()
+					? "customer_id = ". (int)customer::$data['id']
+					: "customer_id is null and cart_uid = '". database::input(cart::$data['uid']) ."'") ."
 				and product_id = ". (int) $_POST['product_id'] ."
 				limit 1;",
 			);
@@ -97,10 +100,12 @@
 
 	// Output
 
+	// A customer favourite belongs to the customer, a guest favourite belongs to the cart
 	$product_ids = database::query(
 		"select product_id from ". DB_PREFIX ."favorites
-		where customer_id = ". (int)customer::$data['id'] ."
-		or cart_uid = '". database::input(cart::$data['uid']) ."';"
+		where ". (customer::check_login()
+			? "customer_id = ". (int)customer::$data['id']
+			: "customer_id is null and cart_uid = '". database::input(cart::$data['uid']) ."'") .";"
 	)->fetch_all('product_id');
 
 	if ($product_ids) {

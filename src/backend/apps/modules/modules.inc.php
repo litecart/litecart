@@ -3,6 +3,20 @@
 	administrator::require_login();
 
 	extract(match(__DOC__) {
+		'authentication' => [
+			'title' => t('title_authentication_modules', 'Authentication Modules'),
+			'files' => f::file_search('app://shared/modules/authentication/*.inc.php'),
+			'mod_class' => new mod_authentication(),
+			'type' => 'authentication',
+			'edit_doc' => 'edit_authentication',
+		],
+		'checkout' => [
+			'title' => t('title_checkout_modules', 'Checkout Modules'),
+			'files' => f::file_search('app://shared/modules/checkout/*.inc.php'),
+			'mod_class' => new mod_checkout(),
+			'type' => 'checkout',
+			'edit_doc' => 'edit_checkout',
+		],
 		'customer' => [
 			'title' => t('title_customer_modules', 'Customer Modules'),
 			'files' => f::file_search('app://shared/modules/customer/*.inc.php'),

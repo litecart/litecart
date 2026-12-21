@@ -10,9 +10,8 @@ INSERT INTO `lc_geo_zones` (`name`, `description`, `updated_at`, `created_at`) V
 SET @MX_TAX_ZONE = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `updated_at`, `created_at`) VALUES
-(@MX_TAX_ZONE, 'MX', '', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+(@MX_TAX_ZONE, 'MX',NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `rule_com),
-(ies_with_tax_id`, `rule_companies_without_tax_id`, `rule_individuals_with_tax_id`, `rule_individuals_without_tax_id`, `updated_at`, `created_at`) VALUES
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `rule_companies_with_tax_id`, `rule_companies_without_tax_id`, `rule_individuals_with_tax_id`, `rule_individuals_without_tax_id`, `updated_at`, `created_at`) VALUES
 (1, @MX_TAX_ZONE, 'MX IVA 16%', '', 16.0000, 1, 1, 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (2, @MX_TAX_ZONE, 'MX IVA 8%', 'Border zone rate', 8.0000, 1, 1, 1, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

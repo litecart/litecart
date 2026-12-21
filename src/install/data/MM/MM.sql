@@ -12,12 +12,12 @@ INSERT INTO `lc_geo_zones` (`code`, `name`, `description`, `updated_at`, `create
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`) VALUES
-(@VAT_ZONE_ID, 'MM', '', CURRENT_TIMESTAMP);
+(@VAT_ZONE_ID, 'MM',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`) VALUES
 ('MM_CIT', 'Myanmar Commercial Tax', 'Standard 5% Commercial Tax', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
 SET @TAX_CLASS_ID = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
-(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Myanmar Commercial Tax', '5%', '5.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
+(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Myanmar Commercial Tax', '5%', '5.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

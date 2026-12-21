@@ -149,7 +149,7 @@ textarea[name="query"] {
 		</ul>
 	</div>
 
-	<?php f::form_begin('data_form', 'post'); ?>
+	<?= f::form_begin('data_form', 'post') ?>
 
 		<div class="card-body">
 
@@ -161,7 +161,7 @@ textarea[name="query"] {
 						<?= f::form_select('table', $table_options, $_GET['name']) ?>
 					</label>
 
-					<?= f::form_begin('query_form', 'post', '', false, ['style' => 'max-width: 100vw;']) ?>
+					<div style="max-width: 100vw;">
 
 						<label class="form-group">
 							<div class="form-label"><?= t('title_query', 'Query') ?></div>
@@ -173,7 +173,7 @@ textarea[name="query"] {
 							<?= f::form_button('pretty_print', t('title_pretty_print', 'Pretty Print'), 'button') ?>
 						</div>
 
-					<?= f::form_end() ?>
+					</div>
 
 				</div>
 
@@ -477,6 +477,8 @@ textarea[name="query"] {
 			$input.on('keydown', function(e) {
 				if (e.key === 'Enter' && !$input.is('textarea')) {
 					e.preventDefault();
+					// An IME confirms the conversion candidate with Enter, so don't act while composing
+					if (e.isComposing || e.keyCode === 229) return;
 					$input.blur();
 				}
 				if (e.key === 'Escape') {
@@ -497,6 +499,8 @@ textarea[name="query"] {
 			$input.on('blur', save).on('keydown', function(e){
 				if (e.key === 'Enter' && $input.is(':text')) {
 					e.preventDefault();
+					// An IME confirms the conversion candidate with Enter, so don't act while composing
+					if (e.isComposing || e.keyCode === 229) return;
 					$input.blur();
 				}
 				if (e.key === 'Escape') {

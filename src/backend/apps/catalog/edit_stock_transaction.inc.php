@@ -92,10 +92,10 @@
 		</div>
 	</header>
 
-	<div class="card-body">
-		<?= f::form_begin('form_stock_transaction', 'post') ?>
+	<?= f::form_begin('form_stock_transaction', 'post') ?>
 
-			<div style="max-width: 800px;">
+	<div class="card-body">
+		<div style="max-width: 800px;">
 				<div class="grid">
 					<div class="col-md-6">
 						<label class="form-group">
@@ -205,8 +205,8 @@
 			<?= f::form_button_predefined('cancel') ?>
 		</div>
 
-	</article>
 	<?= f::form_end() ?>
+</article>
 
 <datalist id="available-stock-items">
 	<?php foreach ($available_stock_items as $stock_item) { ?>

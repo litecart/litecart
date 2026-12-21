@@ -31,7 +31,7 @@
 			"recommendedVersion": "8.5",
 			"maximumVersion": "8.5",
 			"requiredExtensions": ["dom", ["gd", "imagick"], "intl", "json", "libxml", "mbstring", "mysqlnd", "openssl", "SimpleXML"],
-			"optionalExtensions": [["apc", "apcu", "memcache", "memcached"], "fileinfo", "zip"],
+			"optionalExtensions": [["apcu", "memcache", "memcached"], "fileinfo", "zip"],
 			"requiredFunctions": ["error_log", "ini_set"]
 		}
 	},

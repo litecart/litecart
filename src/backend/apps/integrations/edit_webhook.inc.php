@@ -133,7 +133,7 @@
 				<div class="col-md-6">
 					<div class="form-group">
 						<label><?= t('title_last_sent', 'Last Sent') ?></label>
-						<input class="form-input" readonly name="sent_at" value="<?= $webhook->data['sent_at'] ? f::format_datetime('datetime', $webhook->data['sent_at']) : '-' ?>">
+						<input class="form-input" readonly name="sent_at" value="<?= $webhook->data['sent_at'] ? f::datetime_format('datetime', strtotime($webhook->data['sent_at'])) : '-' ?>">
 					</div>
 				</div>
 			</div>

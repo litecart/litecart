@@ -1,8 +1,8 @@
 /*!
-	LiteCore v1.0.0 - Lightweight website core framework built with PHP and HTML.
-	Link: https://www.litecore.dev/
+	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
+	Link: https://www.litecart.net/
 	License: CC-BY-ND-4.0
-	Author: T. Almroth
+	Author: T. Almroth, LiteCart AB
 */
 
 * {
@@ -32,7 +32,7 @@ a:hover {
 h1, h2, h3, h4 {
 	margin: 0.85em 0;
 	color: var(--default-title-color);
-	font-weight: var(--default-title-weight, 700);
+	font-weight: var(--default-title-weight, 600);
 	letter-spacing: -0.01em;
 	line-height: 1.25;
 }
@@ -340,7 +340,7 @@ address {
 	background: var(--badge-background);
 	color: var(--badge-text-color);
 	border-radius: 1em;
-	font-weight: 700;
+	font-weight: 600;
 	font-size: 0.6em;
 	display: inline-block;
 	padding: 0 1em;
@@ -594,7 +594,7 @@ address {
 
 .btn.btn-inverted {
 	background: var(--neutral-0);
-	color: var(--brand-700);
+	color: var(--brand-600);
 	border-color: var(--neutral-0);
 }
 .btn.btn-inverted:hover:not(.active, .disabled, [disabled]), .btn.btn-inverted:focus-visible:not(.active, .disabled, [disabled]) {
@@ -1419,7 +1419,7 @@ html[dir=rtl] .dropdown label:has([data-toggle=dropdown]) {
 	font-family: "LiteCore";
 	font-style: normal;
 	font-weight: 400;
-	src: url("../fonts/fonticons.woff2?1796221681") format("woff2");
+	src: url("../fonts/fonticons.woff2?1797813420") format("woff2");
 }
 [class^=icon-], [class*=" icon-"] {
 	display: inline-block;
@@ -4480,7 +4480,7 @@ html[data-theme=dark] .navbar-toggle-btn:hover, html:not([data-theme=light]) .na
 	background: var(--pagination-item-background--active);
 	color: var(--pagination-item-text-color--active, var(--pagination-item-text-color));
 	cursor: default;
-	font-weight: 700;
+	font-weight: 600;
 	z-index: 3;
 }
 .pagination .pagination-item.disabled {
@@ -4544,7 +4544,7 @@ html[data-theme=dark] .navbar-toggle-btn:hover, html:not([data-theme=light]) .na
 	color: #a40;
 }
 .php-feedback.error {
-	color: #c70700;
+	color: #c70600;
 }
 
 .pills {
@@ -4614,26 +4614,28 @@ html[data-theme=dark] .navbar-toggle-btn:hover, html:not([data-theme=light]) .na
 	color: #666;
 }
 
-::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
-}
-
-::-webkit-scrollbar-thumb {
-	background: var(--scrollbar-thumb-background);
-	border-radius: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: var(--scrollbar-track-background);
-	border-radius: 8px;
-}
-
 * {
 	scrollbar-width: thin;
 	scrollbar-color: var(--scrollbar-thumb-background) var(--scrollbar-track-background);
 }
 
+@supports not (scrollbar-color: auto) {
+	 * {
+		scrollbar-width: auto;
+	}
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb-background);
+		border-radius: 8px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--scrollbar-track-background);
+		border-radius: 8px;
+	}
+}
 /* Spacing */
 .m-1 {
 	margin: 0.25rem;
@@ -5078,7 +5080,7 @@ html[data-theme=dark] .navbar-toggle-btn:hover, html:not([data-theme=light]) .na
 }
 
 .text-bold {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .text-muted {

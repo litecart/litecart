@@ -35,8 +35,12 @@
 				throw new Exception(t('error_must_provide_subject', 'You must provide a subject'));
 			}
 
-			if (empty($_POST['email']) || !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
-				throw new Exception(t('error_must_provide_email', 'You must provide a valid email address'));
+			if (empty($_POST['email'])) {
+				throw new Exception(t('error_must_provide_email', 'You must provide an email address'));
+			}
+
+			if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+				throw new Exception(t('error_invalid_email', 'The email address is invalid'));
 			}
 
 			if (empty($_POST['message'])) {

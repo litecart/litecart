@@ -28,7 +28,7 @@
 		"build:fonticons": "gulp update:icons",
 		"build:watch": "gulp build:watch",
 		"changelog": "git log --oneline 'master'..'dev' > changelog.txt",
-		"hash": "php .git-hooks/post-commit.d/calculate_checksums.php",
+		"hash": "php .git-hooks/post-commit.d/calculate_checksums.php --all",
 		"lint:js": "eslint \"src/**/*.{js,php,html}\"",
 		"lint:css": "stylelint \"src/**/*.{php,html}\" --fix --allow-empty-input --custom-syntax postcss-html",
 		"lint:scss": "stylelint \"src/**/*.scss\" --fix --allow-empty-input --custom-syntax postcss-scss",

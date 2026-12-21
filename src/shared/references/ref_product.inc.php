@@ -542,7 +542,8 @@
 					}
 
 					$this->_data['stock_items'] = database::query(
-						"select si.*, ifnull(oi.quantity_reserved, 0) as quantity_reserved, si.quantity - ifnull(oi.quantity_reserved, 0) as quantity_available
+						"select si.*, ifnull(oi.quantity_reserved, 0) as quantity_reserved, si.quantity - ifnull(oi.quantity_reserved, 0) as quantity_available,
+						json_value(si.name, '$.". database::input(language::$selected['code']) ."') as name
 						from ". DB_PREFIX ."stock_items si
 
 						left join (

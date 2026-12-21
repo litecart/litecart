@@ -26,6 +26,10 @@
 
 		$vmod = vmod::parse_xml(null, $file);
 
+		if ($vmod === null) {
+			throw new Exception('Not a valid vMod file');
+		}
+
 	} catch (Exception $e) {
 		notices::add('errors', $e->getMessage());
 		return;

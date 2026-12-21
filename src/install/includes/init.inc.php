@@ -55,6 +55,26 @@
 		define('FS_DIR_STORAGE', FS_DIR_APP . 'storage/');
 	}
 
+	// The platform name and version are read from the app header. All the
+	// entry points share them, so they are parsed once here.
+	$app_header_source = @file_get_contents(FS_DIR_APP . 'shared/app_header.inc.php');
+
+	if (!defined('PLATFORM_NAME')) {
+		if (!preg_match('#define\(\'PLATFORM_NAME\', \'([^\']+)\'\);#', $app_header_source, $matches)) {
+			throw new Exception('Could not get platform name');
+		}
+		define('PLATFORM_NAME', $matches[1]);
+	}
+
+	if (!defined('PLATFORM_VERSION')) {
+		if (!preg_match('#define\(\'PLATFORM_VERSION\', \'([^\']+)\'\);#', $app_header_source, $matches)) {
+			throw new Exception('Could not get platform version');
+		}
+		define('PLATFORM_VERSION', $matches[1]);
+	}
+
+	unset($app_header_source);
+
 	if (!defined('WS_DIR_APP') && defined('DOCUMENT_ROOT')) {
 		define('WS_DIR_APP', preg_replace('#^'. preg_quote(DOCUMENT_ROOT, '#') .'#', '', FS_DIR_APP));
 	}
@@ -91,6 +111,10 @@
 	require_once __DIR__ . '/functions.inc.php';
 
 	if (!is_cli()) {
+
+		// The operation output is loaded in a same-origin monitor frame.
+		$plain_output = defined('INSTALL_PLAIN_OUTPUT');
+
 		header('Content-Security-Policy: ' . implode('; ', [
 			"default-src 'self'",
 			"script-src 'self' 'nonce-". NONCE ."'",
@@ -99,20 +123,31 @@
 			"font-src 'self' data: 'nonce-". NONCE ."'",
 			"connect-src 'self'",
 			"form-action 'self'",
-			"frame-ancestors 'none'",
+			"frame-ancestors ". ($plain_output ? "'self'" : "'none'"),
 			"base-uri 'self'",
 		]));
 
 		header('X-Content-Type-Options: nosniff');
-		header('X-Frame-Options: DENY');
+		header('X-Frame-Options: ' . ($plain_output ? 'SAMEORIGIN' : 'DENY'));
 		header('Referrer-Policy: same-origin');
 
-		if (!is_cli() && $_SERVER['HTTPS'] !== 'off') {
+		if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
 			header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
 		}
 	}
 
+	// The installer writes its output while it runs. A buffer below the
+	// installer handler (the SAPI may open one with output_buffering) would
+	// hold the output back until the request ends, so it is dropped. Nothing
+	// has been written at this point.
+	while (ob_get_level() > 0) {
+		ob_end_clean();
+	}
+
 	ob_start(function($buffer){
+
+		// The operation output is plain text in the web monitor as well as in the CLI.
+		if (defined('INSTALL_PLAIN_OUTPUT')) return install_text($buffer);
 
 		// CLI output is plain text and has no web path context for the layout.
 		if (is_cli()) return $buffer;
@@ -125,7 +160,7 @@
 		$snippets = [
 			'{{charset}}' => mb_http_output(),
 			'{{nonce}}' => htmlspecialchars(NONCE, ENT_QUOTES),
-			'{$framework}' => is_file(__DIR__ . '/../../../assets/litecore/css/framework.min.css') ? '.min.css' : '.css',
+			'{$framework}' => is_file(__DIR__ . '/../../assets/litecore/css/framework.min.css') ? '.min.css' : '.css',
 			'{{year}}' => date('Y'),
 			'{{ws_dir_app}}' => WS_DIR_APP,
 			'{{content}}' => $buffer,

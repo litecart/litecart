@@ -95,7 +95,7 @@
 					database::insert('zones_to_geo_zones', [
 						'geo_zone_id' => (int)$this->data['id'],
 						'country_code' => $zone['country_code'],
-						'zone_code' => $zone['zone_code'],
+						'zone_code' => $zone['zone_code'] ?: null,
 						'city' => $zone['city'],
 						'created_at' => $this->data['zones'][$key]['created_at'] = date('Y-m-d H:i:s'),
 					]);
@@ -105,7 +105,7 @@
 					database::query(
 						"update ". DB_PREFIX ."zones_to_geo_zones
 						set country_code = '". database::input($zone['country_code']) ."',
-						zone_code = '". database::input($zone['zone_code']) ."',
+						zone_code = ". ($zone['zone_code'] ? "'". database::input($zone['zone_code']) ."'" : 'null') .",
 						city = '". database::input($zone['city']) ."',
 						updated_at = '". ($this->data['updated_at'] = date('Y-m-d H:i:s')) ."'
 						where geo_zone_id = ". (int)$this->data['id'] ."

@@ -11,7 +11,7 @@
 	font-style: normal;
 	font-weight: 400;
 	font-swap: swap;
-	src: local(""), url("../fonts/inter-v12-latin-regular.woff2") format("woff2");
+	src: local(""), url("../fonts/inter-v21-latin-regular.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -19,15 +19,15 @@
 	font-style: normal;
 	font-weight: 500;
 	font-swap: swap;
-	src: local(""), url("../fonts/inter-v12-latin-500.woff2") format("woff2");
+	src: local(""), url("../fonts/inter-v21-latin-500.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
 	font-family: Inter;
 	font-style: normal;
-	font-weight: 700;
+	font-weight: 600;
 	font-swap: swap;
-	src: local(""), url("../fonts/inter-v12-latin-700.woff2") format("woff2");
+	src: local(""), url("../fonts/inter-v21-latin-600.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* Light Theme */
@@ -170,12 +170,14 @@
 	/* Cards */
 	--card-background: #fff;
 	--card-text-color: #444;
-	--card-title-text-size: 1em;
+	--card-title-text-size: 1.35em;
 	--card-title-text-weight: 700;
-	--card-border-color: transparent;
-	--card-border-width: 0;
-	--card-shadow: 0 0 0 0 #0000, 0 0 0 0 #0000, 0 5px 8px -3px rgb(0 0 0 / 10%), 0 2px 3px -2px rgb(0 0 0 / 10%);
+	--card-border-color: #e3e3e4;
+	--card-border-width: 1px;
+	--card-shadow: 0 1px 3px rgb(0 0 0 / 8%);
 	--card-footer-background: #f9f9f9;
+	--card-padding: 1.6em;
+	--card-header-padding: 1.2em;
 	--carousel-shadow: 0 10px 20px rgb(0 0 0 / 15%);
 	/* Dropdowns */
 	--dropdown-background: #fff;

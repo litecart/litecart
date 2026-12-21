@@ -12,12 +12,12 @@ VALUES('TZ_VAT', 'TZ VAT Zone', 'Tanzania', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`)
-VALUES(@VAT_ZONE_ID, 'TZ', '', CURRENT_TIMESTAMP);
+VALUES(@VAT_ZONE_ID, 'TZ',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`)
 VALUES('TZ_VAT', 'Tanzania VAT', 'Standard 18% VAT rate', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
 SET @TAX_CLASS_ID = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`)
-VALUES(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Tanzania VAT', '18%', '18.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`)
+VALUES(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Tanzania VAT', '18%', '18.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

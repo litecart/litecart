@@ -354,6 +354,23 @@ body {
 	pointer-events: none;
 }
 
+/* Animate to the natural height where supported, keeping max-height as fallback */
+@supports (interpolate-size: allow-keywords) {
+
+	:root {
+		interpolate-size: allow-keywords;
+	}
+
+	#box-login {
+		height: auto;
+		transition: height 500ms ease, max-height 500ms ease, margin 500ms ease, opacity 250ms ease;
+	}
+
+	#box-login.is-leaving {
+		height: 0;
+	}
+}
+
 .loader-wrapper.is-revealed {
 	opacity: 1;
 	visibility: visible;
@@ -367,6 +384,7 @@ body {
 
 	#box-login.is-leaving {
 		max-height: 30rem;
+		height: auto;
 		margin-top: auto;
 		margin-bottom: auto;
 		opacity: 1;
@@ -457,7 +475,7 @@ body {
 }
 .login-brand .brand-fallback {
 	font-size: 1.1rem;
-	font-weight: 700;
+	font-weight: 600;
 	letter-spacing: -.02em;
 	color: var(--login-text);
 	filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35));
@@ -539,6 +557,12 @@ body {
 	}
 
 	$('form[name="login_form"]').submit(function(e) {
+
+		// The form is sent after the animation, so the default is held back
+		e.preventDefault();
+
+		var form = this;
+
 		$('#box-login').addClass('is-leaving');
 		setTimeout(function() {
 			$('.loader-wrapper').addClass('is-revealed');

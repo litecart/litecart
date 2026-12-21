@@ -12,12 +12,12 @@ INSERT INTO `lc_geo_zones` (`code`, `name`, `description`, `updated_at`, `create
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`) VALUES
-(@VAT_ZONE_ID, 'TW', '', CURRENT_TIMESTAMP);
+(@VAT_ZONE_ID, 'TW',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`) VALUES
 ('TW_VAT', 'Taiwan VAT', 'Business Tax 5%', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
 SET @TAX_CLASS_ID = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
-(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Taiwan VAT', '5%', '5.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
+(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Taiwan VAT', '5%', '5.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

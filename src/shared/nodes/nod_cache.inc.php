@@ -229,24 +229,15 @@
 
 				case 'memory':
 
-					switch (true) {
-
-						case (function_exists('apcu_fetch')):
-							$data = apcu_fetch($_SERVER['HTTP_HOST'].':'.$token['id']);
-							break;
-
-						case (function_exists('apc_fetch')):
-							$data = apc_fetch($_SERVER['HTTP_HOST'].':'.$token['id']);
-							break;
-
-						default:
-							$token['storage'] = 'file';
-							stats::stop_watch('cache');
-							return self::get($token, $max_age, $force_cache);
-							break;
+					if (function_exists('apcu_fetch')) {
+						$data = apcu_fetch($_SERVER['HTTP_HOST'].':'.$token['id']);
+						break;
 					}
 
-					break;
+					// Without APCu the memory storage falls back to files
+					$token['storage'] = 'file';
+					stats::stop_watch('cache');
+					return self::get($token, $max_age, $force_cache);
 
 				default:
 					trigger_error('Invalid cache storage ('. $token['storage'] .')', E_USER_WARNING);
@@ -287,21 +278,14 @@
 
 				case 'memory':
 
-					switch (true) {
-						case (function_exists('apcu_store')):
-							$result = apcu_store($_SERVER['HTTP_HOST'].':'.$token['id'], $data, $token['ttl']);
-							break;
-
-						case (function_exists('apc_store')):
-							$result = apc_store($_SERVER['HTTP_HOST'].':'.$token['id'], $data, $token['ttl']);
-							break;
-
-						default:
-							$token['storage'] = 'file';
-							return self::set($token, $data);
+					if (function_exists('apcu_store')) {
+						$result = apcu_store($_SERVER['HTTP_HOST'].':'.$token['id'], $data, $token['ttl']);
+						break;
 					}
 
-					break;
+					// Without APCu the memory storage falls back to files
+					$token['storage'] = 'file';
+					return self::set($token, $data);
 
 				default:
 					trigger_error('Invalid cache type ('. $token['storage'] .')', E_USER_WARNING);
@@ -401,21 +385,6 @@
 				} catch (Throwable $e) {
 					if (!$keyword && function_exists('apcu_clear_cache')) {
 						apcu_clear_cache();
-					}
-				}
-			}
-
-			if (function_exists('apc_delete')) {
-				if (class_exists('APCIterator') && (bool)ini_get('apc.enabled')) {
-
-					if ($keyword) {
-						$cached_keys = new APCIterator('user', '#^'. preg_quote($_SERVER['HTTP_HOST'], '#') .':.*'. preg_quote($keyword, '#') .'.*#', APC_ITER_KEY);
-					} else {
-						$cached_keys = new APCIterator('user', '#^'. preg_quote($_SERVER['HTTP_HOST'], '#') .':.*#', APC_ITER_KEY);
-					}
-
-					foreach ($cached_keys as $key) {
-						apc_delete($key);
 					}
 				}
 			}

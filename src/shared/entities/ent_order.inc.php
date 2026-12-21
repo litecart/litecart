@@ -244,6 +244,7 @@
 					unread = ". (int)$this->data['unread'] .",
 					order_status_id = ". ($this->data['order_status_id'] ? (int)$this->data['order_status_id'] : "null") .",
 					customer_id = ". ($this->data['customer']['id'] ? (int)$this->data['customer']['id'] : "null") .",
+					customer_type = '". (in_array($this->data['customer']['type'], ['business', 'individual']) ? $this->data['customer']['type'] : 'individual') ."',
 					customer_tax_id = '". database::input($this->data['customer']['tax_id']) ."',
 					customer_company = '". database::input($this->data['customer']['company']) ."',
 					customer_firstname = '". database::input($this->data['customer']['firstname']) ."',
@@ -252,7 +253,7 @@
 					customer_address2 = '". database::input($this->data['customer']['address2']) ."',
 					customer_city = '". database::input($this->data['customer']['city']) ."',
 					customer_postcode = '". database::input($this->data['customer']['postcode']) ."',
-					customer_country_code = '". database::input($this->data['customer']['country_code']) ."',
+					customer_country_code = ". ($this->data['customer']['country_code'] ? "'". database::input($this->data['customer']['country_code']) ."'" : 'null') .",
 					customer_zone_code = '". database::input($this->data['customer']['zone_code']) ."',
 					customer_phone = '". database::input($this->data['customer']['phone']) ."',
 					customer_email = '". database::input($this->data['customer']['email']) ."',
@@ -403,11 +404,11 @@
 							taric = '". database::input($stock_item['taric']) ."',
 							quantity = ". (float)$stock_item['quantity'] .",
 							weight = ". (float)$stock_item['weight'] .",
-							weight_unit = '". database::input($stock_item['weight_unit']) ."',
+							weight_unit = '". database::input($stock_item['weight_unit'] ?: settings::get('store_weight_unit')) ."',
 							length = ". (float)$stock_item['length'] .",
 							width = ". (float)$stock_item['width'] .",
 							height = ". (float)$stock_item['height'] .",
-							length_unit = '". database::input($stock_item['length_unit']) ."',
+							length_unit = '". database::input($stock_item['length_unit'] ?: settings::get('store_length_unit')) ."',
 							priority = ". ($this->data['items'][$item_key]['stock_items'][$stock_item_key]['priority'] = $stock_item['priority'] = ++$i) ."
 						where id = ". (int)$stock_item['id'] ."
 						and item_id = ". (int)$item['id'] ."
@@ -548,7 +549,8 @@
 				$this->data['total'] += $item['final_price'] * (float)$item['quantity'];
 				$this->data['total_tax'] += tax::get_tax($item['final_price'] * (float)$item['quantity'], $item['tax_class_id'], $this->data['customer']);
 				foreach ($item['stock_items'] as $stock_item) {
-					$this->data['weight_total'] += f::convert_weight($stock_item['weight'] * $stock_item['quantity'], $item['weight_unit'], $this->data['weight_unit']) * $item['quantity'];
+					// The unit of the weight belongs to the stock item
+					$this->data['weight_total'] += f::convert_weight($stock_item['weight'] * $stock_item['quantity'], $stock_item['weight_unit'] ?: settings::get('store_weight_unit'), $this->data['weight_unit']) * $item['quantity'];
 				}
 			}
 

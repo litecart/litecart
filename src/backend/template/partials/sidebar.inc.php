@@ -1,4 +1,4 @@
-<div id="sidebar" class="hidden-print">
+<div id="sidebar" class="hidden-print" tabindex="-1">
 	<input id="sidebar-compact-toggle" type="checkbox" hidden>
 
 	<div class="sidebar-header">
@@ -39,7 +39,7 @@
 								</span>
 								<span class="name"><?= $app['name'] ?></span>
 								<?php if (!empty($app['menu'])) { ?>
-								<i class="app-toggle icon-square-plus"></i>
+								<i class="app-toggle icon-chevron-down"></i>
 								<?php } ?>
 							</a>
 
@@ -83,3 +83,5 @@
 
 	</div>
 </div>
+
+<div id="sidebar-backdrop" class="hidden-print"></div>

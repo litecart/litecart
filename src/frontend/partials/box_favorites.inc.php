@@ -8,8 +8,9 @@
 
 	$product_ids = database::query(
 		"select product_id from ". DB_PREFIX ."favorites
-		where customer_id = ". (int)customer::$data['id'] ."
-		or cart_uid = '". database::input(cart::$data['uid']) ."';"
+		where ". (customer::check_login()
+			? "customer_id = ". (int)customer::$data['id']
+			: "customer_id is null and cart_uid = '". database::input(cart::$data['uid']) ."'") .";"
 	)->fetch_all('product_id');
 
 	if (!$product_ids) {

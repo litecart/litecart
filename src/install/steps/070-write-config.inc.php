@@ -9,7 +9,7 @@
 		$placeholders = [
 			'STORAGE_FOLDER', 'ADMIN_FOLDER',
 			'DB_SERVER', 'DB_USERNAME', 'DB_PASSWORD', 'DB_DATABASE', 'DB_PREFIX',
-			'CLIENT_IP', 'STORE_TIME_ZONE', 'HMAC_KEY_REMEMBER_ME',
+			'CLIENT_IP', 'STORE_TIME_ZONE', 'HMAC_KEY_REMEMBER_ME', 'VAULT_KEY',
 		];
 
 		// Get config template
@@ -35,6 +35,7 @@
 			'CLIENT_IP'             => $_REQUEST['client_ip'] ? filter_var($_REQUEST['client_ip'], FILTER_VALIDATE_IP) : '127.0.0.1',
 			'STORE_TIME_ZONE'       => $_REQUEST['timezone'],
 			'HMAC_KEY_REMEMBER_ME'  => bin2hex(random_bytes(32)),
+			'VAULT_KEY'             => bin2hex(random_bytes(32)),
 		];
 
 		// Check mandatory parameters are present
@@ -58,6 +59,9 @@
 		if (file_put_contents(FS_DIR_STORAGE . 'config.inc.php', $config) === false) {
 			throw new Exception('Could not write config file');
 		}
+
+		// Restrict the access to the config file
+		@chmod(FS_DIR_STORAGE . 'config.inc.php', 0640);
 
 		echo '<span class="ok">[OK]</span></p>' . PHP_EOL . PHP_EOL;
 

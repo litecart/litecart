@@ -41,7 +41,7 @@
 		$product->data['code'] = 'TEST-STOCK-OPT-' . uniqid();
 		$product->data['name'] = ['en' => 'Test T-Shirt'];
 		$product->data['status'] = 1;
-		$product->data['stock_option_type'] = 'variant';
+		$product->data['stock_option_type'] = 'variants';
 		$product->data['stock_options'] = [
 			[
 				'stock_item_id' => $stock_item_id,
@@ -138,7 +138,7 @@
 		$oos_product->data['code'] = 'TEST-OOS-' . uniqid();
 		$oos_product->data['name'] = ['en' => 'OOS Product'];
 		$oos_product->data['status'] = 1;
-		$oos_product->data['stock_option_type'] = 'variant';
+		$oos_product->data['stock_option_type'] = 'variants';
 		$oos_product->data['stock_options'] = [
 			[
 				'stock_item_id' => $oos_stock_item_id,

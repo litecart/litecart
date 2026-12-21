@@ -210,7 +210,7 @@
 			$this->data['location'] = 'storage://addons/'.$this->data['folder'] .'/';
 
 			if (!$this->previous['folder']) {
-				mkdir($this->data['location'], 2775, true);
+				mkdir($this->data['location'], 02775, true);
 
 			} else if ($this->data['folder'] != $this->previous['folder']) {
 				if (!rename($this->previous['location'], $this->data['location'])) {
@@ -299,6 +299,12 @@
 				$attribute->value = $file['name'];
 				$file_node->appendChild($attribute);
 
+				// Disabled
+				if (!empty($file['disabled'])) {
+					$attribute = $dom->createAttribute('disabled');
+					$file_node->appendChild($attribute);
+				}
+
 				foreach ($file['operations'] as $operation) {
 					$operation_node = $dom->createElement('operation');
 
@@ -308,6 +314,12 @@
 							$attribute->value = $operation[$attribute_name];
 							$operation_node->appendChild($attribute);
 						}
+					}
+
+					// Disabled
+					if (!empty($operation['disabled'])) {
+						$attribute = $dom->createAttribute('disabled');
+						$operation_node->appendChild($attribute);
 					}
 
 					// Find

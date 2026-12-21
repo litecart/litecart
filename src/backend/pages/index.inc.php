@@ -22,7 +22,8 @@
 		// Allow helper endpoints implicitly as long as the admin has the app enabled.
 		if (!empty(administrator::$data['permissions']['apps'][__APP__])) {
 			if (preg_match('/\.(json|csv)$/', __DOC__) || str_ends_with(__DOC__, '_picker')) {
-				if (!in_array(__DOC__, administrator::$data['permissions']['apps'][__APP__])) {
+				$permitted_documents = administrator::$data['permissions']['apps'][__APP__]['docs'] ?? [];
+				if (!in_array(__DOC__, $permitted_documents)) {
 					notices::add('errors', t('title_access_denied', 'Access Denied'));
 					return;
 				}

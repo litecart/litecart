@@ -9,6 +9,13 @@
 
 	$collections = include stream_app::resolve('app://backend/apps/localization/translations/collections.inc.php');
 
+	// Map each entity to its collection, ignoring collections without translatable columns
+	$collections_by_entity = [];
+	foreach ($collections as $collection) {
+		if (empty($collection['translatable'])) continue;
+		$collections_by_entity[$collection['entity']] ??= $collection;
+	}
+
 	if (isset($_POST['import'])) {
 
 		try {
@@ -53,16 +60,25 @@
 
 				if (preg_match('#^\[([a-z_]+):(\d+)\](.*)$#', $row['code'], $matches)) {
 
-					if (!$collection = $collections[array_search($matches[1], array_column($collections, 'entity'))]) {
+					if (empty($collections_by_entity[$matches[1]])) {
 						throw new Exception('Unsupported entity on line '.$line);
 					}
 
-					list($entity, $id, $column) = array_slice($matches, 1);
+					$collection = $collections_by_entity[$matches[1]];
+
+					$id = $matches[2];
+					$column = $matches[3];
+
+					try {
+						$column = database::identifier($column, $collection['translatable']);
+					} catch (InvalidArgumentException $e) {
+						throw new Exception('Unsupported column on line '.$line);
+					}
 
 					foreach ($language_codes as $language_code) {
 
 						$translation = database::query(
-							"select id, json_value(`". database::input($column) ."`, '$.". database::input($language_code) ."') as ". database::input($column) ."
+							"select id, json_value(`". $column ."`, '$.". database::input($language_code) ."') as ". $column ."
 							from `". DB_PREFIX . database::input($collection['id']) ."`
 							where id = '". database::input($id) ."'
 							limit 1;"
@@ -78,7 +94,7 @@
 
 							database::query(
 								"update `". DB_PREFIX . database::input($collection['id']) ."`
-								set json_set(`". database::input($column) ."`, '$.". database::input($language_code) ."', '". database::input($row[$language_code], true) ."')
+								set json_set(`". $column ."`, '$.". database::input($language_code) ."', '". database::input($row[$language_code], true) ."')
 								where id = '". database::input($translation['id']) ."'
 								limit 1;"
 							);
@@ -249,7 +265,8 @@
 
 			foreach ($collections as $collection) {
 				if (empty($collection['translatable'])) continue;
-				if (empty($_GET['collections']) || in_array($collection['id'], $_GET['collections'])) {
+				if ($collection['id'] == 'translations') continue; // Listed by code in its own branch above
+				if (empty($_POST['collections']) || in_array($collection['id'], $_POST['collections'])) {
 					foreach ($collection['translatable'] as $column) {
 						$sql_union[] = $union_select($collection['id'], $collection['entity'], $column);
 					}

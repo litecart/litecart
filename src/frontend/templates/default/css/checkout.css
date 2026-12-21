@@ -1,3 +1,7 @@
+:root {
+	interpolate-size: allow-keywords;
+}
+
 .loader-wrapper {
 	position: fixed;
 	top: 50%;
@@ -143,10 +147,17 @@
 }
 #shipping-options .option .content,
 #payment-options .option .content {
+	height: 0;
 	max-height: 0;
 	overflow: hidden;
 	text-align: start;
-	transition: max-height 0.25s ease, padding 0.25s ease;
+	transition: height 0.25s ease, max-height 0.25s ease, padding 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+	#shipping-options .option .content,
+	#payment-options .option .content {
+		transition: none;
+	}
 }
 #shipping-options .option:hover:not(:has(input[name$="_option[id]"]:checked), :has(input[name$="_option[id]"][disabled])),
 #payment-options .option:hover:not(:has(input[name$="_option[id]"]:checked), :has(input[name$="_option[id]"][disabled])) {
@@ -168,6 +179,7 @@
 }
 #shipping-options .option:has(input[name$="_option[id]"]:checked) .content,
 #payment-options .option:has(input[name$="_option[id]"]:checked) .content {
+	height: auto;
 	max-height: 200px;
 	overflow-y: auto;
 }

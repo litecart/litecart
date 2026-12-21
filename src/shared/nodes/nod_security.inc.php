@@ -97,6 +97,7 @@
 						'#^ajax/bot_check(\?|$)#', // As beacons don't support X-CSRF-Token
 						'#^ajax/csp_report(\?|$)#', // As browsers don't support X-CSRF-Token on CSP reports
 						'#^ajax/report_error(\?|$)#', // As browsers don't support X-CSRF-Token on error reports
+						'#^api(/|$)#', // The REST API authenticates with an access key, not with the session
 						'#/mcp(\?|$)#',
 						'#^order_process(\?|$)#',
 						'#(webhook|callback)#i',
@@ -139,7 +140,7 @@
 				return;
 			}
 
-			if (!preg_match('#(are_you_human|ajax/csp_report|ajax/report_error|account/sign_out|'. preg_quote(BACKEND_ALIAS, '#')	.'/(logout|manifest))#', route::$request)) {
+			if (!preg_match('#(are_you_human|mcp|api/|ajax/csp_report|ajax/report_error|account/sign_out|'. preg_quote(BACKEND_ALIAS, '#')	.'/(logout|manifest))#', route::$request)) {
 				return;
 			}
 

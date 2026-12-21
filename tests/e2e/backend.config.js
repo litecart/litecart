@@ -12,9 +12,12 @@
 //   E2E_ADMIN_PASS=secret \
 //   npx playwright test --project=backend
 //
-// The defaults match the local dev environment.
+// The defaults match the local test server that Playwright starts for the
+// run (see playwright.config.js). Point the environment variables at a live
+// site to run against that instead.
 
-const DEFAULT_BACKEND_URL = 'http://litecart-major.local/admin/';
+const PORT = process.env.E2E_PORT || 8080;
+const DEFAULT_BACKEND_URL = `http://localhost:${PORT}/admin/`;
 const DEFAULT_ADMIN_USER = 'admin';
 const DEFAULT_ADMIN_PASS = '1234';
 

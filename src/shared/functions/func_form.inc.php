@@ -223,8 +223,8 @@
 		$attributes = is_array($attributes) ? $attributes : form_attributes($attributes);
 
 		if (is_array($value)) {
-			return f::draw_element('label', ['class' => 'form-check', ...$attributes], implode(PHP_EOL, [
-				form_checkbox($name, $value[0], $input),
+			return f::draw_element('label', ['class' => 'form-check'], implode(PHP_EOL, [
+				form_checkbox($name, $value[0], $input, $attributes),
 				$value[1] ?? $value[0],
 			]));
 		}
@@ -600,7 +600,7 @@
 		$attributes = is_array($attributes) ? $attributes : form_attributes($attributes);
 
 		if (is_array($value)) {
-			return f::draw_element('label', ['class' => 'form-check', ...$attributes], implode(PHP_EOL, [
+			return f::draw_element('label', ['class' => 'form-check'], implode(PHP_EOL, [
 				form_radio_button($name, $value[0], $input, $attributes),
 				($value[1] ?? $value[0]),
 			]));

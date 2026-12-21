@@ -12,6 +12,10 @@
 		];
 
 		foreach (cart::$items as $key => $item) {
+
+			// The SKU, the GTIN and the TARIC belong to the stock items of the line
+			$stock_item = count($item['stock_items']) == 1 ? $item['stock_items'][0] : [];
+
 			$result['items'][] = [
 				'key' => $key,
 				'product_id' => $item['product_id'],
@@ -25,9 +29,10 @@
 				],
 				'name' => $item['name'],
 				'code' => $item['code'],
-				'sku' => $item['sku'],
-				'gtin' => $item['gtin'],
-				'taric' => $item['taric'],
+				'sku' => $stock_item['sku'] ?? '',
+				'gtin' => $stock_item['gtin'] ?? '',
+				'taric' => $stock_item['taric'] ?? '',
+				'stock_items' => $item['stock_items'],
 				'price' => !empty(customer::$data['display_prices_including_tax']) ? $item['final_price']['value'] + $item['final_price']['tax']: $item['final_price']['value'],
 				'tax' => $item['final_price']['tax'],
 				'tax_class_id' => $item['tax_class_id'],

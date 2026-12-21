@@ -286,6 +286,9 @@ CREATE TABLE `lc_third_parties` (
 	INDEX `country_code` (`country_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 -- -----
+ALTER TABLE `lc_access_keys`
+ADD COLUMN IF NOT EXISTS `expires_at` TIMESTAMP NULL DEFAULT NULL AFTER `last_used_at`;
+-- -----
 ALTER TABLE `lc_administrators`
 CHANGE COLUMN `status` `status` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `last_ip` `last_ip_address` VARCHAR(39) NOT NULL DEFAULT '',
@@ -293,8 +296,7 @@ CHANGE COLUMN `last_host` `last_hostname` VARCHAR(64) NOT NULL DEFAULT '',
 ADD COLUMN `last_user_agent` VARCHAR(255) NOT NULL DEFAULT '' AFTER `last_hostname`,
 ADD COLUMN `two_factor_auth` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0 AFTER `widgets`,
 ADD COLUMN `known_ips` VARCHAR(512) NOT NULL DEFAULT '' AFTER `two_factor_auth`,
-CHANGE COLUMN `login_attempts` `login_attempts` INT(10) UNSIGNED NOT NULL DEFAULT '0' AFTER `two_factor_auth`,
-CHANGE COLUMN `total_logins` `total_logins` INT(10) UNSIGNED NOT NULL DEFAULT '0' AFTER `login_attempts`,
+CHANGE COLUMN `total_logins` `total_logins` INT(10) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `date_active` `last_active` TIMESTAMP NULL AFTER `last_user_agent`,
 CHANGE COLUMN `date_login` `last_login` TIMESTAMP NULL AFTER `last_active`,
 ADD COLUMN `sessions_expiry` TIMESTAMP NULL AFTER `last_login`,
@@ -424,14 +426,12 @@ CHANGE COLUMN `shipping_country_code` `shipping_country_code` CHAR(2) NOT NULL D
 CHANGE COLUMN `shipping_zone_code` `shipping_zone_code` VARCHAR(8) NOT NULL DEFAULT '',
 CHANGE COLUMN `shipping_phone` `shipping_phone` VARCHAR(16) NOT NULL DEFAULT '',
 CHANGE COLUMN `notes` `about` TEXT NOT NULL DEFAULT '',
-CHANGE COLUMN `login_attempts` `login_attempts` INT(11) NOT NULL DEFAULT '0',
 CHANGE COLUMN `total_logins` `total_logins` INT(10) UNSIGNED NOT NULL DEFAULT '0',
 CHANGE COLUMN `last_ip` `last_ip_address` VARCHAR(39) NOT NULL DEFAULT '',
 CHANGE COLUMN `last_host` `last_hostname` VARCHAR(64) NOT NULL DEFAULT '',
 CHANGE COLUMN `last_agent` `last_user_agent` VARCHAR(255) NOT NULL DEFAULT '',
 CHANGE COLUMN `date_login` `last_login` TIMESTAMP NULL AFTER `last_user_agent`,
-CHANGE COLUMN `date_blocked_until` `blocked_until` TIMESTAMP NULL AFTER `last_login`,
-CHANGE COLUMN `date_expire_sessions` `sessions_expiry` TIMESTAMP NULL AFTER `blocked_until`,
+CHANGE COLUMN `date_expire_sessions` `sessions_expiry` TIMESTAMP NULL AFTER `last_login`,
 ADD COLUMN `tags` VARCHAR(255) NOT NULL DEFAULT '' AFTER `about`,
 ADD COLUMN `shipping_email` VARCHAR(64) NOT NULL DEFAULT '' AFTER `shipping_phone`,
 ADD COLUMN `language_code` CHAR(2) NOT NULL DEFAULT '' AFTER `shipping_email`,

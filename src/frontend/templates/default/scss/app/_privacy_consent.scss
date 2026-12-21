@@ -12,7 +12,7 @@
 	z-index: 999;
 	height: auto;
 	overflow: hidden;
-	transition: max-height 200ms linear, opacity 200ms linear;
+	transition: height 200ms linear, padding 200ms linear, opacity 200ms linear;
 
 	&.hidden {
 		height: 0;
@@ -55,7 +55,7 @@
 		margin-bottom: 2em;
 		max-height: 80vh;
 		overflow-y: auto;
-		transition: max-height 200ms linear;
+		transition: height 200ms linear, padding 200ms linear, margin-bottom 200ms linear;
 		height: 480px;
 
 		&.expanded {
@@ -112,7 +112,7 @@
 	z-index: 999;
 	height: auto;
 	overflow: hidden;
-	transition: max-height 200ms linear, opacity 200ms linear;
+	transition: height 200ms linear, padding 200ms linear, opacity 200ms linear;
 
 	&.hidden {
 		height: 0;
@@ -155,7 +155,7 @@
 		padding: 0;
 		margin-bottom: 0;
 		overflow: hidden;
-		transition: max-height 200ms linear;
+		transition: height 200ms linear, padding 200ms linear, margin-bottom 200ms linear;
 
 		&.expanded {
 			height: 480px;
@@ -208,5 +208,15 @@
 	#box-also-purchased-products {
 		position: sticky;
 		top: 0;
+	}
+}
+
+/* Keep the consent panels from animating for sensitive users */
+@media (prefers-reduced-motion: reduce) {
+	#site-cookie-consent,
+	#site-privacy-consent,
+	#site-cookie-consent .privacy-classes,
+	#site-privacy-consent .privacy-classes {
+		transition: none;
 	}
 }

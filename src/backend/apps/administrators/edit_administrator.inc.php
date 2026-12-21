@@ -277,12 +277,19 @@
 
 									<?php
 										$totp_uri = f::totp_build_uri(session::$data['totp_pending_secret'], $administrator->data['username'], settings::get('store_name'));
-										$totp_svg = (new type_qr($totp_uri))->render(200);
+										$totp_svg = '';
+										try {
+											$totp_svg = (new type_qr($totp_uri))->render(200);
+										} catch (Throwable $totp_qr_error) {
+											notices::add('errors', t('error_totp_qr_unavailable', 'The enrolment QR code could not be generated. Use the manual setup key instead.'));
+										}
 									?>
 
+									<?php if ($totp_svg) { ?>
 									<div style="text-align: center; margin-bottom: 1em;">
 										<?= $totp_svg ?>
 									</div>
+									<?php } ?>
 
 									<div class="form-group">
 										<div class="form-label"><?= t('title_manual_setup_key', 'Manual Setup Key') ?></div>

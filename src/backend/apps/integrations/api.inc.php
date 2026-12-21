@@ -28,16 +28,16 @@ $api_base = (string)new type_url(WS_DIR_APP .'api');
 
 	<div class="card-body">
 
-		<h4><?= t('title_api_access', 'API Access') ?></h4>
+		<h4><?= t('title_api_reference', 'API Reference') ?></h4>
 
 		<p class="text-muted">
 			<?= t('text_api_access_intro', 'The REST API authenticates with the same access keys used for MCP. There is no separate key type, so revoking a key here revokes API and MCP access together.') ?>
 			<a href="<?= document::href_ilink(__APP__ .'/access_keys') ?>"><?= t('title_manage_access_keys', 'Manage access keys') ?></a>
 		</p>
 
-		<div class="notice notice-warning">
-			<?= f::draw_fonticon('icon-exclamation-triangle', 'aria-hidden="true"') ?>
-			<span><?= t('text_api_not_enabled', 'The REST API is not enabled on this installation yet. The documentation below describes the intended interface; no endpoint will respond until the API is switched on.') ?></span>
+		<div class="notice notice-info">
+			<?= f::draw_fonticon('icon-info-circle', 'aria-hidden="true"') ?>
+			<span><?= t('text_api_enabled', 'The REST API is enabled. Every request needs an access key in the Authorization header.') ?></span>
 		</div>
 
 		<br>
@@ -106,6 +106,26 @@ $api_base = (string)new type_url(WS_DIR_APP .'api');
 		<p class="text-muted">
 			<?= t('text_api_spec_pending', 'This endpoint list is provisional and will be replaced once the API specification is finalised.') ?>
 		</p>
+
+		<br>
+
+		<h4><?= t('title_api_pagination', 'Pagination') ?></h4>
+
+		<p class="text-muted">
+			<?= t('text_api_pagination', 'The list endpoint is paginated. Use the page and limit query parameters. The response carries a meta object with the page, the limit, the total number of records and the number of pages.') ?>
+		</p>
+
+		<pre id="api_pagination_example" class="no-padding"><code><?= f::escape_html($api_base .'/orders?page=2&limit=10') ?></code></pre>
+
+		<br>
+
+		<h4><?= t('title_api_errors', 'Errors') ?></h4>
+
+		<p class="text-muted">
+			<?= t('text_api_errors', 'An error carries a machine readable code and a human readable description. The code is the same for every endpoint, so a client can branch on it.') ?>
+		</p>
+
+		<pre id="api_error_example" class="no-padding"><code><?= f::escape_html('{"error":"invalid_token","error_description":"The access key is invalid or has been revoked"}') ?></code></pre>
 
 	</div>
 </article>

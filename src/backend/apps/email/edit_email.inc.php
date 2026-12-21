@@ -85,7 +85,7 @@
 		try {
 
 			if (empty($email->data['id'])) {
-				throw new Exception(t('error_must_provide_email', 'You must provide an email'));
+				throw new Exception(t('error_must_provide_email', 'You must provide an email address'));
 			}
 
 			$email->delete();

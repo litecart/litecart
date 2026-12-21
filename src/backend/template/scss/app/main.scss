@@ -1,5 +1,4 @@
 @use '../../../../assets/litecore/scss/framework/media' as *;
-@use 'cards' as *;
 @use 'charts' as *;
 @use 'git' as *;
 @use 'pos' as *;
@@ -24,7 +23,7 @@ h4 { font-size: 1.10em; }
 
 #main {
 	flex: 1 1 auto;
-	margin: 0 var(--gutter-x);
+	margin: .5em;
 }
 
 /* Content */
@@ -63,7 +62,8 @@ h4 { font-size: 1.10em; }
 	font-size: 1.25em;
 
 	//color: color-mix(in srgb, var(--app-color) 100%, #777 50%);
-	color: var(--app-color);
+	//color: var(--app-color);
+	color: #64748B;
 
 	border-radius: var(--border-radius); // Instead of clip path
 	place-items: center;
@@ -209,7 +209,7 @@ html.condensed {
 	}
 }
 
-.litebox .card-app {
+.litebox .card {
 	.app-icon {
 		display: none;
 	}

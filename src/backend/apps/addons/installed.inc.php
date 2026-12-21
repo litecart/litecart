@@ -55,15 +55,11 @@
 
 			foreach ($_POST['addons'] as $addon) {
 
-				if ($addon != basename($_POST['addons'])) {
-					throw new Exception(t('error_invalid_addon_folder', 'Invalid add-on folder') . ' (' . $addon . ')');
-				}
-
-				if (!($addon = basename($addon)) || !is_dir('storage://addons/' . basename($addon) . '/')) {
+				if (!($addon = basename($addon)) || !is_dir('storage://addons/' . $addon . '/')) {
 					throw new Exception(t('error_missing_addon_folder', 'Missing add-on folder') . ' (' . $addon . ')');
 				}
 
-				f::file_delete('storage://addons/' . basename($addon) . '/', true);
+				f::file_delete('storage://addons/' . $addon . '/', true);
 			}
 
 			notices::add('success', t('success_changes_saved', 'Changes saved'));

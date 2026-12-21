@@ -123,4 +123,72 @@ waitFor('jQuery', ($) => {
 		const target = elTop - container.clientHeight / 2 + el.offsetHeight / 2;
 		container.scrollTop = Math.max(0, target);
 	});
+
+	// Off-canvas drawer
+	//
+	// On a narrow screen the sidebar stands over the content instead of beside
+	// it. The button in the top bar slides it in, and the backdrop, the Escape
+	// key and the button itself slide it out again.
+
+	const drawerMode = window.matchMedia('(width < 1024px)');
+	const $sidebar = $('#sidebar');
+	const $drawerButton = $('#sidebar-drawer-toggle');
+	const $drawerBackdrop = $('#sidebar-backdrop');
+	const $drawerContent = $('#content');
+
+	let drawerOpen = false;
+
+	if ($sidebar.length && $drawerButton.length) {
+
+		const openDrawer = () => {
+
+			if (drawerOpen) return;
+			drawerOpen = true;
+
+			document.body.classList.add('sidebar-open');
+			$drawerButton.attr('aria-expanded', 'true');
+
+			// While the drawer stands over the page it is a dialog, and the
+			// content behind it is not to be reached
+			$sidebar.attr('role', 'dialog').attr('aria-modal', 'true');
+			$drawerContent.prop('inert', true);
+
+			// The drawer takes the focus, so the keyboard is in it from the start
+			$sidebar[0].focus({preventScroll: true});
+		};
+
+		const closeDrawer = (restoreFocus) => {
+
+			if (!drawerOpen) return;
+			drawerOpen = false;
+
+			document.body.classList.remove('sidebar-open');
+			$drawerButton.attr('aria-expanded', 'false');
+
+			$sidebar.removeAttr('role').removeAttr('aria-modal');
+			$drawerContent.prop('inert', false);
+
+			// The button that opened the drawer gets the focus back
+			if (restoreFocus) $drawerButton[0].focus({preventScroll: true});
+		};
+
+		$drawerButton.on('click', () => {
+			if (drawerOpen) closeDrawer(true);
+			else openDrawer();
+		});
+
+		$drawerBackdrop.on('click', () => closeDrawer(false));
+
+		$(document).on('keydown', (e) => {
+			if (e.key !== 'Escape') return;
+			closeDrawer(true);
+		});
+
+		// The sidebar is a sidebar again when the window grows, so the drawer
+		// is closed and the content behind it is free again
+		drawerMode.addEventListener('change', (e) => {
+			if (e.matches) return;
+			closeDrawer(false);
+		});
+	}
 });

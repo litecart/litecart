@@ -151,7 +151,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 							<?php if ($stock_options) { ?>
 							<div class="form-group">
-								<div class="form-label"><?= t('text_select_desired_option', 'Select desired option') ?></div>
+								<div class="form-label"><?= t('title_select_option', 'Select Option') ?></div>
 								<?= form_select_product_stock_option('stock_option_id', $product_id, true) ?>
 							</div>
 							<?php } ?>
@@ -269,7 +269,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 		});
 
 		$(this).find('.regular-price').text(regular_price.toMoney());
-		$(this).find('.final-price').text(final_price.toMoney());
+		$(this).find('.sale-price').text(final_price.toMoney());
 		$(this).find('.price').text(final_price.toMoney());
 		$(this).find('.total-tax').text(tax.toMoney());
 	});

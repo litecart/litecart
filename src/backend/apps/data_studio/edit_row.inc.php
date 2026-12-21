@@ -125,7 +125,7 @@
 				return f::form_input_number($column['name'], true, ['size' => $matches[3], 'maxlength' => $matches[3]] + (isset($matches[4]) ? ['min' => '0'] : []));
 
 			case (preg_match('#^(float|double|decimal)\(([0-9]+)?(,([0-9]+))?\)( unsigned)?#', $column['type'], $matches)):
-				return f::form_input_decimal($column['name'], true, $matches[5], ['size' => ($matches[3]+1), 'maxlength' => ($matches[3]+1)] + (isset($matches[4]) ? ['min' => '0'] : []));
+				return f::form_input_decimal($column['name'], true, (int)($matches[4] ?? 0), ['size' => ((int)($matches[2] ?? 0) + 1), 'maxlength' => ((int)($matches[2] ?? 0) + 1)] + (!empty($matches[5]) ? ['min' => '0'] : []));
 
 			case (preg_match('#^(timestamp|datetime)$#', $column['type'])):
 				return f::form_input_datetime($column['name'], true, ['size' => '19', 'maxlength' => '19']);

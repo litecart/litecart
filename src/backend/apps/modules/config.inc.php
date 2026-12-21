@@ -25,6 +25,14 @@
 				'doc' => 'payment',
 			],
 			[
+				'title' => t('title_checkout_modules', 'Checkout Modules'),
+				'doc' => 'checkout',
+			],
+			[
+				'title' => t('title_authentication_modules', 'Authentication Modules'),
+				'doc' => 'authentication',
+			],
+			[
 				'title' => t('title_order_modules', 'Order Modules'),
 				'doc' => 'order',
 			],
@@ -39,12 +47,16 @@
 		],
 
 		'docs' => [
+			'authentication' => 'modules.inc.php',
+			'checkout' => 'modules.inc.php',
 			'customer' => 'modules.inc.php',
 			'order' => 'modules.inc.php',
 			'payment' => 'modules.inc.php',
 			'shipping' => 'modules.inc.php',
 			'jobs' => 'modules.inc.php',
 			'translation' => 'modules.inc.php',
+			'edit_authentication' => 'edit_module.inc.php',
+			'edit_checkout' => 'edit_module.inc.php',
 			'edit_customer' => 'edit_module.inc.php',
 			'edit_job' => 'edit_module.inc.php',
 			'edit_order' => 'edit_module.inc.php',

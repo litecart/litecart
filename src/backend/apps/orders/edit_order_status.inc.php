@@ -209,7 +209,7 @@
 
 								<div class="checkbox">
 									<strong><?= f::form_checkbox('is_trackable', ['1', t('text_is_trackable', 'Is trackable')], empty($_POST['is_trackable']) ? '0' : '1') ?> </strong>
-									<?= t('text_will_send_tracking_event_to_shipping_module', 'Will send a request to the shipping module for tracking the shipment.') ?></label>
+									<?= t('text_will_send_tracking_event_to_shipping_module', 'Will send a request to the shipping module for tracking the shipment.') ?>
 								</div>
 							</label>
 						</div>
@@ -230,7 +230,7 @@
 
 								<div class="checkbox">
 									<strong><?= f::form_radio_button('stock_action', ['commit', t('title_commit_changes', 'Commit Changes')], true) ?> </strong>
-									<?= t('text_commit_changes_to_the_stock', 'Commit changes to stock withdrawing or depositing quantities determined by if an order is a sale or return.') ?></label>
+									<?= t('text_commit_changes_to_the_stock', 'Commit changes to stock withdrawing or depositing quantities determined by if an order is a sale or return.') ?>
 								</div>
 							</label>
 						</div>

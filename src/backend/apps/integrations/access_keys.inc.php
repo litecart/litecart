@@ -105,6 +105,7 @@
 					<th><?= t('title_label', 'Label') ?></th>
 					<th><?= t('title_key', 'Key') ?></th>
 					<th><?= t('title_mcp_tools', 'MCP Tools') ?></th>
+					<th><?= t('title_access_key_expires_at', 'Expires At') ?></th>
 					<th><?= t('title_last_used', 'Last Used') ?></th>
 					<th><?= t('title_created', 'Created') ?></th>
 					<th></th>
@@ -113,7 +114,7 @@
 
 			<tbody>
 				<?php foreach ($access_keys as $access_key) { ?>
-				<tr class="<?= empty($access_key['status']) ? 'semi-transparent' : null ?>">
+				<tr class="<?= (empty($access_key['status']) || (!empty($access_key['expires_at']) && strtotime($access_key['expires_at']) <= time())) ? 'semi-transparent' : null ?>">
 					<td><?= f::form_checkbox('access_keys[]', $access_key['id']) ?></td>
 					<td><a class="link" href="<?= document::href_ilink(__APP__ .'/edit_access_key', ['access_key_id' => $access_key['id']]) ?>"><?= f::escape_html($access_key['label']) ?></a></td>
 					<td><code><?= f::escape_html($access_key['key_prefix']) ?>…</code></td>
@@ -122,6 +123,13 @@
 							<span class="badge badge-warning"><?= strtr(t('text_mcp_restricted_n', '{n} tools'), ['{n}' => number_format($access_key['mcp_tool_count'])]) ?></span>
 						<?php } else { ?>
 							<span class="text-muted"><?= t('text_mcp_unrestricted', 'All tools') ?></span>
+						<?php } ?>
+					</td>
+					<td>
+						<?php if (!empty($access_key['expires_at'])) { ?>
+							<?= f::datetime_format('datetime', strtotime($access_key['expires_at'])) ?>
+						<?php } else { ?>
+							<span class="text-muted"><?= t('text_access_key_never_expires', 'Never') ?></span>
 						<?php } ?>
 					</td>
 					<td><?= !empty($access_key['last_used_at']) ? f::datetime_format('datetime', strtotime($access_key['last_used_at'])) : '-' ?></td>

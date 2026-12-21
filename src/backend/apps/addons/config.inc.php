@@ -2,7 +2,7 @@
 
 	return [
 		'name' => t('title_addons', 'Add-ons'),
-		'default' => 'marketplace',
+		'default' => 'installed',
 		'group' => 'system',
 		'priority' => 0,
 
@@ -13,16 +13,16 @@
 
 		'menu' => [
 			[
-				'title' => t('title_marketplace', 'Marketplace'),
-				'doc' => 'marketplace',
-			],
-			[
 				'title' => t('title_installed', 'Installed'),
 				'doc' => 'installed',
 			],
 			[
 				'title' => t('title_licenses', 'Licenses'),
 				'doc' => 'licenses',
+			],
+			[
+				'title' => t('title_marketplace', 'Marketplace'),
+				'doc' => 'marketplace',
 			],
 		],
 

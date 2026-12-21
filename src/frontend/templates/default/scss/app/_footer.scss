@@ -3,7 +3,9 @@
 	--color-accent: #54aeff;
 	--color-text-muted: var(--footer-title-color);
 
+
 	clear: both;
+	margin-top: 1em;
 	background: var(--footer-background);
 	color: var(--footer-text-color);
 	box-shadow: var(--footer-shadow);
@@ -74,7 +76,7 @@
 	.title {
 		margin: 0 0 .85em 0;
 		font-size: .8em;
-		font-weight: 700;
+		font-weight: 600;
 		letter-spacing: .09em;
 		text-transform: uppercase;
 		color: var(--color-text-muted);
@@ -193,7 +195,7 @@
 		justify-content: space-between;
 		gap: .5em 1.5em;
 		padding: 1em var(--gutter-x);
-		font-size: .85em;
+		font-size: .75em;
 	}
 
 	a {

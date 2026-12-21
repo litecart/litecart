@@ -14,7 +14,7 @@
 				'doc' => 'ai',
 			],
 			'api' => [
-				'title' => t('title_api_access', 'API Access'),
+				'title' => t('title_api_reference', 'API Reference'),
 				'doc' => 'api',
 			],
 			'access_keys' => [
@@ -24,10 +24,6 @@
 			'webhooks' => [
 				'title' => t('title_webhooks', 'Webhooks'),
 				'doc' => 'webhooks',
-			],
-			'requests' => [
-				'title' => t('title_webhook_requests', 'Webhook Requests'),
-				'doc' => 'requests',
 			],
 		],
 		'docs' => [

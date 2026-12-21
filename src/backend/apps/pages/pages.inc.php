@@ -126,7 +126,7 @@ table tbody .toggle {
 
 	<?= f::form_begin('search_form', 'get') ?>
 		<div class="card-filter">
-			<div class="max-width: max-content;"><?= f::form_select('dock', $dock_options, true) ?></div>
+			<div style="max-width: max-content;"><?= f::form_select('dock', $dock_options, true) ?></div>
 			<div class="expandable"><?= f::form_input_search('query', true, ['placeholder' => t('text_search_phrase_or_keyword', 'Search phrase or keyword')]) ?></div>
 			<?= f::form_button('filter', t('title_search', 'Search'), 'submit') ?>
 		</div>
@@ -284,6 +284,7 @@ table tbody .toggle {
 
 					<?= f::form_button_predefined('delete') ?>
 
+				</div>
 			</fieldset>
 		</div>
 

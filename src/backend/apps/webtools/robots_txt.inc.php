@@ -1,5 +1,7 @@
 <?php
 
+	administrator::require_login();
+
 	document::$title[] = t('title_edit_robots_txt', 'Edit robots.txt');
 
 	breadcrumbs::add(t('title_webtools', 'Webtools'));

@@ -6,7 +6,6 @@
 		private $_currency_code = '';
 		private $_customer = [];
 		private $_items = [];
-		private $_options	= [];
 
 		private $_total = [
 			'amount' => [
@@ -134,7 +133,9 @@
 				return $this->_cache[$checksum]['options'];
 			}
 
-			$this->_options = [];
+			// The options are collected in the cache, so the sort has something
+			// to work on even when no module offers an option
+			$this->_cache[$checksum]['options'] = [];
 
 			foreach ($this->modules as $module) {
 
@@ -194,9 +195,7 @@
 
 		public function cheapest(): array|false|null {
 
-			if (!$this->_options) {
-				$options = $this->options();
-			}
+			$options = $this->options();
 
 			if (!$options) {
 				return false;

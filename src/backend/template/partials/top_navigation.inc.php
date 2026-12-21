@@ -1,9 +1,12 @@
 <ul id="top-navigation" class="shadow hidden-print">
 	<li>
 		<div>
-			<label class="nav-toggle btn btn-default" for="sidebar-compact-toggle">
+			<label class="nav-toggle nav-toggle-compact btn btn-default" for="sidebar-compact-toggle" title="<?= f::escape_attr(t('title_toggle_sidebar', 'Toggle sidebar')) ?>">
 				<?= f::draw_fonticon('icon-sidebar', 'style="font-size: 1.5em;"') ?>
 			</label>
+			<button type="button" id="sidebar-drawer-toggle" class="nav-toggle nav-toggle-drawer btn btn-default" aria-expanded="false" aria-controls="sidebar" aria-label="<?= f::escape_attr(t('title_toggle_menu', 'Toggle menu')) ?>">
+				<?= f::draw_fonticon('icon-sidebar', 'style="font-size: 1.5em;"') ?>
+			</button>
 		</div>
 	</li>
 

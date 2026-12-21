@@ -154,7 +154,9 @@
 				'bytes' => null,
 			];
 
-			if (!$socket = stream_socket_client(strtr('scheme://host:port', $parts), $errno, $errstr, $this->timeout)) {
+			// A host that cannot be reached is a normal outcome for an external
+			// service, so the failure is reported through the return value only
+			if (!$socket = @stream_socket_client(strtr('scheme://host:port', $parts), $errno, $errstr, $this->timeout)) {
 				return false;
 			}
 
@@ -202,10 +204,14 @@
 
 			fwrite($socket, $request_headers . "\r\n" . $data);
 
+			// The head is read line by line, because the head is lines
 			$response = '';
-			while (!feof($socket)) {
 
-				$line = fgets($socket);
+			while (!feof($socket) && strpos($response, "\r\n\r\n") === false) {
+
+				// The read is silenced, because the reset is the doing of the
+				// peer and not a defect of the shop
+				$line = @fgets($socket);
 
 				if ($line === false) {
 					$meta = stream_get_meta_data($socket);
@@ -224,20 +230,71 @@
 				}
 			}
 
-			fclose($socket);
+			$header_end = strpos($response, "\r\n\r\n");
 
-			self::$stats['duration'] += microtime(true) - $timestamp;
+			// A connection that broke before the response was complete is not a
+			// response, and the failure is reported through the return value only
+			if ($header_end === false || !preg_match('#HTTP/\d(\.\d)?\s(\d{3})#', $response, $matches)) {
+				return false;
+			}
 
-			$response_headers = substr($response, 0, strpos($response, "\r\n\r\n") + 2);
-			$response_body = substr($response, strpos($response, "\r\n\r\n") + 4);
+			$response_headers = substr($response, 0, $header_end + 2);
+			$status_code = $matches[2];
+
+			// The length of the body is known from the head, and a body of a known
+			// length is read by that length, because a body without a line break
+			// would keep a line based read waiting for a close that never comes
+			$chunked = (bool)preg_match('#Transfer-Encoding:\s?Chunked#i', $response_headers);
+			$body_length = null;
+
+			if (!$chunked && preg_match('#Content-Length:\s*(\d+)#i', $response_headers, $length_match)) {
+				$body_length = (int)$length_match[1];
+			}
+
+			$response_body = '';
+			$complete = false;
+
+			while (!feof($socket) && !$complete) {
+
+				$chunk = @fread($socket, 8192);
+
+				if ($chunk === false || $chunk === '') {
+					$meta = stream_get_meta_data($socket);
+					if (!empty($meta['timed_out'])) {
+						trigger_error('Timeout during retrieval', E_USER_WARNING);
+						return false;
+					}
+					break; // Connection closed by the remote
+				}
+
+				$response_body .= $chunk;
+
+				if ($chunked) {
+					// A chunked body ends with a chunk of no size
+					$complete = str_starts_with($response_body, "0\r\n") || str_contains($response_body, "\r\n0\r\n");
+				} else if ($body_length !== null) {
+					$complete = strlen($response_body) >= $body_length;
+				}
+
+				if ((microtime(true) - $timestamp) > $this->timeout) {
+					trigger_error('Timeout during retrieval', E_USER_WARNING);
+					return false;
+				}
+			}
+
+			// The body is cut to its length, because the read can carry the start of the next response with it
+			if ($body_length !== null) {
+				$response_body = substr($response_body, 0, $body_length);
+			}
 
 			// Decode chunked data
-			if (preg_match('#Transfer-Encoding:\s?Chunked#i', $response_headers)) {
+			if ($chunked) {
 				$response_body = $this->http_decode_chunked_data($response_body);
 			}
 
-			preg_match('#HTTP/\d(\.\d)?\s(\d{3})#', $response_headers, $matches);
-			$status_code = $matches[2] ?? null;
+			fclose($socket);
+
+			self::$stats['duration'] += microtime(true) - $timestamp;
 
 			$this->last_response = [
 				'timestamp' => time(),

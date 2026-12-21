@@ -9,6 +9,7 @@
 				"permissions": { "type": "TEXT", "default": "'{}'", "comment": "TYPE:JSON" },
 				"status": { "type": "TINYINT", "length": 1, "unsigned": true, "default": 1 },
 				"last_used_at": { "type": "TIMESTAMP", "nullable": true },
+				"expires_at": { "type": "TIMESTAMP", "nullable": true, "default": "NULL" },
 				"created_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
 			},
 			"primary_key": ["id"],
@@ -582,18 +583,20 @@
 		"favorites": {
 			"columns": {
 				"id": { "type": "INT", "length": 10, "unsigned": true, "auto_increment": true },
-				"customer_id": { "type": "INT", "length": 10, "unsigned": true },
-				"cart_uid": { "type": "VARCHAR", "length": 13, "default": "''" },
+				"customer_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
+				"cart_uid": { "type": "VARCHAR", "length": 13, "nullable": true },
 				"product_id": { "type": "INT", "length": 10, "unsigned": true },
 				"updated_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP", "on_update": "CURRENT_TIMESTAMP" },
 				"created_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
 			},
 			"primary_key": ["id"],
 			"unique_keys": {
-				"customer_product": ["customer_id", "product_id"]
+				"customer_product": ["customer_id", "product_id"],
+				"cart_uid_product": ["cart_uid", "product_id"]
 			},
 			"keys": {
 				"customer_id": ["customer_id"],
+				"cart_uid": ["cart_uid"],
 				"product_id": ["product_id"]
 			},
 			"foreign_keys": {
@@ -738,7 +741,7 @@
 				"unread": { "type": "TINYINT", "length": 1, "unsigned": true, "default": 0 },
 				"order_status_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
 				"customer_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
-				"customer_type": { "type": "enum('company','individual')", "nullable": true },
+				"customer_type": { "type": "enum('business','individual')", "nullable": true },
 				"customer_tax_id": { "type": "VARCHAR", "length": 32, "default": "''" },
 				"customer_company": { "type": "VARCHAR", "length": 64, "default": "''" },
 				"customer_firstname": { "type": "VARCHAR", "length": 64, "default": "''" },
@@ -747,7 +750,7 @@
 				"customer_address2": { "type": "VARCHAR", "length": 64, "default": "''" },
 				"customer_city": { "type": "VARCHAR", "length": 32, "default": "''" },
 				"customer_postcode": { "type": "VARCHAR", "length": 16, "default": "''" },
-				"customer_country_code": { "type": "CHAR", "length": 2, "default": "''" },
+				"customer_country_code": { "type": "CHAR", "length": 2, "nullable": true },
 				"customer_zone_code": { "type": "VARCHAR", "length": 8, "default": "''" },
 				"customer_phone": { "type": "VARCHAR", "length": 24, "default": "''" },
 				"customer_email": { "type": "VARCHAR", "length": 128, "default": "''" },
@@ -1296,7 +1299,7 @@
 				"id": { "type": "INT", "length": 10, "unsigned": true, "auto_increment": true },
 				"product_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
 				"email": { "type": "VARCHAR", "length": 64, "default": "''" },
-				"language_code": { "type": "CHAR", "length": 2, "default": "''" },
+				"language_code": { "type": "CHAR", "length": 2, "nullable": true },
 				"created_at": { "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
 			},
 			"primary_key": ["id"],
@@ -1549,7 +1552,7 @@
 			"columns": {
 				"id": { "type": "INT", "length": 11, "unsigned": true, "auto_increment": true },
 				"product_id": { "type": "INT", "length": 11, "unsigned": true, "default": 0 },
-				"customer_id": { "type": "INT", "length": 11, "unsigned": true, "default": 0 },
+				"customer_id": { "type": "INT", "length": 11, "unsigned": true, "default": 0, "nullable": true },
 				"customer_email": { "type": "VARCHAR", "length": 64, "default": "''" },
 				"customer_name": { "type": "VARCHAR", "length": 64, "default": "''" },
 				"status": { "type": "TINYINT", "length": 1, "unsigned": true, "default": 0 },
@@ -1567,7 +1570,8 @@
 				"unique_review_customer": ["product_id", "customer_id", "customer_email"]
 			},
 			"keys": {
-				"rating": ["rating"]
+				"rating": ["rating"],
+				"customer_id": ["customer_id"]
 			},
 			"foreign_keys": {
 				"review_to_product": {
@@ -1613,9 +1617,9 @@
 				"id": { "type": "VARCHAR", "length": 128 },
 				"customer_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
 				"data": { "type": "TEXT", "default": "'{}'", "comment": "TYPE:JSON" },
-				"language_code": { "type": "CHAR", "length": 2, "default": "''" },
+				"language_code": { "type": "CHAR", "length": 2, "nullable": true },
 				"country_code": { "type": "CHAR", "length": 2, "default": "''" },
-				"currency_code": { "type": "CHAR", "length": 3, "default": "''" },
+				"currency_code": { "type": "CHAR", "length": 3, "nullable": true },
 				"ip_address": { "type": "VARCHAR", "length": 45 },
 				"ip_country": { "type": "CHAR", "length": 2, "default": "''" },
 				"fingerprint": { "type": "VARCHAR", "length": 128 },
@@ -1934,8 +1938,8 @@
 		"tax_rates": {
 			"columns": {
 				"id": { "type": "INT", "length": 10, "unsigned": true, "auto_increment": true },
-				"tax_class_id": { "type": "INT", "length": 10, "unsigned": true },
-				"geo_zone_id": { "type": "INT", "length": 10, "unsigned": true },
+				"tax_class_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
+				"geo_zone_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
 				"code": { "type": "VARCHAR", "length": 32, "default": "''" },
 				"name": { "type": "VARCHAR", "length": 64, "default": "''" },
 				"description": { "type": "VARCHAR", "length": 128, "default": "''" },
@@ -2057,7 +2061,7 @@
 			"columns": {
 				"id": { "type": "INT", "length": 10, "unsigned": true, "auto_increment": true },
 				"type": { "type": "ENUM('incoming','outgoing')" },
-				"webhook_id": { "type": "INT", "length": 10, "unsigned": true },
+				"webhook_id": { "type": "INT", "length": 10, "unsigned": true, "nullable": true },
 				"status": { "type": "ENUM('pending','pending_retry','delivered','failed')", "default": "'pending'" },
 				"method": { "type": "ENUM('GET','POST','PUT','PATCH','DELETE')", "default": "'GET'" },
 				"url": { "type": "VARCHAR", "length": 250, "default": "''" },

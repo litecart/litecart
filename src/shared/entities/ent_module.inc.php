@@ -14,6 +14,8 @@
 			preg_match('#^([^_]+)#', $module_id, $matches);
 
 			$type = match ($matches[1]) {
+				'am' => 'authentication',
+				'chk' => 'checkout',
 				'cm' => 'customer',
 				'sm' => 'shipping',
 				'pm' => 'payment',

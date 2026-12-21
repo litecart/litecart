@@ -1,7 +1,43 @@
-html { background: radial-gradient(ellipse at center, #fff 20%, #d2d7de 100%); }
-body { padding: 15px; }
-header { margin: 2em 0; }
-footer { font-size: .8em;	color: #999; }
+/*!
+	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
+	Link: https://www.litecart.net/
+	License: CC-BY-ND-4.0
+	Author: T. Almroth, LiteCart AB
+*/
+
+html {
+	background: radial-gradient(ellipse at center, #fff 20%, #d2d7de 100%);
+}
+html.dark-mode {
+	background: radial-gradient(ellipse at center, #283042 20%, #14171d 100%);
+	color: #acb6c2;
+}
+html.dark-mode #content {
+	background-color: #242832;
+	border-color: #253046;
+}
+html.dark-mode footer {
+	color: #666;
+}
+html.dark-mode input[name=development_type] + div {
+	border-color: rgba(255, 255, 255, 0.15);
+}
+html.dark-mode input[name=development_type]:checked + div {
+	border-color: #fff;
+}
+
+body {
+	padding: 15px;
+}
+
+header {
+	margin: 2em 0;
+}
+
+footer {
+	font-size: 0.8em;
+	color: #999;
+}
 
 #logotype {
 	max-width: 300px;
@@ -13,16 +49,16 @@ footer { font-size: .8em;	color: #999; }
 	margin: 0 auto;
 	margin-bottom: 15px;
 	padding: 15px;
-	max-width: 800px;
-	border: 1px solid rgba(128,128,128,0.5);
+	max-width: 1200px;
+	border: 1px solid rgba(128, 128, 128, 0.5);
 	border-radius: 30px;
-	box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 1px rgba(255, 255, 255, 0.3), inset 0 10px rgba(255, 255, 255, 0.2), inset 0 10px 20px rgba(255, 255, 255, 0.25), inset 0 -15px 30px rgba(0, 0, 0, 0.3);
 }
 
-#content{
+#content {
 	padding: 20px;
 	background-color: #fff;
-	border: 1px rgba(128,128,128,0.5) solid;
+	border: 1px rgba(128, 128, 128, 0.5) solid;
 	border-radius: 20px;
 }
 
@@ -30,15 +66,91 @@ span.ok {
 	color: #0c0;
 	font-weight: bold;
 }
+
 span.error {
 	color: #f00;
 	font-weight: bold;
 }
+
 span.warning {
 	color: #c60;
 	font-weight: bold;
 }
 
-html.dark-mode { background: radial-gradient(ellipse at center, #283042 20%, #14171d 100%); color: #acb6c2; }
-html.dark-mode #content { background-color: #242832; border-color: #253046; }
-html.dark-mode footer { color: #666; }
+/* Installer */
+.installer-requirements li {
+	padding: 2px 0;
+}
+.installer-requirements ul {
+	margin-top: 4px;
+}
+
+.installer-paths {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.installer-commands {
+	padding: 10px;
+	border: 1px solid rgba(128, 128, 128, 0.5);
+	border-radius: 8px;
+	background: rgba(128, 128, 128, 0.1);
+	overflow-x: auto;
+}
+
+.installer-monitor {
+	position: sticky;
+	top: 15px;
+}
+
+.installer-output {
+	display: block;
+	width: 100%;
+	height: 520px;
+	border: 1px solid rgba(128, 128, 128, 0.5);
+	border-radius: 10px;
+	background: #0b1020;
+	color-scheme: dark;
+}
+
+.installer-development {
+	display: flex;
+}
+
+.text-ellipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+input[name=development_type] {
+	display: none;
+}
+
+input[name=development_type] + div {
+	display: inline-block;
+	padding: 15px;
+	margin: 7.5px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 15px;
+	width: 250px;
+	height: 145px;
+	text-align: center;
+	cursor: pointer;
+}
+
+input[name=development_type] + div .type {
+	font-size: 1.5em;
+	line-height: 1.5em;
+}
+
+input[name=development_type] + div .title {
+	font-size: 1.25em;
+	font-weight: bold;
+}
+
+input[name=development_type]:checked + div {
+	border-color: #333;
+}

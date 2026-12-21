@@ -333,7 +333,9 @@
 		$is_favourite = database::query(
 			"select id from ". DB_PREFIX ."favorites
 			where product_id = ". (int)$product['id'] ."
-			and customer_id = ". (int)customer::$data['id'] ."
+			and ". (customer::check_login()
+				? "customer_id = ". (int)customer::$data['id']
+				: "customer_id is null and cart_uid = '". database::input(cart::$data['uid']) ."'") ."
 			limit 1;"
 		)->num_rows();
 
@@ -457,12 +459,11 @@
 
 		if ($progress !== null) {
 			$output .= implode(PHP_EOL, [
-				'	<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'. max(0, min($progress, 100)) .'">',
-				'		<div class="progress-bar" class="progress"></div>',
-				'	</div>',
-				'</div>',
+				'	<progress class="progress" max="100" value="'. max(0, min($progress, 100)) .'" aria-label="'. f::escape_attr(t('title_loading_progress', 'Loading progress')) .'"></progress>',
 			]);
 		}
+
+		$output .= PHP_EOL .'</div>';
 
 		return $output;
 	}

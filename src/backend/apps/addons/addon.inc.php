@@ -39,13 +39,14 @@
 	if (isset($_POST['save'])) {
 		try {
 
-			if (empty($settings)) {
+			if (empty($_POST['settings'])) {
 				$_POST['settings'] = [];
 			}
 
-			$settings[$addon->data['id']] = $_POST['settings'];
+			$addon_settings[$addon->data['id']] = $_POST['settings'];
 
-			file_put_contents('storage://addons/' . '.settings', f::format_json($settings), LOCK_EX);
+			// The lock needs a regular file, the stream wrapper has none
+			file_put_contents(FS_DIR_STORAGE . 'addons/.settings', f::format_json($addon_settings), LOCK_EX);
 
 			notices::add('success', t('success_changes_saved', 'Changes saved'));
 			redirect(document::ilink(__APP__.'/installed'), 303);
@@ -161,7 +162,8 @@ pre {
 <?php foreach ($vmod['files'] as $file) {
 	foreach (explode(',', $file['name']) as $pattern) {
 
-		$path_and_file = $file['path'] . $pattern;
+		// The file name of a vMod is the path of the file, relative to the app
+		$path_and_file = $pattern;
 
 		if (!empty(vmod::$aliases)) {
 			$path_and_file = preg_replace(array_keys(vmod::$aliases), array_values(vmod::$aliases), $path_and_file);

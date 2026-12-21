@@ -217,7 +217,7 @@ input[autocomplete="one-time-code"] {
 	clip-path: inset(0% calc(var(--otc-ls) / 2) 0% 0%);
 	font-family: monospace;
 	font-size: var(--otc-fz, 2.25em);
-	font-weight: 700;
+	font-weight: 600;
 	inline-size: calc(6 * var(--_otp-bgsz));
 	letter-spacing: var(--otc-ls);
 	padding-block: var(--otc-pb, 1ch);

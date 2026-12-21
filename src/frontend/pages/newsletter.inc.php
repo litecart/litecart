@@ -10,8 +10,12 @@
 
 		try {
 
-			if (empty($_POST['email']) || !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+			if (empty($_POST['email'])) {
 				throw new Exception(t('error_must_provide_email', 'You must provide an email address'));
+			}
+
+			if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+				throw new Exception(t('error_invalid_email', 'The email address is invalid'));
 			}
 
 			if (settings::get('captcha') && !f::captcha_validate('newsletter_subscribe')) {
@@ -46,6 +50,8 @@
 			$newsletter_recipient->data['ip_address'] = $_SERVER['REMOTE_ADDR'];
 			$newsletter_recipient->data['hostname'] = reverse_dns($_SERVER['REMOTE_ADDR']);
 			$newsletter_recipient->data['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
+
+			$newsletter_recipient->save();
 
 			$aliases = [
 				'{ipaddress}' => $_SERVER['REMOTE_ADDR'],
@@ -83,8 +89,12 @@
 
 		try {
 
-			if (empty($_POST['email']) || !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+			if (empty($_POST['email'])) {
 				throw new Exception(t('error_must_provide_email', 'You must provide an email address'));
+			}
+
+			if (!filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+				throw new Exception(t('error_invalid_email', 'The email address is invalid'));
 			}
 
 			if (settings::get('captcha') && !f::captcha_validate('newsletter_unsubscribe')) {
@@ -104,8 +114,8 @@
 
 			$newsletter_recipient = new ent_newsletter_recipient($_POST['email']);
 
-			$newsletter_recipient->data['subscribe'] = 0;
-			$newsletter_recipient->data['client_id'] = $_SERVER['REMOTE_ADDR'];
+			$newsletter_recipient->data['subscribed'] = 0;
+			$newsletter_recipient->data['ip_address'] = $_SERVER['REMOTE_ADDR'];
 			$newsletter_recipient->data['hostname'] = reverse_dns($_SERVER['REMOTE_ADDR']);
 			$newsletter_recipient->data['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
 

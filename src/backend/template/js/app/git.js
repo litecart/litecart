@@ -111,7 +111,7 @@ waitFor('jQuery', function($) {
 	}
 
 	function sortFiles(files) {
-		return files.slice().sort(function(a, b) {
+		return files.toSorted(function(a, b) {
 			const ma = statusMeta(a.x, b.y ? b.y : a.x);
 			const mb = statusMeta(b.x, b.y);
 			if (ma.pri !== mb.pri) return ma.pri - mb.pri;

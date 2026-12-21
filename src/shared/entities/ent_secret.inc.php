@@ -62,8 +62,7 @@
 				"insert into ". DB_PREFIX ."secrets
 				(`key`, `envelope`)
 				values ('". database::input($key) ."', '". database::input($envelope) ."')
-				on duplicate key update `envelope` = '". database::input($envelope) ."';"
-			);
+				on duplicate key update `envelope` = '". database::input($envelope) ."';");
 
 			self::$_cache[$key] = $value;
 		}

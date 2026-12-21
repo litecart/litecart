@@ -160,7 +160,7 @@
 					credit_limit = ". (float)($this->data['credit_limit'] ?? 0) .",
 					language_code = '". database::input($this->data['language_code']) ."',
 					about = '". database::input($this->data['about']) ."',
-					blocked_until = ". (!empty($this->data['blocked_until']) ? "'". database::input($this->data['blocked_until']) ."'" : "null") .",
+					two_factor_auth = ". (!empty($this->data['two_factor_auth']) ? 1 : 0) .",
 					sessions_expiry = ". (!empty($this->data['sessions_expiry']) ? "'". database::input($this->data['sessions_expiry']) ."'" : "null") .",
 					updated_at = '". ($this->data['updated_at'] = date('Y-m-d H:i:s')) ."'
 				where id = ". (int)$this->data['id'] ."

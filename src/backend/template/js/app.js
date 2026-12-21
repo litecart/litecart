@@ -7,6 +7,777 @@
 
 waitFor('jQuery', ($) => {
 
+	// The widget asks the endpoint of the shop, and the endpoint asks the AI gateway, which holds the conversation
+
+	const STATE_KEY = 'litecart_ai_state';
+	const POLL_INTERVAL = 1200;
+	const DRAFT_DELAY = 250;
+	const CONNECTION_INTERVAL = 30000;
+
+	const $widget = $('#ai-chat-widget');
+
+	if (!$widget.length) return;
+
+	// The answer of the model is markdown, and it is rendered by the script
+	// beside this one. Without that script the text is shown as it is, but
+	// escaped, so an answer cannot bring markup of its own into the panel.
+	const markdown = (text) => typeof window.ai_markdown === 'function'
+		? window.ai_markdown(text)
+		: $('<div>').text(text).html();
+
+	const endpoint = $widget.data('endpoint');
+
+	const $panel = $('#ai-chat-panel');
+	const $messages = $('#ai-chat-messages');
+	const $status = $('#ai-chat-status');
+	const $composer = $('#ai-chat-composer');
+	const $input = $('#ai-chat-input');
+	const $launcher = $('#ai-chat-launcher');
+	const $connection = $('#ai-chat-connection');
+
+	let pollTimer = null;
+	let draftTimer = null;
+	let connectionTimer = null;
+
+	// The browser may refuse to keep anything, and that is not a reason to stop the widget
+	const readState = () => {
+
+		let stored = {};
+
+		try {
+			stored = JSON.parse(window.localStorage.getItem(STATE_KEY) || '{}') || {};
+		} catch (e) {
+			stored = {};
+		}
+
+		return {
+			conversation: stored.conversation || '',
+			open: !!stored.open,
+			draft: stored.draft || '',
+		};
+	};
+
+	const state = readState();
+
+	const writeState = () => {
+		try { window.localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+		catch (e) { /* the browser refuses to keep it */ }
+	};
+
+	// The wording of the status line comes from the markup, so it follows the language of the shop
+	const thinkingLabel = () => $status.data('thinking') || '';
+
+	const setStatus = (text) => {
+		if (!text) {
+			$status.prop('hidden', true).text('');
+			return;
+		}
+		$status.prop('hidden', false).text(text);
+	};
+
+	// The state of the connection to the gateway. The wording of the three states is in the markup, so it follows the language of the shop
+	const setConnection = (state) => {
+		if (!$connection.length) return;
+		$connection.attr('data-state', state);
+	};
+
+	// Asks the endpoint of the shop whether the gateway is there, so a merchant learns that the assistant is not reachable before they ask it something
+	const checkConnection = () => {
+
+		setConnection('checking');
+
+		return api('ping').then((body) => {
+
+			// The answer says three things: whether the gateway is there, whether it took the key and whether a vendor will answer
+			if (!body.gateway || body.refused) setConnection('offline');
+			else if (!body.ready) setConnection('degraded');
+			else setConnection('online');
+
+			// The reason of the state is worth saying, so the badge tells what
+			// is wrong when it is hovered
+			if ($connection.length) {
+				$connection.attr('title', body.error || $connection.data('help') || '');
+			}
+
+			if (body.error) setStatus(body.error);
+
+		}).catch(() => {
+			setConnection('offline');
+		});
+	};
+
+	// The connection is looked at now and then, so a gateway that goes away is noticed while the window is open
+	const stopConnectionWatch = () => {
+		if (connectionTimer) {
+			clearInterval(connectionTimer);
+			connectionTimer = null;
+		}
+	};
+
+	const api = (action, params, method) => new Promise((resolve, reject) => {
+
+		// The CSRF token is added to every request by the framework, so it is not set here
+		$.ajax({
+			url: endpoint,
+			method: method || 'GET',
+			data: Object.assign({action: action}, params || {}),
+			dataType: 'json',
+		}).done((body) => {
+			if (body && body.ok === false) {
+				// The endpoint answered, but it could not reach the gateway
+				setConnection('offline');
+				const error = new Error(body.error || 'The assistant could not answer.');
+				error.refused = !!body.refused;
+				reject(error);
+				return;
+			}
+			setConnection('online');
+			resolve(body || {});
+		}).fail((xhr) => {
+			// The endpoint itself could not answer
+			setConnection('offline');
+			const body = xhr.responseJSON || {};
+			const error = new Error(body.error || 'The assistant could not be reached.');
+			// A refusal is the gateway saying no, and what it may have refused is the conversation
+			error.refused = xhr.status === 403 || !!body.refused;
+			reject(error);
+		});
+	});
+
+	const messageNode = (role) => {
+
+		const node = document.createElement('div');
+		node.className = 'ai-chat-message ai-chat-message-' + role;
+
+		const content = document.createElement('div');
+		content.className = 'ai-chat-message-content';
+
+		// The dots that show while the answer is being written
+		const typing = document.createElement('span');
+		typing.className = 'ai-chat-typing';
+		typing.innerHTML = '<i></i><i></i><i></i>';
+
+		node.appendChild(content);
+		node.appendChild(typing);
+
+		return node;
+	};
+
+	// The messages are drawn from the state of the conversation, so a reload shows the same thing as the page before it
+	const render = (messages) => {
+
+		$messages.find('.ai-chat-empty').remove();
+
+		// The question that was shown right away is dropped when the state carries it, so it is not on the screen twice
+		$messages.find('[data-pending="1"]').each(function() {
+			const text = $(this).attr('data-raw') || '';
+			const carried = messages.some((message) => (message.text || '') === text);
+			if (carried) $(this).remove();
+		});
+
+		messages.forEach((message) => {
+
+			const id = message.id;
+
+			if (id === undefined || id === null) return;
+
+			// The answer of the assistant is markdown, and it is rendered as
+			// such. A message that failed carries the reason in the error field,
+			// and the reason is what the merchant has to see. The reason is
+			// plain text and is kept apart, so a mark in it is not read as a
+			// mark.
+			const text = message.text || '';
+			const error = message.error || '';
+			const raw = [text, error].filter(Boolean).join(' — ');
+
+			// A message that is still being written has no text yet, so it is
+			// shown as the dots and not as an empty bubble
+			const typing = !message.complete && raw === '';
+
+			let node = $messages.find('[data-message-id="' + id + '"]');
+
+			if (!node.length) {
+				node = $(messageNode(message.role)).attr('data-message-id', id);
+				$messages.append(node);
+			}
+
+			const content = node.find('.ai-chat-message-content');
+
+			// The text that is written is kept, so the answer is not written
+			// again on every poll
+			if (node.attr('data-raw') !== raw) {
+
+				node.attr('data-raw', raw);
+
+				// The markup is put in with the markup of the browser, so
+				// nothing in an answer is run as a script
+				content.get(0).innerHTML = markdown(text);
+
+				if (error) {
+					content.append($('<span class="ai-chat-message-reason"></span>').text(' — ' + error));
+				}
+			}
+
+			node.toggleClass('ai-chat-message-typing', typing);
+			node.toggleClass('ai-chat-message-pending', !message.complete && !typing);
+			node.toggleClass('ai-chat-message-error', !!message.error);
+		});
+
+		$messages.scrollTop($messages[0].scrollHeight);
+	};
+
+	const stopPolling = () => {
+		if (pollTimer) {
+			clearTimeout(pollTimer);
+			pollTimer = null;
+		}
+	};
+
+	// Reads the state of the conversation. The answer grows in the gateway, so the state is read until the turn is over
+	const refresh = () => {
+
+		if (!state.conversation) return Promise.resolve();
+
+		return api('state', {conversation_id: state.conversation}).then((body) => {
+
+			render(body.messages || []);
+
+			const messages = body.messages || [];
+			const last = messages.length ? messages[messages.length - 1] : null;
+			const running = body.status === 'running';
+
+			if (running || (last && !last.complete)) {
+				setStatus(thinkingLabel());
+				pollTimer = setTimeout(refresh, POLL_INTERVAL);
+				return;
+			}
+
+			stopPolling();
+			setStatus('');
+
+		}).catch((error) => {
+			stopPolling();
+
+			// A conversation the gateway does not recognise is of no use, and keeping it would leave the panel stuck on an error
+			if (error.refused) {
+				forgetConversation();
+			}
+
+			setStatus(error.message);
+		});
+	};
+
+	// A conversation the gateway does not know is of no use, so it is forgotten and the next question opens a new one
+	const forgetConversation = () => {
+		state.conversation = '';
+		writeState();
+		$messages.empty();
+	};
+
+	// The window is opened without taking the focus when it is brought back by a page load, because a page that takes the focus on load is in the way
+	const open = (focus = true) => {
+
+		// The hidden attribute is read through the property, because the attribute of a boolean element reads as an empty string
+		$panel.prop('hidden', false);
+		$launcher.attr('aria-expanded', 'true');
+
+		// The window carries the name of the assistant, so the small button that opens it would be a second name for the same thing
+		$widget.addClass('ai-chat-open');
+
+		state.open = true;
+		writeState();
+
+		if (focus) $input.focus();
+
+		// The conversation that was left open is picked up again, and a turn that was still running carries on being followed
+		if (state.conversation) refresh();
+
+		// Whether the gateway is there is looked at now and then
+		checkConnection();
+		stopConnectionWatch();
+		connectionTimer = setInterval(checkConnection, CONNECTION_INTERVAL);
+	};
+
+	const close = () => {
+
+		$panel.prop('hidden', true);
+		$launcher.attr('aria-expanded', 'false');
+
+		// The small button comes back, because it is the way to the window
+		$widget.removeClass('ai-chat-open');
+
+		stopConnectionWatch();
+
+		state.open = false;
+		writeState();
+	};
+
+	const startNew = () => {
+
+		stopPolling();
+
+		state.conversation = '';
+		writeState();
+
+		$messages.empty();
+		setStatus('');
+		$input.focus();
+
+		// The text that was written is kept, because it was not sent and losing it would be the one thing the widget is there to prevent
+	};
+
+	// The draft is written a moment after the last keystroke, because a write on every keystroke is more than the browser needs
+	const saveDraft = () => {
+
+		if (draftTimer) clearTimeout(draftTimer);
+
+		draftTimer = setTimeout(() => {
+			draftTimer = null;
+			state.draft = $input.val() || '';
+			writeState();
+		}, DRAFT_DELAY);
+	};
+
+	// The draft that was not written yet is written when the page goes away
+	const flushDraft = () => {
+
+		if (draftTimer) {
+			clearTimeout(draftTimer);
+			draftTimer = null;
+		}
+
+		state.draft = $input.val() || '';
+		writeState();
+	};
+
+	$launcher.on('click', () => {
+		if ($panel.prop('hidden')) open();
+		else close();
+	});
+
+	$('#ai-chat-close').on('click', close);
+
+	// Asks a question in a conversation. An empty conversation id opens a new one at the gateway
+	const ask = (message, conversationId) => api('send', {
+		conversation_id: conversationId || '',
+		message: message,
+	}, 'POST');
+
+	$('#ai-chat-new').on('click', startNew);
+
+	$composer.on('submit', (event) => {
+
+		event.preventDefault();
+
+		// The trim of the string, because jQuery 4 no longer has one
+		const message = ($input.val() || '').trim();
+
+		if (!message) return;
+
+		$input.val('');
+		$input.css('height', 'auto');
+
+		// The draft is gone once it has been sent
+		state.draft = '';
+		writeState();
+
+		setStatus(thinkingLabel());
+
+		// The question is on the screen before the answer is asked for
+		const pending = $(messageNode('user')).attr('data-pending', '1').attr('data-raw', message);
+		pending.find('.ai-chat-message-content').get(0).innerHTML = markdown(message);
+		$messages.append(pending);
+
+		const onSent = (body) => {
+
+			state.conversation = body.conversation_id || state.conversation;
+			writeState();
+
+			stopPolling();
+			pollTimer = setTimeout(refresh, 400);
+		};
+
+		const onFailed = (error) => {
+
+			// The conversation the widget remembered is one the gateway does not know, so a new conversation is opened and the question is asked again
+			if (error.refused && state.conversation) {
+				forgetConversation();
+				ask(message, '').then(onSent).catch((retry) => {
+					pending.remove();
+					setStatus(retry.message);
+				});
+				return;
+			}
+
+			pending.remove();
+			setStatus(error.message);
+		};
+
+		ask(message, state.conversation).then(onSent).catch(onFailed);
+	});
+
+	// The field grows with what is typed into it
+	$input.on('input', () => {
+		$input.css('height', 'auto');
+		$input.css('height', Math.min($input[0].scrollHeight, 140) + 'px');
+		saveDraft();
+	});
+
+	// Enter sends, Shift+Enter breaks the line
+	$input.on('keydown', (event) => {
+		if (event.key === 'Enter' && !event.shiftKey) {
+			event.preventDefault();
+			// An IME confirms the conversion candidate with Enter, so don't send while composing
+			if (event.isComposing || event.keyCode === 229) return;
+			$composer.trigger('submit');
+		}
+	});
+
+	// The page may be discarded without a warning, so the draft is written when it is hidden and when it goes away
+	document.addEventListener('visibilitychange', () => {
+		if (document.visibilityState === 'hidden') flushDraft();
+	});
+
+	window.addEventListener('pagehide', flushDraft);
+
+	// The window comes back as it was, with the text that was written and the conversation that was being talked about
+	if (state.draft) $input.val(state.draft);
+
+	if (state.open) open(false);
+
+});
+
+
+// Markdown for the assistant.
+//
+// The answer of the model is markdown, and a panel that shows it as plain
+// text is hard to read. This renders the common parts of markdown into
+// HTML, without a library.
+//
+// The text is escaped before anything else happens, so an answer cannot
+// bring markup of its own into the panel. The only tags in the result are
+// the ones written here.
+//
+// The text is read one line at a time, so a block is a block and the text
+// in it is not read as a block.
+
+window.ai_markdown = (function() {
+
+	const ESCAPES = {
+		'&': '&amp;',
+		'<': '&lt;',
+		'>': '&gt;',
+		'"': '&quot;',
+		"'": '&#39;',
+	};
+
+	// The text is escaped, so a mark in it is text and not a mark
+	const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ESCAPES[char]);
+
+	// A link is only a link when it points somewhere that can be opened
+	const linkable = (url) => /^(https?:\/\/|mailto:|tel:)/i.test(url) || /^\/(?!\/)/.test(url);
+
+	// The marks in a line of text
+	//
+	// The text is escaped here and not before, because a mark of a block
+	// is not the same as a mark of a line
+	const inline = (text) => {
+
+		const codes = [];
+		const links = [];
+
+		text = escape(text);
+
+		// The code is kept aside, so the marks inside it are left alone
+		text = text.replace(/`([^`]+)`/g, (match, code) => {
+			codes.push(code);
+			return '\u0000' + (codes.length - 1) + '\u0000';
+		});
+
+		// The links are kept aside as well, so the marks in an address are
+		// not read as marks
+		text = text.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (match, label, url) => {
+
+			if (!linkable(url)) return match;
+
+			links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>');
+
+			return '\u0001' + (links.length - 1) + '\u0001';
+		});
+
+		// An address that stands on its own is a link too
+		text = text.replace(/(^|[\s(])(https?:\/\/[^\s<>()]*[^\s<>().,;:!?])/g, (match, before, url) => {
+
+			links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
+
+			return before + '\u0001' + (links.length - 1) + '\u0001';
+		});
+
+		text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+		text = text.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
+		text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+
+		// The parts that were kept aside go back in
+		text = text.replace(/\u0000(\d+)\u0000/g, (match, index) => '<code>' + codes[index] + '</code>');
+		text = text.replace(/\u0001(\d+)\u0001/g, (match, index) => links[index]);
+
+		return text;
+	};
+
+	// A line that begins a block of its own
+	const startsBlock = (line) => {
+
+		return /^\s*(```|~~~)/.test(line)
+			|| /^(#{1,6})\s/.test(line)
+			|| /^\s*>/.test(line)
+			|| /^\s*(?:[-*_]\s*){3,}$/.test(line)
+			|| listItem(line) !== null;
+	};
+
+	// An item of a list
+	const listItem = (line) => {
+
+		const match = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+
+		if (!match) return null;
+
+		return {
+			indent: match[1].replace(/\t/g, '  ').length,
+			ordered: /\d/.test(match[2]),
+			text: match[3],
+		};
+	};
+
+	// The cells of a row of a table
+	const cells = (line) => {
+
+		const parts = line.trim().split('|');
+
+		if (parts.length && !parts[0].trim()) parts.shift();
+		if (parts.length && !parts[parts.length - 1].trim()) parts.pop();
+
+		return parts.map((part) => part.trim());
+	};
+
+	// The line that tells the cells of a table from the rest
+	const separator = (line) => /\|/.test(line) && /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*$/.test(line);
+
+	// The items of a list are gathered into a tree, so a list that is
+	// indented sits inside the item above it
+	const listHtml = (items) => {
+
+		const roots = [];
+		const stack = [];
+
+		for (const item of items) {
+
+			while (stack.length && item.indent <= stack[stack.length - 1].indent) stack.pop();
+
+			const node = {text: item.text, ordered: item.ordered, children: []};
+
+			if (stack.length) stack[stack.length - 1].node.children.push(node);
+			else roots.push(node);
+
+			stack.push({indent: item.indent, node});
+		}
+
+		const render = (nodes) => {
+
+			let html = '';
+			let i = 0;
+
+			while (i < nodes.length) {
+
+				const tag = nodes[i].ordered ? 'ol' : 'ul';
+
+				html += '<' + tag + '>';
+
+				while (i < nodes.length && (nodes[i].ordered ? 'ol' : 'ul') === tag) {
+
+					const node = nodes[i];
+
+					html += '<li>' + inline(node.text);
+
+					if (node.children.length) html += render(node.children);
+
+					html += '</li>';
+
+					i++;
+				}
+
+				html += '</' + tag + '>';
+			}
+
+			return html;
+		};
+
+		return render(roots);
+	};
+
+	// The blocks of a text
+	const blocks = (lines) => {
+
+		const html = [];
+
+		let i = 0;
+
+		while (i < lines.length) {
+
+			const line = lines[i];
+
+			// A line that is empty is nothing
+			if (!line.trim()) {
+				i++;
+				continue;
+			}
+
+			// A fence of code
+			const fence = line.match(/^\s*(```|~~~)\s*([\w+#.-]*)\s*$/);
+
+			if (fence) {
+
+				const marker = fence[1];
+				const language = fence[2] ? ' class="language-' + fence[2] + '"' : '';
+				const code = [];
+
+				i++;
+
+				while (i < lines.length && !lines[i].trim().startsWith(marker)) {
+					code.push(lines[i]);
+					i++;
+				}
+
+				i++;
+
+				html.push('<pre><code' + language + '>' + escape(code.join('\n')) + '</code></pre>');
+
+				continue;
+			}
+
+			// A heading
+			const heading = line.match(/^(#{1,6})\s+(.*)$/);
+
+			if (heading) {
+
+				const level = heading[1].length;
+
+				html.push('<h' + level + '>' + inline(heading[2]) + '</h' + level + '>');
+
+				i++;
+
+				continue;
+			}
+
+			// A table
+			if (/\|/.test(line) && i + 1 < lines.length && separator(lines[i + 1])) {
+
+				const head = cells(line);
+				const rows = [];
+
+				i += 2;
+
+				while (i < lines.length && /\|/.test(lines[i]) && lines[i].trim()) {
+					rows.push(cells(lines[i]));
+					i++;
+				}
+
+				html.push(
+					'<table><thead><tr>'
+					+ head.map((cell) => '<th>' + inline(cell) + '</th>').join('')
+					+ '</tr></thead><tbody>'
+					+ rows.map((row) => '<tr>' + row.map((cell) => '<td>' + inline(cell) + '</td>').join('') + '</tr>').join('')
+					+ '</tbody></table>'
+				);
+
+				continue;
+			}
+
+			// A line of rules
+			if (/^\s*(?:[-*_]\s*){3,}$/.test(line)) {
+				html.push('<hr>');
+				i++;
+				continue;
+			}
+
+			// A quote
+			if (/^\s*>/.test(line)) {
+
+				const quote = [];
+
+				while (i < lines.length && /^\s*>/.test(lines[i])) {
+					quote.push(lines[i].replace(/^\s*>\s?/, ''));
+					i++;
+				}
+
+				html.push('<blockquote>' + blocks(quote).join('') + '</blockquote>');
+
+				continue;
+			}
+
+			// A list
+			if (listItem(line)) {
+
+				const items = [];
+
+				while (i < lines.length) {
+
+					const item = listItem(lines[i]);
+
+					if (item) {
+						items.push(item);
+						i++;
+						continue;
+					}
+
+					// A line that belongs to the item above it
+					const last = items[items.length - 1];
+
+					if (last && /^\s{2,}\S/.test(lines[i]) && !startsBlock(lines[i])) {
+						last.text += '\n' + lines[i].trim();
+						i++;
+						continue;
+					}
+
+					break;
+				}
+
+				html.push(listHtml(items));
+
+				continue;
+			}
+
+			// A paragraph
+			const paragraph = [];
+
+			while (i < lines.length && lines[i].trim() && !startsBlock(lines[i])) {
+				paragraph.push(lines[i]);
+				i++;
+			}
+
+			if (paragraph.length) {
+				html.push('<p>' + inline(paragraph.join('\n')).replace(/\n/g, '<br>') + '</p>');
+			} else {
+				i++;
+			}
+		}
+
+		return html;
+	};
+
+	return (text) => {
+
+		if (!text) return '';
+
+		const lines = String(text).replace(/\r\n?/g, '\n').split('\n');
+
+		return blocks(lines).join('');
+	};
+
+})();
+
+
+waitFor('jQuery', ($) => {
+
 	// CSRF token for AJAX requests
 	$.ajaxPrefilter(function(options, originalOptions, jqXHR) {
 		if (!/^(GET|HEAD|OPTIONS)$/i.test(options.type) && window._env && window._env.csrf_token) {
@@ -385,7 +1156,7 @@ waitFor('jQuery', ($) => {
 
 			const {padding, labels} = this.options;
 
-			this.el.innerHTML = '';
+			this.el.replaceChildren();
 
 			// Legend sits above the canvas and takes up its own space
 			if (this.options.legend) this.buildLegend();
@@ -646,7 +1417,7 @@ waitFor('jQuery', ($) => {
 			this.guide.setAttribute('y2', this.plot.y + this.plot.height);
 			this.guide.setAttribute('stroke-opacity', 1);
 
-			this.tooltip.innerHTML = '';
+			this.tooltip.replaceChildren();
 			const title = htmlNode('div', 'chart-tooltip-title', this.tooltip);
 			title.textContent = this.options.labels[index] || '';
 
@@ -768,6 +1539,312 @@ waitFor('jQuery', ($) => {
 });
 
 
+waitFor('jQuery', ($) => {
+
+	// The feedback hub of the admin panel. The feature requests are filed on
+	// the LiteCart website, where the developers of the platform read them.
+
+	const hubContentSelector = '.feedback-hub-content';
+
+	// Reloads the hub with another view, e.g. the list of the community
+	// feedback. The content of the hub is replaced with the content of the
+	// page that is fetched.
+	const reloadHub = ($hub, url) => {
+
+		const $container = $('<div>');
+
+		$container.load(url + ' ' + hubContentSelector, function() {
+			$hub.html($container.html());
+		});
+	};
+
+	// Waits for a frame that is decoded after the given time, as the capture
+	// of the screen only shows a new frame when the screen changes.
+	const waitForFreshFrame = (video, previousTime) => new Promise((resolve) => {
+
+		const started = Date.now();
+
+		const check = () => {
+			if (video.currentTime > previousTime) return resolve();
+			if (Date.now() - started > 3000) return resolve();
+			requestAnimationFrame(check);
+		};
+
+		check();
+	});
+
+	// Captures the screen and returns the canvas holding the captured frame.
+	// The browser asks the user which part of the screen to share, so the
+	// capture is only possible in a secure context.
+	const captureScreen = async () => {
+
+		if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+			throw new Error('Screen capture is not available in this browser or over an unsecure connection.');
+		}
+
+		const stream = await navigator.mediaDevices.getDisplayMedia({
+			video: {displaySurface: 'browser'},
+			preferCurrentTab: true,
+			audio: false,
+		});
+
+		// The video has to be part of the document, as some browsers do not
+		// decode the frames of a video that is not rendered
+		const video = document.createElement('video');
+		video.srcObject = stream;
+		video.muted = true;
+		video.setAttribute('style', 'position: fixed; left: -9999px; top: 0;');
+		document.body.appendChild(video);
+
+		try {
+
+			await video.play();
+
+			// Wait for the video to hold a frame to capture
+			if (!video.videoWidth) {
+				await new Promise((resolve) => video.addEventListener('loadeddata', resolve, {once: true}));
+			}
+
+			// The modal covers the screen, so it is hidden while the frame is
+			// captured, to show the admin panel behind it
+			const timeBefore = video.currentTime;
+			const $liteboxes = $('.litebox');
+			$liteboxes.css('visibility', 'hidden');
+
+			await waitForFreshFrame(video, timeBefore);
+			await new Promise((resolve) => setTimeout(resolve, 150));
+
+			const canvas = document.createElement('canvas');
+			canvas.width = video.videoWidth;
+			canvas.height = video.videoHeight;
+			canvas.getContext('2d').drawImage(video, 0, 0);
+
+			$liteboxes.css('visibility', '');
+
+			return canvas;
+
+		} finally {
+			$('.litebox').css('visibility', '');
+			video.remove();
+			stream.getTracks().forEach((track) => track.stop());
+		}
+	};
+
+	// Cuts the part of the captured frame that the user has selected. The
+	// selection is made in the pixels of the screen, the frame is scaled to
+	// fit the modal.
+	const cropCanvas = (source, selection) => {
+
+		const scaleX = source.width / source.clientWidth;
+		const scaleY = source.height / source.clientHeight;
+
+		const canvas = document.createElement('canvas');
+		canvas.width = Math.round(selection.width * scaleX);
+		canvas.height = Math.round(selection.height * scaleY);
+
+		canvas.getContext('2d').drawImage(
+			source,
+			selection.x * scaleX,
+			selection.y * scaleY,
+			canvas.width,
+			canvas.height,
+			0,
+			0,
+			canvas.width,
+			canvas.height
+		);
+
+		return canvas.toDataURL('image/png');
+	};
+
+	// Shows the captured frame and lets the user select the part of it that
+	// is sent along with the feedback.
+	const showCapture = ($capture, source) => {
+
+		const $canvas = $capture.find('canvas');
+		const $selection = $capture.find('.feedback-capture-selection');
+		const $result = $capture.find('.feedback-capture-result');
+		const $image = $capture.find('input[name="image"]');
+
+		$canvas[0].width = source.width;
+		$canvas[0].height = source.height;
+		$canvas[0].getContext('2d').drawImage(source, 0, 0);
+
+		$capture.find('.feedback-capture-preview').show();
+		$selection.hide();
+
+		// The whole screenshot is sent when no part of it is selected
+		$image.val(source.toDataURL('image/png'));
+		$result.hide().find('img').attr('src', '');
+
+		let start = null;
+
+		$canvas.on('mousedown', function(e) {
+
+			e.preventDefault();
+
+			const offset = $canvas.offset();
+
+			start = {
+				x: e.pageX - offset.left,
+				y: e.pageY - offset.top,
+			};
+
+		});
+
+		$canvas.on('mousemove', function(e) {
+
+			if (!start) return;
+
+			const offset = $canvas.offset();
+
+			const x = Math.min(Math.max(e.pageX - offset.left, 0), $canvas[0].clientWidth);
+			const y = Math.min(Math.max(e.pageY - offset.top, 0), $canvas[0].clientHeight);
+
+			const selection = {
+				x: Math.min(start.x, x),
+				y: Math.min(start.y, y),
+				width: Math.abs(x - start.x),
+				height: Math.abs(y - start.y),
+			};
+
+			$selection.css({
+				display: 'block',
+				left: selection.x +'px',
+				top: selection.y +'px',
+				width: selection.width +'px',
+				height: selection.height +'px',
+			});
+
+		});
+
+		$canvas.on('mouseup', function(e) {
+
+			if (!start) return;
+
+			const offset = $canvas.offset();
+
+			const x = Math.min(Math.max(e.pageX - offset.left, 0), $canvas[0].clientWidth);
+			const y = Math.min(Math.max(e.pageY - offset.top, 0), $canvas[0].clientHeight);
+
+			const selection = {
+				x: Math.min(start.x, x),
+				y: Math.min(start.y, y),
+				width: Math.abs(x - start.x),
+				height: Math.abs(y - start.y),
+			};
+
+			start = null;
+
+			// A click without a drag keeps the whole screenshot
+			if (selection.width < 5 || selection.height < 5) return;
+
+			const cropped = cropCanvas(source, selection);
+
+			$image.val(cropped);
+			$result.show().find('img').attr('src', cropped);
+
+		});
+
+	};
+
+	// The links of the hub are followed with an AJAX request when the hub is
+	// shown in a modal, as the modal does not navigate away
+	$(document).on('click', '.feedback-hub-nav a', function(e) {
+
+		const $hub = $(this).closest('.feedback-hub-content');
+
+		if (!$hub.closest('.litebox').length) return;
+
+		e.preventDefault();
+
+		reloadHub($hub, $(this).attr('href'));
+
+	});
+
+	// Captures the screen
+	$(document).on('click', '#feedback-hub button[name="capture"]', async function(e) {
+
+		e.preventDefault();
+
+		const $capture = $(this).closest('.feedback-capture');
+
+		try {
+
+			const source = await captureScreen();
+
+			showCapture($capture, source);
+
+		} catch (error) {
+			alert(error.message);
+		}
+
+	});
+
+	// Removes the captured screenshot
+	$(document).on('click', '#feedback-hub button[name="remove_capture"]', function(e) {
+
+		e.preventDefault();
+
+		const $capture = $(this).closest('.feedback-capture');
+
+		$capture.find('input[name="image"]').val('');
+		$capture.find('.feedback-capture-preview').hide();
+		$capture.find('.feedback-capture-result').hide().find('img').attr('src', '');
+		$capture.find('.feedback-capture-selection').hide();
+
+	});
+
+	// Sends the feedback
+	$(document).on('submit', '#feedback-hub form.feedback-form', function(e) {
+
+		e.preventDefault();
+
+		const $form = $(this);
+		const $notice = $form.find('.feedback-form-notice');
+		const $hub = $form.closest('.feedback-hub-content');
+
+		$notice.html('');
+		$form.find('button[type="submit"]').prop('disabled', true);
+
+		$.ajax({
+			url: $form.data('endpoint'),
+			method: 'POST',
+			contentType: 'application/json',
+			dataType: 'json',
+			data: JSON.stringify({
+				subject: $form.find('[name="subject"]').val(),
+				description: $form.find('[name="description"]').val(),
+				category_id: $form.find('[name="category_id"]').val(),
+				image: $form.find('[name="image"]').val(),
+			}),
+		}).done(function(response) {
+
+			if (response.status != 'ok') {
+				$notice.html($('<div class="notice notice-error"></div>').text(response.error || 'The feedback could not be sent.'));
+				$form.find('button[type="submit"]').prop('disabled', false);
+				return;
+			}
+
+			$form.find('button[type="submit"]').prop('disabled', false);
+
+			// The feedback is filed, the requests of the user are shown
+			reloadHub($hub, $hub.data('base-url') +'?view=mine');
+
+		}).fail(function(xhr) {
+
+			const message = (xhr.responseJSON && xhr.responseJSON.error) || 'The feedback could not be sent.';
+
+			$notice.html($('<div class="notice notice-error"></div>').text(message));
+			$form.find('button[type="submit"]').prop('disabled', false);
+
+		});
+
+	});
+
+});
+
+
 waitFor('jQuery', function($) {
 
 	// jQuery plugin: $.git(config) — initializes the git admin app on #git-manager containers.
@@ -881,7 +1958,7 @@ waitFor('jQuery', function($) {
 	}
 
 	function sortFiles(files) {
-		return files.slice().sort(function(a, b) {
+		return files.toSorted(function(a, b) {
 			const ma = statusMeta(a.x, b.y ? b.y : a.x);
 			const mb = statusMeta(b.x, b.y);
 			if (ma.pri !== mb.pri) return ma.pri - mb.pri;
@@ -2467,6 +3544,74 @@ waitFor('jQuery', ($) => {
 		const target = elTop - container.clientHeight / 2 + el.offsetHeight / 2;
 		container.scrollTop = Math.max(0, target);
 	});
+
+	// Off-canvas drawer
+	//
+	// On a narrow screen the sidebar stands over the content instead of beside
+	// it. The button in the top bar slides it in, and the backdrop, the Escape
+	// key and the button itself slide it out again.
+
+	const drawerMode = window.matchMedia('(width < 1024px)');
+	const $sidebar = $('#sidebar');
+	const $drawerButton = $('#sidebar-drawer-toggle');
+	const $drawerBackdrop = $('#sidebar-backdrop');
+	const $drawerContent = $('#content');
+
+	let drawerOpen = false;
+
+	if ($sidebar.length && $drawerButton.length) {
+
+		const openDrawer = () => {
+
+			if (drawerOpen) return;
+			drawerOpen = true;
+
+			document.body.classList.add('sidebar-open');
+			$drawerButton.attr('aria-expanded', 'true');
+
+			// While the drawer stands over the page it is a dialog, and the
+			// content behind it is not to be reached
+			$sidebar.attr('role', 'dialog').attr('aria-modal', 'true');
+			$drawerContent.prop('inert', true);
+
+			// The drawer takes the focus, so the keyboard is in it from the start
+			$sidebar[0].focus({preventScroll: true});
+		};
+
+		const closeDrawer = (restoreFocus) => {
+
+			if (!drawerOpen) return;
+			drawerOpen = false;
+
+			document.body.classList.remove('sidebar-open');
+			$drawerButton.attr('aria-expanded', 'false');
+
+			$sidebar.removeAttr('role').removeAttr('aria-modal');
+			$drawerContent.prop('inert', false);
+
+			// The button that opened the drawer gets the focus back
+			if (restoreFocus) $drawerButton[0].focus({preventScroll: true});
+		};
+
+		$drawerButton.on('click', () => {
+			if (drawerOpen) closeDrawer(true);
+			else openDrawer();
+		});
+
+		$drawerBackdrop.on('click', () => closeDrawer(false));
+
+		$(document).on('keydown', (e) => {
+			if (e.key !== 'Escape') return;
+			closeDrawer(true);
+		});
+
+		// The sidebar is a sidebar again when the window grows, so the drawer
+		// is closed and the content behind it is free again
+		drawerMode.addEventListener('change', (e) => {
+			if (e.matches) return;
+			closeDrawer(false);
+		});
+	}
 });
 
 

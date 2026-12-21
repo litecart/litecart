@@ -45,7 +45,7 @@
 		$variant_product->data['code'] = 'TEST-CART-VAR-' . uniqid();
 		$variant_product->data['name'] = ['en' => 'Variant Product'];
 		$variant_product->data['status'] = 1;
-		$variant_product->data['stock_option_type'] = 'variant';
+		$variant_product->data['stock_option_type'] = 'variants';
 		$variant_product->data['prices'] = [['price' => [currency::$selected['code'] => 79.99]]];
 		$variant_product->data['stock_options'] = [
 			[

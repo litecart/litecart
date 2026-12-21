@@ -1,8 +1,8 @@
 /*!
-	LiteCore v1.0.0 - Lightweight website core framework built with PHP and HTML.
-	Link: https://www.litecore.dev/
+	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
+	Link: https://www.litecart.net/
 	License: CC-BY-ND-4.0
-	Author: T. Almroth
+	Author: T. Almroth, LiteCart AB
 */
 
 // Accordion (.accordion)
@@ -1342,6 +1342,8 @@ waitFor('jQuery', ($) => {
 		afterOpen(e) {
 
 			this.$instance.on('next previous', (event) => {
+				// A litebox without a gallery has nothing to navigate
+				if (!this.$source) return;
 				const offset = event.type === 'next' ? 1 : -1;
 				this.navigateTo(this.currentIndex() + offset);
 			});
@@ -1449,7 +1451,7 @@ waitFor('jQuery', ($) => {
 
 		// Get the current slide index
 		currentIndex() {
-			return this.$source.index(this.$currentTarget);
+			return this.$source ? this.$source.index(this.$currentTarget) : -1;
 		}
 
 		// Navigate to a specific slide

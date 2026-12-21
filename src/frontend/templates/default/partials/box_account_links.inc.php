@@ -2,13 +2,13 @@
 
 	$draw_menu_item = function($item) {
 		return implode(PHP_EOL, [
-			'<a class="detailed-listdetailed-list-item'. ($item['active'] ? ' active' : '') . (!empty($item['danger']) ? ' detailed-listdetailed-list-item--danger' : '') .'" href="'. f::escape_attr($item['link']) .'"'. ($item['active'] ? ' aria-current="page"' : '') .'>',
+			'<a class="detailed-list-item'. ($item['active'] ? ' active' : '') . (!empty($item['danger']) ? ' detailed-list-item--danger' : '') .'" href="'. f::escape_attr($item['link']) .'"'. ($item['active'] ? ' aria-current="page"' : '') .'>',
 			'	<span class="detailed-list-icon">'. f::draw_fonticon($item['icon']) .'</span>',
 			'	<span class="detailed-list-text">',
 			'		<span class="detailed-list-title">'. $item['title'] .'</span>',
 			'		<span class="detailed-list-description">'. $item['description'] .'</span>',
 			'	</span>',
-			'	<i class="icon icon-chevron-right detailed-detailed-list-chevron"></i>',
+			'	<i class="icon icon-chevron-right detailed-list-chevron"></i>',
 			'</a>',
 		]);
 	};

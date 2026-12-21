@@ -8,7 +8,7 @@ INSERT INTO `lc_geo_zones` (`code`, `name`, `description`, `updated_at`, `create
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`) VALUES
-(@VAT_ZONE_ID, 'EC', '', CURRENT_TIMESTAMP);
+(@VAT_ZONE_ID, 'EC',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`) VALUES
 ('EC_IVA', 'Ecuador IVA', 'Standard 15% IVA rate', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
@@ -20,6 +20,5 @@ INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `crea
 -- -----
 SET @TAX_CLASS_ID_2 = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
-(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Ecuador IVA', '15%', '15.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(@TAX_CLASS_ID_2, @VAT_ZONE_ID, 'percent', 'Ecuador IVA (Reduced)', '0%', '0.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
+(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Ecuador IVA', '15%', '15.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),(@TAX_CLASS_ID_2, @VAT_ZONE_ID, 'Ecuador IVA (Reduced)', '0%', '0.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

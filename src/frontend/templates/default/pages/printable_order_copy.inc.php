@@ -38,7 +38,7 @@ h1 {
 
 .page .label {
 	font-size: .8em;
-	font-weight: 700;
+	font-weight: 600;
 	margin-bottom: 3pt;
 }
 
@@ -64,7 +64,7 @@ h1 {
 }
 
 #grand-total {
-	font-weight: 700;
+	font-weight: 600;
 	border-width: 2px !important;
 }
 

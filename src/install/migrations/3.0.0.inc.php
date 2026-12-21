@@ -572,8 +572,13 @@
 			['search' => '{DB_PERSISTENT_CONNECTIONS}', 'replace' => 'false'],
 			['search' => '{CLIENT_IP}', 'replace' => $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'],
 			['search' => '{STORE_TIME_ZONE}', 'replace' => $timezone],
+			['search' => '{HMAC_KEY_REMEMBER_ME}', 'replace' => bin2hex(random_bytes(32))],
+			['search' => '{VAULT_KEY}', 'replace' => bin2hex(random_bytes(32))],
 		],
 	]);
+
+	// Restrict the access to the config file
+	@chmod(FS_DIR_STORAGE .'config.inc.php', 0640);
 
 	// Writing fresh new .htaccess file
 	perform_action('core:copy', [
@@ -846,6 +851,23 @@
 			],
 		],
 	]);
+
+	// Truncate the values that are wider than the new column width
+	// The ALTER below narrows every VARCHAR(256) column, a value that does not fit makes it fail
+
+	database::query(
+		"select TABLE_NAME, COLUMN_NAME from information_schema.COLUMNS
+		where TABLE_SCHEMA = '". DB_DATABASE ."'
+		and TABLE_NAME like '". DB_PREFIX ."%'
+		and COLUMN_TYPE like 'varchar(256)'
+		order by TABLE_NAME;"
+	)->each(function($column){
+		database::query(
+			"update `". $column['TABLE_NAME'] ."`
+			set `". $column['COLUMN_NAME'] ."` = LEFT(`". $column['COLUMN_NAME'] ."`, 248)
+			where CHAR_LENGTH(`". $column['COLUMN_NAME'] ."`) > 248;"
+		);
+	});
 
 	// Change VARCHAR(256) to VARCHAR(248) (InnoDB limitation for index length)
 	database::query(

@@ -8,12 +8,13 @@
 			throw new Exception('No data received');
 		}
 
-		if (!$report = json_decode($payload, true)) {
-			throw new Exception('Invalid JSON received');
+		// The report carries a canvas fingerprint and the mouse timing samples, so it is far larger than a typical payload
+		if (strlen($payload) > 65536) {
+			throw new Exception('Payload too large');
 		}
 
-		if (strlen($payload) > 1000) {
-			throw new Exception('Payload too large');
+		if (!$report = json_decode($payload, true)) {
+			throw new Exception('Invalid JSON received');
 		}
 
 		foreach ([
@@ -54,3 +55,12 @@
 
 		exit;
 	}
+
+	ob_clean();
+	header('Content-Type: application/json; charset=utf-8');
+
+	echo json_encode([
+		'success' => true,
+	]);
+
+	exit;

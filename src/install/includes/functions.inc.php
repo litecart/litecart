@@ -1,25 +1,64 @@
 <?php
 
 	/*
-		Format installer HTML output for CLI consumption. Status spans
-		(<span class="ok|warning|error">) are converted to ANSI color
-		escapes when STDOUT is a terminal; remaining tags are stripped.
-		Non-TTY destinations (pipes, file redirects, CI logs without
-		color support) get plain stripped text so log files stay clean.
+		Render the installer output as plain text. The steps emit markup
+		for the web view, but the operation output is plain text in the web
+		monitor as well as in the CLI, so the markup is reduced to text.
+		Status spans are ANSI colored when the output goes to a terminal;
+		non-TTY destinations (pipes, file redirects, CI logs without color
+		support) get plain text so log files stay clean.
 	*/
-	function install_cli_format($html) {
+	function install_text(string $html): string {
+
 		static $is_tty = null;
+
 		if ($is_tty === null) {
 			$is_tty = function_exists('stream_isatty') && defined('STDOUT') && @stream_isatty(STDOUT);
 		}
 
 		if ($is_tty) {
-			$html = preg_replace('#<span class="ok">([^<]*)</span>#', "\033[32m$1\033[0m", $html);
-			$html = preg_replace('#<span class="warning">([^<]*)</span>#', "\033[33m$1\033[0m", $html);
-			$html = preg_replace('#<span class="error">([^<]*)</span>#', "\033[31m$1\033[0m", $html);
+			$html = preg_replace('#<span class="ok">(.*?)</span>#s', "\033[32m$1\033[0m", $html);
+			$html = preg_replace('#<span class="warning">(.*?)</span>#s', "\033[33m$1\033[0m", $html);
+			$html = preg_replace('#<span class="error">(.*?)</span>#s', "\033[31m$1\033[0m", $html);
 		}
 
-		return strip_tags($html);
+		// Tags are stripped before entities are decoded, so markup that was
+		// escaped for the web view is restored as text instead of vanishing.
+		return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+	}
+
+	/*
+		Send the pending output to the client. Registered as a tick function so
+		the operation output reaches the browser and the terminal while the
+		operation runs, the way a tail -f view does.
+	*/
+	function install_stream_flush(): void {
+
+		if (ob_get_level() > 0) {
+			@ob_flush();
+		}
+
+		@flush();
+	}
+
+	/*
+		Prepare the response for the operation output. The output is plain
+		text, streamed to the monitor frame in the web and to the terminal in
+		the CLI.
+	*/
+	function install_output_start(): void {
+
+		if (!is_cli()) {
+			header('Content-Type: text/plain; charset=UTF-8');
+			header('X-Accel-Buffering: no');
+			header('Cache-Control: no-cache, no-store, must-revalidate');
+		}
+
+		// Compression would hold the output back in the deflate buffer
+		ini_set('zlib.output_compression', '0');
+
+		// Write the output as it is produced
+		register_tick_function('install_stream_flush');
 	}
 
 	function br($output) {

@@ -78,3 +78,6 @@
 
 	// HMAC signing security
 	define('HMAC_KEY_REMEMBER_ME', '{HMAC_KEY_REMEMBER_ME}');
+
+	// Vault key for encrypted settings and module secrets
+	define('VAULT_KEY', '{VAULT_KEY}');

@@ -21,6 +21,7 @@
 				$this->data[$field['Field']] = database::create_variable($field);
 			}
 
+			$this->data['status'] = 1;
 			$this->data['permissions'] = [];
 			$this->data['known_ips'] = [];
 			$this->data['known_fingerprints'] = [];

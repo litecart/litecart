@@ -47,8 +47,30 @@
 		}
 	}
 
+	// The button that opens the drawer is only there on a narrow screen,
+	// where the sidebar is a drawer. On a wide screen the button next to it
+	// folds the sidebar instead.
+	.nav-toggle-drawer {
+		display: none;
+	}
+
 	.form-toggle {
 		gap: .5em;
+	}
+}
+
+/* On a narrow screen the button folds the drawer open instead of the sidebar */
+@media (width < 1024px) {
+
+	#top-navigation {
+
+		.nav-toggle-compact {
+			display: none;
+		}
+
+		.nav-toggle-drawer {
+			display: inline-flex;
+		}
 	}
 }
 
@@ -59,8 +81,6 @@
 }
 
 #search {
-	margin-inline-end: 2em;
-
 	.dropdown-menu {
 		left: 0;
 		right: 0;

@@ -187,7 +187,7 @@
 				if (!empty($product->quantity_unit['separate'])) {
 					$item_key = uniqid();
 				} else {
-					$item_key = crc32(f::format_json([$product->id, $userdata], false));
+					$item_key = crc32(f::format_json([$product->id, $stock_option_id, $userdata], false));
 				}
 			}
 
@@ -200,10 +200,6 @@
 				'image' => $product->default_image,
 				'name' => $product->name,
 				'code' => $product->code,
-				'sku' => $product->sku,
-				'mpn' => $product->mpn,
-				'gtin' => $product->gtin,
-				'taric' => $product->taric,
 				'regular_price' => [ // Will be recalculated further down
 					'display_value' => !empty(customer::$data['display_prices_including_tax']) ? currency::format((float)$product->regular_price + $product->tax, false, currency::$selected['code'], false) : currency::format($product->regular_price, false, currency::$selected['code'], false),
 					'value' => $product->regular_price,
@@ -230,12 +226,6 @@
 					'decimals' => $product->quantity_unit ? $product->quantity_unit['decimals'] : '',
 					'separate' => $product->quantity_unit ? $product->quantity_unit['separate'] : '',
 				],
-				'weight' => $product->weight,
-				'weight_unit' => $product->weight_unit,
-				'length' => $product->dim_x,
-				'width' => $product->dim_y,
-				'height' => $product->dim_z,
-				'length_unit' => $product->length_unit,
 				'error' => '',
 			];
 
@@ -245,6 +235,16 @@
 						'stock_item_id' => $stock_item['id'],
 						'name' => $stock_item['name'],
 						'quantity' => $stock_item['quantity'],
+						'sku' => $stock_item['sku'],
+						'mpn' => $stock_item['mpn'],
+						'gtin' => $stock_item['gtin'],
+						'taric' => $stock_item['taric'],
+						'weight' => $stock_item['weight'],
+						'weight_unit' => $stock_item['weight_unit'],
+						'length' => $stock_item['length'],
+						'width' => $stock_item['width'],
+						'height' => $stock_item['height'],
+						'length_unit' => $stock_item['length_unit'],
 					];
 				}
 			} else if ($product->stock_options) {
@@ -254,7 +254,18 @@
 							'stock_item_id' => $option['stock_item_id'],
 							'name' => $option['name'],
 							'quantity' => 1,
+							'sku' => $option['sku'],
+							'mpn' => $option['mpn'],
+							'gtin' => $option['gtin'],
+							'taric' => $option['taric'],
+							'weight' => $option['weight'],
+							'weight_unit' => $option['weight_unit'],
+							'length' => $option['length'],
+							'width' => $option['width'],
+							'height' => $option['height'],
+							'length_unit' => $option['length_unit'],
 						];
+
 						break;
 					}
 				}
@@ -308,10 +319,25 @@
 					]));
 				}
 
-				if ($product->quantity !== null && empty($product->sold_out_status['orderable'])) {
-					if (($product->quantity_available - $quantity - (isset(self::$items[$item_key]) ? self::$items[$item_key]['quantity'] : 0)) < 0) {
+				// The available quantity lives on the stock items, not on the product
+				$sold_out_status = $product->sold_out_status ?: [];
+
+				// A chosen stock option has its own availability, the product total would hide a sold out variant
+				$quantity_available = $product->quantity_available;
+
+				if ($stock_option_id) {
+					foreach ($product->stock_options as $option) {
+						if ($option['id'] == $stock_option_id) {
+							$quantity_available = max(0, (float)$option['quantity_available']);
+							break;
+						}
+					}
+				}
+
+				if ($quantity_available !== null && empty($sold_out_status['orderable'])) {
+					if (($quantity_available - $quantity - (isset(self::$items[$item_key]) ? self::$items[$item_key]['quantity'] : 0)) < 0) {
 						throw new Exception(strtr(t('error_only_n_remaining_products_available_for_purchase', 'There are only {n} remaining products available for purchase'), [
-							'{n}' => round((float)$product->quantity_available, isset($product->quantity_unit['decimals']) ? (int)$product->quantity_unit['decimals'] : 0)
+							'{n}' => round((float)$quantity_available, isset($product->quantity_unit['decimals']) ? (int)$product->quantity_unit['decimals'] : 0)
 						]));
 					}
 				}

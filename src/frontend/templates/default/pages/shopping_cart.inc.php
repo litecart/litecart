@@ -257,7 +257,6 @@
 
 	$('#box-customer-details .billing-address :input').on('change', function() {
 		if ($(this).val() == '') return;
-		console.log('Get address (Trigger: '+ $(this).attr('name') +')');
 		$.ajax({
 			url: '<?= document::ilink('ajax/get_address.json') ?>?trigger='+$(this).attr('name'),
 			type: 'post',
@@ -278,7 +277,6 @@
 
 	$('#box-customer-details .shipping-address :input').on('change', function() {
 		if ($(this).val() == '') return;
-		console.log('Get address (Trigger: '+ $(this).attr('name') +')');
 		$.ajax({
 			url: '<?= document::ilink('ajax/get_address.json') ?>?trigger='+$(this).attr('name'),
 			type: 'post',
@@ -406,8 +404,6 @@
 		timerSubmitCustomer = setTimeout(function() {
 			if ($(this).not(':focus')) {
 				if ($('#box-customer-details').prop('changed')) {
-
-					console.log('Autosaving customer details');
 
 					let formdata = $('#box-customer-details :input').serialize() + '&autosave=true';
 

@@ -1,23 +1,27 @@
 <?php
 
 	/*
-		Unattended Upgrade:
-		upgrade.php?upgrade=true&redirect={url}
+		Upgrade LiteCart.
 
-		CLI Usage:
-		php index.php upgrade --from_version=2.3.0 --development_type=standard
+		The form is presented on its own and submits to the monitor frame
+		next to it. The operation reports its progress as plain text in the
+		web as well as in the CLI.
+
+		Web entry points:
+		  /install/upgrade.php         -> the upgrade form
+		  /install/upgrade.php (POST)  -> the upgrade operation
+
+		Unattended upgrade:
+		  /install/upgrade.php?upgrade=true&redirect={url}
+
+		CLI entry point:
+		  php upgrade.php upgrade [options]
 	*/
 
-	ini_set('memory_limit', -1);
-	mb_internal_encoding('UTF-8');
-	mb_http_output('UTF-8');
-	@set_time_limit(900);
-
-	// CLI options. Kept as documentation of the accepted options; the
-	// values are parsed by init.inc.php.
-	$INSTALL_CLI_OPTIONS = [
-		'from_version::', 'development_type::', 'backup::', 'cleanup::',
-	];
+	// Enable per-statement ticks so the tick function can send the output to
+	// the client while the operation runs. The tick setting is inherited by
+	// the step files, so their output is sent as well.
+	declare(ticks=1);
 
 	// Load an existing configuration if present
 	$installation_detected = null;
@@ -37,17 +41,28 @@
 		$installation_detected = false;
 	}
 
+	// The operation reports its progress as plain text, streamed to the
+	// monitor frame in the web and to the terminal in the CLI.
+	$run_operation = !isset($_SERVER['REQUEST_METHOD']) || !empty($_REQUEST['upgrade']);
+
+	if ($run_operation) {
+		define('INSTALL_PLAIN_OUTPUT', true);
+	}
+
 	require_once __DIR__ . '/includes/init.inc.php';
+
+	// The CLI helpers are needed before the confirmation prompt below
+	require_once FS_DIR_APP . 'shared/functions/func_cli.inc.php';
 
 	if (is_cli()) {
 
-		if (!isset($argv[1]) || (in_array($argv[1], ['help', '-h', '--help', '/?']))) {
+		if (!isset($argv[1]) || in_array($argv[1], ['help', '-h', '--help', '/?'], true) || isset($_REQUEST['help'])) {
 			echo implode(PHP_EOL, [
 				'',
 				'LiteCart® 3.0.0',
 				'Copyright (c) '. date('Y') .' LiteCart AB',
 				'https://www.litecart.net/',
-				'Usage: php index.php upgrade [options]',
+				'Usage: php upgrade.php upgrade [options]',
 				'',
 				'Options:',
 				'  --from_version       Manually set version migrating from. Omit for auto detection',
@@ -67,35 +82,35 @@
 		}
 	}
 
-	// Include config
+	// Without an installation there is nothing to upgrade
 	if (!$installation_detected) {
 
-		$content = implode(PHP_EOL, [
-			'<h2>No Installation Detected</h2>',
-			'<p>Warning: No configuration file was found.</p>',
-			'<p><a class="btn btn-default" href="index.php">Click here to install instead</a></p>',
-		]);
-
 		if (is_cli()) {
-			echo install_cli_format($content) . PHP_EOL;
-			exit;
+			echo 'No installation detected. Run the installer to install LiteCart.' . PHP_EOL;
+			exit(1);
 		}
 
-		echo $content;
+		?>
+		<h1>Upgrade LiteCart</h1>
+
+		<div class="notice notice-warning">
+			<p>
+				No installation was detected.
+				<a href="install.php">Install LiteCart</a> instead.
+			</p>
+		</div>
+		<?php
+
 		return;
 	}
 
 	error_reporting(E_ALL);
 	ini_set('ignore_repeated_errors', 'On');
-	ini_set('log_errors', 'Off');
-	ini_set('display_errors', 'On');
+	ini_set('log_errors', 'On'); // A failure here must reach the error log, or it is only a blank page
+	ini_set('display_errors', $run_operation ? 'On' : 'Off');
 	ini_set('html_errors', 'On');
 
-	if (!is_cli()) {
-		ini_set('display_errors', 'Off');
-	}
-
-	require_once __DIR__ . '/../functions.inc.php';
+	require_once __DIR__ . '/includes/functions.inc.php';
 
 	if (!defined('FS_DIR_APP')) {
 		define('FS_DIR_APP', FS_DIR_HTTP_ROOT . WS_DIR_HTTP_HOME); // Prior to 2.2.x
@@ -116,19 +131,7 @@
 	require_once FS_DIR_APP . 'shared/nodes/nod_functions.inc.php';
 	require FS_DIR_APP . 'shared/nodes/nod_stats.inc.php';
 
-	$requirements = json_decode(file_get_contents(__DIR__ . '/../requirements.json'), true);
-
-	// Set platform name
-	preg_match('#define\(\'PLATFORM_NAME\', \'([^\']+)\'\);#', file_get_contents(__DIR__.'/../shared/app_header.inc.php'), $matches);
-	define('PLATFORM_NAME', isset($matches[1]) ? $matches[1] : false);
-
-	// Set platform version
-	preg_match('#define\(\'PLATFORM_VERSION\', \'([^\']+)\'\);#', file_get_contents(__DIR__.'/../shared/app_header.inc.php'), $matches);
-	define('PLATFORM_VERSION', isset($matches[1]) ? $matches[1] : false);
-
-	if (!PLATFORM_VERSION) {
-		die('Could not identify target version.');
-	}
+	$requirements = json_decode(file_get_contents(__DIR__ . '/requirements.json'), true);
 
 	// Get current platform database version
 	$platform_database_version = database::query(
@@ -147,10 +150,10 @@
 	}
 
 	// List supported upgrades
-	$supported_versions = ['1.0' => '1.0'];
-	foreach (glob(__DIR__ . '/../migrations/*') as $file) {
-		if (preg_match('#/([^/]+).(?:inc.php|sql)$#', $file, $matches)) {
-			$supported_versions[$matches[1]] = $matches[1];
+	$supported_versions = ['1.0'];
+	foreach (glob(__DIR__ . '/migrations/*') as $file) {
+		if (preg_match('#/([^/]+)\.(?:inc\.php|sql)$#', $file, $matches)) {
+			$supported_versions[] = $matches[1];
 		}
 	}
 
@@ -164,207 +167,172 @@
 		}
 	}
 
-	if (!empty($_REQUEST['upgrade'])) {
+	// The form is presented unless the operation was requested.
+	if (!$run_operation) {
 
-		ob_start();
+		$development_type = $_REQUEST['development_type'] ?? 'standard';
 
-		try {
+		// The frame name matches the target of the form
+		$monitor_name = 'upgrade_output';
+		$monitor_title = 'Console';
 
-			ignore_user_abort(true);
+		?>
+		<h1>Upgrade LiteCart <?php echo htmlspecialchars(PLATFORM_VERSION); ?></h1>
 
-			echo '<h1>Upgrade '. PLATFORM_VERSION .'</h1>' . PHP_EOL . PHP_EOL;
+		<div class="grid">
 
-			## Perform installation ################################################
+			<div class="col-md-7">
 
-			echo '<h1>LiteCart Installer</h1>' . PHP_EOL . PHP_EOL;
+				<form name="upgrade_form" method="post" action="upgrade.php" target="upgrade_output">
 
-			// Execute sub-steps in order
-			foreach (scandir(__DIR__ . '/../steps/upgrade/') as $file) {
-				if (preg_match('#^[0-9]+-.*\.inc\.php$#', $file)) {
-					require __DIR__ . '/../steps/upgrade/' . $file;
-				}
-			}
+					<h2>Application</h2>
 
-			########################################################################
+					<div class="grid">
+						<div class="col-md-4">
+							<label class="form-group">
+								<div class="form-label">MySQL/MariaDB Server</div>
+								<div class="form-input">
+									<?php echo htmlspecialchars(DB_SERVER); ?>
+								</div>
+							</label>
+						</div>
 
-			echo implode(PHP_EOL, [
-				'<h2>Complete</h2>',
-				'',
-				'<p style="font-weight: bold;">Upgrade complete! Please delete the <strong>~/install/</strong> folder.</p>',
-				'',
-			]);
+						<div class="col-md-4">
+							<label class="form-group">
+								<div class="form-label">MySQL/MariaDB Database</div>
+								<div class="form-input">
+									<?php echo htmlspecialchars(DB_DATABASE); ?>
+								</div>
+							</label>
+						</div>
+					</div>
 
-			if (!empty($_REQUEST['redirect'])) {
-				header('Location: '. $_REQUEST['redirect'], 303);
-				exit;
-			}
+					<div class="grid">
+						<?php if ($version_detected) { ?>
+						<div class="col-md-3">
+							<label class="form-group">
+								<div class="form-label">Current Version</div>
+								<div class="form-input"><?php echo htmlspecialchars(PLATFORM_DATABASE_VERSION); ?></div>
+							</label>
+						</div>
+						<?php } else { ?>
+						<div class="col-md-3">
+							<label class="form-group">
+								<div class="form-label">Select the <?php echo htmlspecialchars(PLATFORM_NAME); ?> version you are upgrading from:</div>
+								<select class="form-input" name="from_version">
+									<option value="">-- Select Version --</option>
+									<?php foreach ($supported_versions as $version) { ?>
+									<option value="<?php echo htmlspecialchars($version); ?>"<?php echo (isset($_REQUEST['from_version']) && $_REQUEST['from_version'] == $version) ? ' selected' : ''; ?>><?php echo htmlspecialchars(PLATFORM_NAME .' '. $version); ?></option>
+									<?php } ?>
+								</select>
+							</label>
+						</div>
+						<?php } ?>
 
-		} catch (Throwable $t) {
+						<div class="col-md-3">
+							<label class="form-group">
+								<div class="form-label">New Version</div>
+								<div class="form-input"><?php echo htmlspecialchars(PLATFORM_VERSION); ?></div>
+							</label>
+						</div>
+					</div>
 
-			// Rollback if we are in a transaction
-			if (version_compare(PLATFORM_DATABASE_VERSION, '3.0.0', '>=')) {
-				database::rollback();
-			}
+					<label class="form-group">
+						<input class="form-check" type="checkbox" name="backup" value="true" checked> Backup my database before performing the upgrade.
+					</label>
 
-			echo implode(PHP_EOL, [
-				'<h2>Upgrade Failed</h2>',
-				'',
-				'<p style="font-weight: bold;">The upgrade failed. Please check the error log for more information.</p>',
-				'',
-				'<p>Error: '. htmlspecialchars($t->getMessage()) .'</p>',
-				'',
-			]);
+					<label class="form-group">
+						<input type="checkbox" class="form-check" name="download_updates" value="1" checked> Download the latest updates
+					</label>
 
-			if (is_cli()) exit(1);
-		}
+					<h2>Development</h2>
 
-		// Emit the buffered output. CLI gets formatted plain text; web output
-		// is captured by the front controller and wrapped in the shared layout.
-		$content = ob_get_clean();
-		echo is_cli() ? install_cli_format($content) : $content;
-		exit;
+					<?php require __DIR__ . '/template/partials/development_type.inc.php'; ?>
+
+					<button class="btn btn-success btn-block" type="submit" name="upgrade" value="true" onclick="if(!confirm('Warning! The procedure cannot be undone.')) return false;" style="font-size: 1.5em; padding: 0.5em;">Upgrade To <?php echo htmlspecialchars(PLATFORM_NAME); ?> <?php echo htmlspecialchars(PLATFORM_VERSION); ?></button>
+
+				</form>
+
+			</div>
+
+			<div class="col-md-5">
+				<?php require __DIR__ . '/template/partials/output_monitor.inc.php'; ?>
+			</div>
+
+		</div>
+		<?php
+
+		return;
 	}
 
-?>
-<style>
-html {
-	display: table;
-	width: 100%;
-}
+	// Plain text output, streamed to the monitor frame in the web and to the
+	// terminal in the CLI.
+	install_output_start();
 
-body {
-	display: table-cell;
-	vertical-align: middle;
-}
+	// Confirm before any destructive step in CLI mode.
+	if (is_cli()) {
+		echo PHP_EOL;
+		echo 'Current database version: '. (defined('PLATFORM_DATABASE_VERSION') ? PLATFORM_DATABASE_VERSION : 'undetected') . PHP_EOL;
+		echo 'Target version:           '. PLATFORM_VERSION . PHP_EOL;
+		echo 'Development type:         '. (!empty($_REQUEST['development_type']) ? $_REQUEST['development_type'] : 'standard') . PHP_EOL;
+		echo 'Backup:                   '. (isset($_REQUEST['backup']) && !$_REQUEST['backup'] ? 'no' : 'yes') . PHP_EOL;
+		echo 'Cleanup install/:         '. (!empty($_REQUEST['cleanup']) ? 'yes' : 'no') . PHP_EOL;
+		echo PHP_EOL;
 
-.glass-edges {
-	max-width: 640px;
-}
+		if (!cli_confirm('Proceed with the upgrade using the parameters above?')) {
+			exit("Aborted.\n");
+		}
+	}
 
-input[name="development_type"] {
-	display: none;
-}
+	try {
 
-input[name="development_type"] + div {
-	display: inline-block;
-	padding: 15px;
-	margin: 7.5px;
-	border: 1px solid rgb(0 0 0 / 10%);
-	border-radius: 15px;
-	width: 250px;
-	height: 145px;
-	text-align: center;
-	cursor: pointer;
-}
+		ignore_user_abort(true);
 
-input[name="development_type"] + div .type {
-	font-size: 1.5em;
-	line-height: 1.5em;
-}
+		echo 'Upgrade '. PLATFORM_VERSION . PHP_EOL . PHP_EOL;
 
-input[name="development_type"] + div .title {
-	font-size: 1.25em;
-	font-weight: bold;
-	line-height: 1.5em;
-}
+		## Perform the upgrade ################################################
 
-input[name="development_type"]:checked + div {
-	border-color: #333;
-}
-</style>
+		// Reset the error log before the upgrade starts, so the log holds the upgrade run and not the state before it
+		if (is_file(FS_DIR_STORAGE . 'logs/errors.log')) {
+			@file_put_contents(FS_DIR_STORAGE . 'logs/errors.log', '');
+		}
 
-<form name="upgrade_form" method="post">
-	<h1>Upgrade <?php echo PLATFORM_VERSION; ?></h1>
+		// Execute sub-steps in order
+		foreach (scandir(__DIR__ . '/steps/upgrade/') as $file) {
+			if (preg_match('#^[0-9]+-.*\.inc\.php$#', $file)) {
+				require __DIR__ . '/steps/upgrade/' . $file;
+			}
+		}
 
-	<h2>Application</h2>
+		########################################################################
 
-	<div class="grid">
-		<div class="col-md-6">
-			<label class="form-group">
-				<div class="form-label">MySQL/MariaDB Server</div>
-				<div class="form-input">
-					<?php echo DB_SERVER; ?>
-				</div>
-			</label>
-		</div>
+		echo implode(PHP_EOL, [
+			'',
+			'Complete',
+			'',
+			'Upgrade complete! Please delete the ~/install/ folder.',
+			'',
+		]);
 
-		<div class="col-md-6">
-			<label class="form-group">
-				<div class="form-label">MySQL/MariaDB Database</div>
-				<div class="form-input">
-					<?php echo DB_DATABASE; ?>
-				</div>
-			</label>
-		</div>
-	</div>
+		if (!empty($_REQUEST['redirect'])) {
+			header('Location: '. $_REQUEST['redirect'], 303);
+			exit;
+		}
 
-	<div class="grid">
-		<?php if ($version_detected) { ?>
-		<div class="col-md-3">
-			<label class="form-group">
-				<div class="form-label">Current Version</div>
-				<div class="form-input"><?php echo PLATFORM_DATABASE_VERSION; ?></div>
-			</label>
-		</div>
-		<?php } else { ?>
-		<div class="col-md-3">
-			<label class="form-group">
-				<div class="form-label">Select the <?php echo PLATFORM_NAME; ?> version you are upgrading from:</div>
-				<select class="form-input" name="from_version">
-					<option value="">-- Select Version --</option>
-					<?php foreach ($supported_versions as $version) { ?>
-					<option value="<?php echo $version; ?>"<?php echo (isset($_REQUEST['from_version']) && $_REQUEST['from_version'] == $version) ? ' selected' : ''; ?>><?php echo PLATFORM_NAME .' '. $version; ?></option>
-					<?php } ?>
-				</select>
-			</label>
-		</div>
-		<?php } ?>
+	} catch (Throwable $t) {
 
-		<div class="col-md-6">
-			<label class="form-group">
-				<div class="form-label">New Version</div>
-				<div class="form-input"><?php echo PLATFORM_VERSION; ?></div>
-			</label>
-		</div>
-	</div>
+		// Rollback if we are in a transaction
+		if (version_compare(PLATFORM_DATABASE_VERSION, '3.0.0', '>=')) {
+			database::rollback();
+		}
 
-	<label class="form-group">
-		<input class="form-check" type="checkbox" name="backup" value="true" checked> Backup my database before performing the upgrade.
-	</label>
+		echo implode(PHP_EOL, [
+			'',
+			'Upgrade failed. Please check the error log for more information.',
+			'',
+			'Error: '. $t->getMessage(),
+			'',
+		]);
 
-	<label class="form-group">
-		<input type="checkbox" class="form-check" name="download_updates" value="1" checked> Download the latest updates
-	</label>
-
-	<h2>Development</h2>
-
-	<div class="form-group" style="display: flex;">
-		<label>
-			<input name="development_type" value="standard" type="radio" checked>
-			<div>
-				<div class="type">Standard</div>
-				<div class="title">
-					.css<br>
-					.js
-				</div>
-				<small class="description">(Uncompressed files)</small>
-			</div>
-		</label>
-
-		<label>
-			<input name="development_type" value="advanced" type="radio">
-			<div>
-				<div class="type">Advanced</div>
-				<div class="title">
-					.scss + .min.css<br>
-					.js + .min.js
-				</div>
-				<small class="description">
-					(Requires a <a href="https://www.litecart.net/addons/163/developer-kit" target="_blank">SCSS compiler</a>)
-				</small>
-			</div>
-		</label>
-	</div>
-
-	<button class="btn btn-success btn-block" type="submit" name="upgrade" value="true" onclick="if(!confirm('Warning! The procedure cannot be undone.')) return false;" style="font-size: 1.5em; padding: 0.5em;">Upgrade To <?php echo PLATFORM_NAME; ?> <?php echo PLATFORM_VERSION; ?></button>
-</form>
+		if (is_cli()) exit(1);
+	}

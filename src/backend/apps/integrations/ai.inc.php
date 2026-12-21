@@ -4,7 +4,7 @@
 
 	// Built from the URL object rather than ilink() because ilink() adds the admin language prefix
 	$mcp_url = (string)new type_url(WS_DIR_APP . BACKEND_ALIAS .'/mcp');
-	$key_placeholder = '<YOUR_ACCESS_KEY>';
+	$access_key = '<YOUR_ACCESS_KEY>';
 
 	// Generic mcpServers format understood by Claude Desktop, Claude Code, Cursor, Codex and most clients
 	$config_json = f::format_json([
@@ -13,23 +13,36 @@
 				'type' => 'http',
 				'url' => $mcp_url,
 				'headers' => [
-					'Authorization' => 'Bearer '. $key_placeholder,
+					'Authorization' => 'Bearer '. $access_key,
 				],
 			],
 		],
 	]);
 
-	// VS Code uses the servers key in mcp.json and understands the install url handler
-	$vscode_json = f::format_json([
+	// VS Code takes one server in the install url, with the name inside it, and
+	// the mcp.json file takes the portable mcpServers format
+	$vscode_server_json = f::format_json([
 		'name' => 'LiteCart',
 		'type' => 'http',
 		'url' => $mcp_url,
 		'headers' => [
-			'Authorization' => 'Bearer '. $key_placeholder,
+			'Authorization' => 'Bearer '. $access_key,
 		],
 	]);
 
-	$vscode_install_link = 'vscode:mcp/install?'. urlencode($vscode_json);
+	$vscode_json = f::format_json([
+		'mcpServers' => [
+			'litecart' => [
+				'type' => 'http',
+				'url' => $mcp_url,
+				'headers' => [
+					'Authorization' => 'Bearer '. $access_key,
+				],
+			],
+		],
+	]);
+
+	$vscode_install_link = 'vscode:mcp/install?'. urlencode($vscode_server_json);
 
 	// Claude opens its add custom connector modal pre-filled with the name and url
 	$claude_install_link = 'https://claude.ai/customize/connectors?'. http_build_query([
@@ -39,9 +52,11 @@
 	]);
 
 	// Codex keeps mcp servers as toml tables and reads the bearer token from an environment variable
-	$codex_toml = '[mcp_servers.litecart]' . PHP_EOL
-		. 'url = "'. $mcp_url .'"' . PHP_EOL
-		. 'bearer_token_env_var = "LITECART_ACCESS_KEY"';
+	$codex_toml = implode(PHP_EOL, [
+		'[mcp_servers.litecart]' . PHP_EOL,
+		'url = "'. $mcp_url .'"' . PHP_EOL,
+		'bearer_token_env_var = "LITECART_ACCESS_KEY"',
+	]);
 
 	$clients = [
 		[
@@ -111,6 +126,8 @@
 		],
 	];
 
+	// Tools the current administrator may call. Tool gating now lives on each
+	// access key, so this page only lists what is installed.
 	$toolsets = [];
 
 	foreach (f::file_search('app://shared/mcp/mcp_*.inc.php') as $mcp_file) {

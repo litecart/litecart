@@ -588,7 +588,6 @@ table .icon-folder {
 			'</form>',
 		].join('\n'));
 		$('input[name="directory"]').val(folder_name).closest('form').submit();
-		console.log('x');
 	});
 
 	$('.folder .download').on('click', function(e){

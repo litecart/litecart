@@ -3,6 +3,17 @@
 	administrator::require_login();
 
 	document::$layout = 'ajax';
+
+	// The configuration of the picked product keeps the context of the picker
+	$configure_params = [];
+
+	foreach (['language_code', 'currency_code'] as $param) {
+		if (!empty($_GET[$param])) {
+			$configure_params[$param] = $_GET[$param];
+		}
+	}
+
+	$product_picker_configure_url = document::ilink(__APP__ . '/product_picker_configure', $configure_params, ['collect', 'customer']);
 ?>
 <style>
 #modal-product-picker tbody tr {
@@ -81,12 +92,14 @@
 
 				$.each(result, function(i, product) {
 
+					const price = parseFloat(product.final_price) || 0;
+
 					let $row = $([
 						'<tr>',
 						'  <td>' + product.id + '</td>',
 						'  <td>' + product.name + '</td>',
 						'  <td class="text-center">' + (product.num_stock_options || '-') + '</td>',
-						'  <td class="text-end">' + product.price.formatted + '</td>',
+						'  <td class="text-end">' + (typeof price.toMoney === 'function' ? price.toMoney() : price.toFixed(2)) + '</td>',
 						'  <td class="text-end">' + product.quantity + '</td>',
 						'  <td class="text-end">' + product.reserved + '</td>',
 						'  <td>' + product.created_at + '</td>',
@@ -105,26 +118,27 @@
 	$('#modal-product-picker tbody').on('click', 'td', function() {
 
 		let $row = $(this).closest('tr'),
-			callback = $.litebox.current().$currentTarget.data('callback'),
+			$target = $.litebox.current().$currentTarget,
+			callback_name = $target.data('callback'),
 			expand = <?= (isset($_GET['collect']) && array_intersect(['price', 'stock_option'], $_GET['collect'])) ? 'true' : 'false' ?>,
 			product = $row.data();
 
 		if (expand || $row.data('stock_option')) {
-			callback = function(product){
-				$.litebox('<?= document::ilink(__APP__.'/product_picker_configure', ['callback' => $_GET['callback'] ?? ''], ['collect', 'customer']) ?>&product_id='+ product.id);
-			};
+
+			// The configuration opens a litebox of its own, so the picker closes first
+			let url = '<?= $product_picker_configure_url ?>&callback=' + encodeURIComponent(callback_name || '') + '&product_id=' + product.id;
+
+			$.litebox.close();
+			$.litebox(url);
+			return;
 		}
 
-		if (callback) {
+		if (callback_name) {
 
-			if (typeof callback == 'function') {
-				callback(product);
-			} else {
-				window[callback](product);
-			}
+			window[callback_name](product);
 
-		} else if ($.litebox.current().$currentTarget.closest('.input-group').length) {
-			let $field = $.litebox.current().$currentTarget.closest('.input-group');
+		} else if ($target.closest('.input-group').length) {
+			let $field = $target.closest('.input-group');
 			$(':input', $field).val(product.id).trigger('change');
 			$('.id', $field).text(product.id);
 			$('.name', $field).text(product.name);

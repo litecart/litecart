@@ -2,10 +2,10 @@
 	<div id="content">
 		{{notices}}
 
-		<article id="box-order-success" class="card" data-id="<?= $order['id'] ?>" data-total="<?= currency::format_raw($order['total'], $order['currency_code']) ?>" data-total-tax="<?= currency::format_raw($order['total_tax'], $order['currency_code']) ?>" data-currency-code="<?= $order['currency_code'] ?>" data-transaction-id="<?= $order['payment_transaction_id'] ?>" aria-label="<?= f::escape_attr(t('title_order_completed', 'Your order was completed successfully!')) ?>">
+		<article id="box-order-success" class="card" data-id="<?= $order['id'] ?>" data-total="<?= currency::format_raw($order['total'], $order['currency_code']) ?>" data-total-tax="<?= currency::format_raw($order['total_tax'], $order['currency_code']) ?>" data-currency-code="<?= $order['currency_code'] ?>" data-transaction-id="<?= $order['payment_transaction_id'] ?>" aria-labelledby="box-order-success-title">
 
 			<header class="card-header">
-				<h1 class="card-title"><?= strtr(t('title_order_completed', 'Your order #{order_id} was completed successfully!'), ['{order_id}' => $order['id']]) ?></h1>
+				<h1 id="box-order-success-title" class="card-title"><?= strtr(t('title_order_completed', 'Your order #{order_id} was completed successfully!'), ['{order_id}' => $order['id']]) ?></h1>
 			</header>
 
 			<div class="card-body">

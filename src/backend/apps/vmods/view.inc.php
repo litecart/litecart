@@ -96,10 +96,14 @@ pre {
 					</div>
 
 					<div class="insert">
-<?= match($operation->insert->attributes()['position']) {
+<?= match((string)($operation->attributes()['method'] ?? '')) {
 		'replace' => '** Replace with **',
 		'before', 'ibefore' => '** Before that, add **',
 		'after', 'iafter' => '** After that, add **',
+		'top' => '** At the top, add **',
+		'bottom' => '** At the bottom, add **',
+		'all' => '** Add to all occurrences **',
+		default => '** Insert **',
 	} ?>
 						<pre><code><?= f::escape_html($operation->insert) ?></code></pre>
 					</div>

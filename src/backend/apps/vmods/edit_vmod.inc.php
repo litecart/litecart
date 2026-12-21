@@ -105,7 +105,8 @@
 
 				if (isset($vmods_settings[$vmod->data['id']])) {
 					unset($vmods_settings[$vmod->data['id']]);
-					file_put_contents('storage://vmods/.settings', f::format_json($vmods_settings), LOCK_EX);
+					// The lock needs a regular file, the stream wrapper has none
+					file_put_contents(FS_DIR_STORAGE . 'vmods/.settings', f::format_json($vmods_settings), LOCK_EX);
 				}
 
 				$vmod->delete(true);
@@ -185,6 +186,18 @@
 
 html.dark-mode .operation {
 	background: #232a3e;
+}
+
+/* Disabled directives are faded out */
+.tab-content.disabled,
+.operation.disabled {
+	opacity: 0.5;
+}
+
+/* Disabled directive toggles are compact */
+.btn-group.file-status,
+.btn-group.operation-status {
+	font-size: .8em;
 }
 
 .script {

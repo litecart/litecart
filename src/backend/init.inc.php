@@ -29,7 +29,7 @@
 	$apps = f::admin_get_apps();
 
 	// Identify app and document
-	if (preg_match('#'. preg_quote(BACKEND_ALIAS, '#') .'/(?<app>[^/]*)/(?<doc>.*)$#', route::$request, $matches)) {
+	if (preg_match('#'. preg_quote(BACKEND_ALIAS, '#') .'/(?<app>[^/]*)(?:/(?<doc>.*))?$#', route::$request, $matches)) {
 
 		// If request matches an app, define __APP__
 		if (!empty($matches['app']) && in_array($matches['app'], array_column($apps, 'id'))) {

@@ -42,7 +42,7 @@
 }
 
 #box-third-parties .third-party label {
-	font-weight: 700;
+	font-weight: 600;
 }
 </style>
 

@@ -126,7 +126,7 @@
 						and geo_zone_id in (
 							select geo_zone_id from ". DB_PREFIX ."zones_to_geo_zones
 							where country_code = '". database::input($customer['country_code']) ."'
-							and (zone_code = '' or zone_code = '". database::input($customer['zone_code']) ."')
+							and (zone_code = '' or zone_code is null or zone_code = '". database::input($customer['zone_code']) ."')
 							and (city = '' or city like '". (!empty($customer['city']) ? database::input_like($customer['city']) : '') ."')
 						)
 						". ((!empty($customer['company']) && !empty($customer['tax_id'])) ? "and rule_companies_with_tax_id" : "") ."
@@ -138,7 +138,7 @@
 						and geo_zone_id in (
 							select geo_zone_id from ". DB_PREFIX ."zones_to_geo_zones
 							where country_code = '". database::input($customer['shipping_address']['country_code']) ."'
-							and (zone_code = '' or zone_code = '". database::input($customer['shipping_address']['zone_code']) ."')
+							and (zone_code = '' or zone_code is null or zone_code = '". database::input($customer['shipping_address']['zone_code']) ."')
 							and (city = '' or city like '". addcslashes(database::input($customer['shipping_address']['city']), '%_') ."')
 						)
 						". ((!empty($customer['shipping_address']['company']) && !empty($customer['shipping_address']['tax_id'])) ? "and rule_companies_with_tax_id" : "") ."

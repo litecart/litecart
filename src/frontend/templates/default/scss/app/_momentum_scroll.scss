@@ -8,16 +8,26 @@
 		touch-action: pan-x;
 		cursor: grab;
 
-		&::-webkit-scrollbar {
-			height: 0.5em;
+		scrollbar-color: rgb(0 0 0 / 25%) transparent;
+		scrollbar-width: thin;
 
-			* {
-				background: transparent;
-			}
+		// Legacy fallback for browsers without scrollbar-color support
+		@supports not (scrollbar-color: auto) {
 
-			&-thumb {
-				background: rgb(0 0 0 / 25%) !important;
-				border-radius: 6px;
+			// Reset, so scrollbar-width does not suppress the WebKit pseudo-elements
+			scrollbar-width: auto;
+
+			&::-webkit-scrollbar {
+				height: 0.5em;
+
+				* {
+					background: transparent;
+				}
+
+				&-thumb {
+					background: rgb(0 0 0 / 25%) !important;
+					border-radius: 6px;
+				}
 			}
 		}
 	}

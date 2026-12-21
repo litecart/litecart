@@ -79,6 +79,12 @@
 				$this->settings['email_recipient'] = settings::get('store_email');
 			}
 
+			// A report without errors is no report
+			if (trim($buffer) === '') {
+				echo 'No errors to report';
+				return;
+			}
+
 			echo 'Sending report to '. $this->settings['email_recipient'];
 
 			$result = (new ent_email())

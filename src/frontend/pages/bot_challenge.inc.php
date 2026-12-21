@@ -129,20 +129,31 @@ body {
   100% { content: ''; }
 }
 
-.progress-track {
+progress {
   width: 240px;
   height: 4px;
-  background: rgba(100, 116, 139, 0.20);
+  border: 0 solid;
   border-radius: 999px;
-  overflow: hidden;
+  background: rgba(100, 116, 139, 0.20);
+  overflow: clip;
+  appearance: none;
 }
 
-.progress-bar {
-  height: 100%;
-  width: 0%;
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress::-webkit-progress-value {
   background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899, #84cc16, #f59e0b);
   border-radius: 999px;
-  transition: width 0.5s ease;
+  transition: inline-size 0.5s ease;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899, #84cc16, #f59e0b);
+  border-radius: 999px;
+  transition: inline-size 0.5s ease;
   animation: shimmer 2s ease-in-out infinite;
 }
 .loader.stopped .loader-ring,
@@ -200,9 +211,7 @@ body {
     <p id="status"><?= t('text_running_security_checks', 'Running security checks.') ?></p>
   </div>
 
-  <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-    <div class="progress-bar" id="progress"></div>
-  </div>
+  <progress id="progress" max="100" value="0" aria-label="<?= f::escape_attr(t('text_verifying_your_browser', 'Verifying your browser')) ?>"></progress>
 </div>
 
 <script>
@@ -222,7 +231,7 @@ body {
   }
 
   function setProgress(value, text) {
-    document.getElementById('progress').style.width = value + '%';
+    document.getElementById('progress').value = value;
     document.getElementById('status').innerHTML = text;
   }
 

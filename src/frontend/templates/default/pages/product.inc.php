@@ -192,7 +192,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 							<?php if ($stock_options) { ?>
 							<div class="form-group">
-								<div class="form-label" id="stock-option-label"><?= t('text_select_desired_option', 'Select desired option') ?></div>
+								<div class="form-label" id="stock-option-label"><?= t('title_select_option', 'Select Option') ?></div>
 								<?= form_select_product_stock_option('stock_option_id', $product_id, true) ?>
 							</div>
 							<?php } ?>
@@ -453,8 +453,8 @@ form[name="buy_now_form"] .dropdown-menu .image {
 		});
 
 		$form.find('#price .regular-price').text(regular_price.toMoney());
-		$form.find('#price .final-price').text(final_price.toMoney());
-		if (!$form.find('#price .final-price').length) { // If there is no separate regular and final price (e.g. when there is only one price), then update the displayed price with the adjusted final price.
+		$form.find('#price .sale-price').text(final_price.toMoney());
+		if (!$form.find('#price .sale-price').length) { // If there is no separate regular and final price (e.g. when there is only one price), then update the displayed price with the adjusted final price.
 			$form.find('#price .regular-price').text(final_price.toMoney());
 		}
 		$form.find('#price .tax').text(tax.toMoney());

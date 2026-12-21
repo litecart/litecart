@@ -3,7 +3,7 @@
 	flex-direction: column;
 	gap: 6px;
 
-	&.detailed-list-item {
+	&-item {
 		display: flex;
 		align-items: center;
 		gap: .8em;
@@ -19,7 +19,7 @@
 			border-color: var(--account-link-border-color--hover);
 			box-shadow: var(--account-link-shadow--hover);
 
-			.detailed-detailed-list-chevron {
+			.detailed-list-chevron {
 				color: var(--account-link-chevron-color--hover);
 				transform: translateX(2px);
 			}
@@ -38,7 +38,7 @@
 				color: var(--account-link-text-color--active);
 			}
 
-			.detailed-detailed-list-chevron {
+			.detailed-list-chevron {
 				color: var(--account-link-chevron-color--active);
 			}
 		}

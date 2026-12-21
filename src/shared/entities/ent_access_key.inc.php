@@ -67,6 +67,7 @@
 					'key_prefix' => $this->data['key_prefix'],
 					'permissions' => f::format_json($this->data['permissions'] ?: []),
 					'status' => (int)$this->data['status'],
+					'expires_at' => $this->data['expires_at'] ?? null,
 					'created_at' => date('Y-m-d H:i:s'),
 				]);
 
@@ -80,7 +81,8 @@
 						key_hash = '". database::input($this->data['key_hash']) ."',
 						key_prefix = '". database::input($this->data['key_prefix']) ."',
 						permissions = '". database::input(f::format_json($this->data['permissions'] ?: [])) ."',
-						status = ". (int)$this->data['status'] ."
+						status = ". (int)$this->data['status'] .",
+						expires_at = ". (!empty($this->data['expires_at']) ? "'". database::input($this->data['expires_at'])."'" : 'null') ."
 					where id = ". (int)$this->data['id'] ."
 					limit 1;"
 				);

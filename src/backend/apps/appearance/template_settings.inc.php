@@ -16,7 +16,8 @@
 	}
 
 	// Insert template settings
-	$saved_settings = json_decode(settings::get('template_settings'), true);
+	// The setting is empty on a fresh installation, which decodes into null
+	$saved_settings = json_decode((string)settings::get('template_settings'), true) ?: [];
 
 	foreach ($settings as $key => $setting) {
 
@@ -25,7 +26,7 @@
 			case (substr($setting['function'], 0, 8) == 'regional'):
 
 				foreach (array_keys(language::$languages) as $language_code) {
-					if (array_key_exists($setting['key'], $saved_settings) && array_key_exists($language_code, $saved_settings[$setting['key']])) {
+					if (isset($saved_settings[$setting['key']][$language_code])) {
 						$settings[$key]['value'][$language_code] = $saved_settings[$setting['key']][$language_code];
 					} else {
 						$settings[$key]['value'][$language_code] = $saved_settings[$setting['key']]['en'] ?? $setting['default_value'];
@@ -36,7 +37,7 @@
 
 			default:
 
-				if (array_key_exists($setting['key'], $saved_settings)) {
+				if (isset($saved_settings[$setting['key']])) {
 					$settings[$key]['value'] = $saved_settings[$setting['key']];
 				} else {
 					$settings[$key]['value'] = $setting['default_value'];

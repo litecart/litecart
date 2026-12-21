@@ -19,7 +19,7 @@
 				union all
 				select cd.root_id, c2.id
 				from category_descendants cd
-				left join ". DB_PREFIX ."categories c2 on c2.parent_id = cd.descendant_id
+				join ". DB_PREFIX ."categories c2 on c2.parent_id = cd.descendant_id
 			)
 
 			select c.id, c.parent_id, c.image, c.priority, c.updated_at, ctv.num_products, c2.num_subcategories,
@@ -57,6 +57,12 @@
 			$filter['categories'] = array_filter($filter['categories']);
 		}
 
+		$sql_language_column = function($column, $language_code=null, $default_language_code=null) {
+			if (!$language_code) $language_code = database::input(language::$selected['code']);
+			if (!$default_language_code) $default_language_code = database::input(settings::get('default_language_code'));
+			return "ifnull(nullif(json_value($column, '$.". database::input($language_code) ."'), ''), json_value($column, '$.". database::input($default_language_code) ."'))";
+		};
+
 		$sql_select_relevance = [];
 		$sql_where = [];
 
@@ -66,19 +72,19 @@
 			$query_fulltext = f::escape_mysql_fulltext($filter['query']);
 
 			$sql_select_relevance[] = (
-				"if(json_value(c.name, '$.". database::input(language::$selected['code']) ."') like '%". database::input($query_fulltext) ."%', 10, 0)"
+				"if(". $sql_language_column('c.name') ." like '%". database::input($query_fulltext) ."%', 10, 0)"
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(c.short_description, '$.". database::input(language::$selected['code']) ."') like '%". database::input($query_fulltext) ."%', 5, 0)"
+				"if(". $sql_language_column('c.short_description') ." like '%". database::input($query_fulltext) ."%', 5, 0)"
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(c.description, '$.". database::input(language::$selected['code']) ."') like '%". database::input($query_fulltext) ."%', 5, 0)"
+				"if(". $sql_language_column('c.description') ." like '%". database::input($query_fulltext) ."%', 5, 0)"
 			);
 
 			$sql_select_relevance[] = (
-				"if(json_value(c.synonyms, '$.". database::input(language::$selected['code']) ."') like '%". database::input($query_fulltext) ."%', 10, 0)"
+				"if(". $sql_language_column('c.synonyms') ." like '%". database::input($query_fulltext) ."%', 10, 0)"
 			);
 		}
 
@@ -294,7 +300,7 @@
 		}
 
 		if (!empty($filter['brands'])) {
-			$sql_inner_where['brands'] = $sql_language_column('p.brand_id') ." in ('". implode("', '", database::input($filter['brands'])) ."')";
+			$sql_inner_where['brands'] = "p.brand_id in ('". implode("', '", database::input($filter['brands'])) ."')";
 		}
 
 		if (!empty($filter['tags'])) {
@@ -342,7 +348,7 @@
 					pso.id as stock_option_id,
 					count(pso.id) as num_stock_options,
 					sum(si.quantity) as total_quantity,
-					sum(si.quantity - oi.quantity_reserved) as quantity_available
+					sum(si.quantity - coalesce(oi.quantity_reserved, 0)) as quantity_available
 				from ". DB_PREFIX ."products_stock_options pso
 
 				left join ". DB_PREFIX ."stock_items si on (si.id = pso.stock_item_id)
@@ -809,7 +815,7 @@
 					pso.id as stock_option_id,
 					count(pso.id) as num_stock_options,
 					sum(si.quantity) as total_quantity,
-					sum(si.quantity - oi.quantity_reserved) as quantity_available
+					sum(si.quantity - coalesce(oi.quantity_reserved, 0)) as quantity_available
 				from ". DB_PREFIX ."products_stock_options pso
 
 				left join ". DB_PREFIX ."stock_items si on (si.id = pso.stock_item_id)

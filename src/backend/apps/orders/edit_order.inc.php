@@ -1783,7 +1783,8 @@
 	$('#order-items').on('click', '.edit', function() {
 
 		let $row = $(this).closest('tr'),
-			type = $(':input[name$="[type]"]', $row).val();
+			type = $(':input[name$="[type]"]', $row).val(),
+			$modal = $('#modal-edit-line');
 
 		switch (type) {
 
@@ -1805,7 +1806,7 @@
 			// Insert values into modal
 		$.each($(':input', $modal), function(i, $element) {
 
-			let field = $element.attr('name');
+			let field = $($element).attr('name');
 			let value = $(':input[name$="['+field+']"]', $row).val();
 
 			if ($(':input[name="'+field+'"]', $modal).attr('type') == 'number') {
@@ -1816,6 +1817,7 @@
 		});
 
 		$.litebox($modal);
+		$('.litebox.active').data('row', $row);
 	});
 
 	// Callback handler for product picker modal
@@ -1953,7 +1955,7 @@
 		}
 
 		$.each($(':input', $modal), function(i, $element) {
-			let field = $element.attr('name');
+			let field = $($element).attr('name');
 			let value = $(':input[name="'+field+'"]', $modal).val();
 			$(':input[name$="['+field+']"]', $row).val(value).trigger('keyup');
 			$('.'+field, $row).text(value);
@@ -1976,15 +1978,15 @@
 
 		$('#order-items tbody tr').each(function() {
 
-			let final_price = parseFloat(this).find($(':input[name$="[price]"]').val(this).find() || 0) - parseFloat($(':input[name$="[discount]"]').val() || 0),
-				sum = final_price * parseFloat(this).find($(':input[name$="[quantity]"]').val() || 0),
-				sum_tax = sum * (this).find(parseFloat($(':input[name$="[tax_rate]"]').val() || 0) / 100);
+			let final_price = parseFloat($(':input[name$="[price]"]', this).val() || 0) - parseFloat($(':input[name$="[discount]"]', this).val() || 0),
+				sum = final_price * parseFloat($(':input[name$="[quantity]"]', this).val() || 0),
+				sum_tax = sum * (parseFloat($(':input[name$="[tax_rate]"]', this).val() || 0) / 100);
 
 				$(this).find('.sum').text(sum.toMoney());
 				$(this).find('.sum_tax').text(sum_tax.toMoney());
 
 			subtotal += sum;
-			discount += parseFloat(this).find($(':input[name$="[quantity]"]').val(this).find() || 0) * parseFloat($(':input[name$="[discount]"]').val() || 0);
+			discount += parseFloat($(':input[name$="[quantity]"]', this).val() || 0) * parseFloat($(':input[name$="[discount]"]', this).val() || 0);
 			tax += sum_tax;
 		});
 

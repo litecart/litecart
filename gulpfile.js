@@ -186,6 +186,15 @@ gulp.task('scss-frontend', function() {
 	return Promise.all([variables, appStyles, pageStyles]);
 });
 
+// Installer styles: scss/install.scss → css/install.css
+gulp.task('scss-install', function() {
+	return gulp.src('src/install/template/scss/[i]nstall.scss') // Glob dynamics to prevent error "File not found with singular glob"
+		.pipe(sass(sassOptions).on('error', sass.logError))
+		.pipe(header(banner, { pkg: packageData }))
+		.pipe(tabify())
+		.pipe(gulp.dest('src/install/template/css/', { overwrite: true }));
+});
+
 gulp.task('js-frontend', function() {
 	return gulp.src('src/frontend/templates/default/js/app/*.js')
 		.pipe(concat('app.js', {'newLine': '\r\n\r\n'}))
@@ -268,6 +277,7 @@ gulp.task('watch', function() {
 	gulp.watch('src/backend/template/js/app/*.js', gulp.series('js-backend'))
 	gulp.watch('src/frontend/templates/default/scss/**/*.scss', gulp.series('scss-frontend'))
 	gulp.watch('src/frontend/templates/default/js/app/*.js', gulp.series('js-frontend'))
+	gulp.watch('src/install/template/scss/**/*.scss', gulp.series('scss-install'))
 });
 
 // Task aliases
@@ -280,6 +290,7 @@ const buildTasks = [
 	'scss-backend',
 	'scss-frontend',
 	'scss-trumbowyg',
+	'scss-install',
 ];
 
 gulp.task('build', gulp.series(...buildTasks));

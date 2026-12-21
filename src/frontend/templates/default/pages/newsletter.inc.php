@@ -88,10 +88,12 @@
 							<?= f::form_input_email('email', true, ['required' => true, 'autocomplete' => 'email']) ?>
 						</label>
 
+						<?php if (settings::get('captcha')) { ?>
 						<label class="form-group">
 							<div class="form-label"><?= t('title_captcha', 'CAPTCHA') ?></div>
 							<?= f::form_captcha('newsletter_unsubscribe') ?>
 						</label>
+						<?php } ?>
 
 						<?= f::form_button('unsubscribe', t('title_unsubscribe', 'Unsubscribe')) ?>
 

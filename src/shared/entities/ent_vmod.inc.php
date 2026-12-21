@@ -56,8 +56,10 @@
 			$dom = new \DOMDocument('1.0', 'UTF-8');
 			$dom->preserveWhiteSpace = false;
 
-			if (!$dom->loadXml($xml)) {
-				throw new Exception(libxml_get_errors());
+			libxml_clear_errors();
+
+			if (!@$dom->loadXml($xml)) {
+				throw new \Exception(libxml_get_last_error()->message);
 			}
 
 			$this->data['id'] = preg_replace('#\.(xml|disabled)?$#', '', basename($file));
@@ -117,6 +119,7 @@
 
 				$this->data['files'][$f] = [
 					'name' => $file_node->getAttribute('name'),
+					'disabled' => $file_node->hasAttribute('disabled'),
 					'operations' => [],
 				];
 
@@ -129,6 +132,7 @@
 						'find' => [],
 						'insert' => [],
 						'onerror' => $operation_node->getAttribute('onerror'),
+						'disabled' => $operation_node->hasAttribute('disabled'),
 					];
 
 					if ($find_node = $operation_node->getElementsByTagName('find')->item(0)) {
@@ -193,10 +197,10 @@
 
 			$vmod_node = $dom->createElement('vmod');
 
-			$vmod_node->appendChild( $dom->createElement('name', $this->data['name']) );
-			$vmod_node->appendChild( $dom->createElement('version', $this->data['version']) );
-			$vmod_node->appendChild( $dom->createElement('description', $this->data['description']) );
-			$vmod_node->appendChild( $dom->createElement('author', $this->data['author']) );
+			$vmod_node->appendChild( $dom->createElement('name', (string)$this->data['name']) );
+			$vmod_node->appendChild( $dom->createElement('version', (string)$this->data['version']) );
+			$vmod_node->appendChild( $dom->createElement('description', (string)$this->data['description']) );
+			$vmod_node->appendChild( $dom->createElement('author', (string)$this->data['author']) );
 
 			// Settings
 			foreach ($this->data['settings'] as $setting) {
@@ -259,6 +263,12 @@
 				$attribute->value = $file['name'];
 				$file_node->appendChild($attribute);
 
+				// Disabled
+				if (!empty($file['disabled'])) {
+					$attribute = $dom->createAttribute('disabled');
+					$file_node->setAttributeNode($attribute);
+				}
+
 				foreach ($file['operations'] as $operation) {
 					$operation_node = $dom->createElement('operation');
 
@@ -268,6 +278,12 @@
 							$attribute->value = $operation[$attribute_name];
 							$operation_node->appendChild($attribute);
 						}
+					}
+
+					// Disabled
+					if (!empty($operation['disabled'])) {
+						$attribute = $dom->createAttribute('disabled');
+						$operation_node->setAttributeNode($attribute);
 					}
 
 					// Find
@@ -325,7 +341,7 @@
 				rename($this->previous['file'], $this->data['file']);
 			}
 
-			file_put_contents('storage://vmods/' . $this->data['file'], $xml);
+			file_put_contents($this->data['file'], $xml);
 
 			$this->previous = $this->data;
 

@@ -12,12 +12,12 @@ INSERT INTO `lc_geo_zones` (`code`, `name`, `description`, `updated_at`, `create
 SET @VAT_ZONE_ID = LAST_INSERT_ID();
 -- -----
 INSERT INTO `lc_zones_to_geo_zones` (`geo_zone_id`, `country_code`, `zone_code`, `created_at`) VALUES
-(@VAT_ZONE_ID, 'MY', '', CURRENT_TIMESTAMP);
+(@VAT_ZONE_ID, 'MY',NULL, CURRENT_TIMESTAMP);
 -- -----
 INSERT INTO `lc_tax_classes` (`code`, `name`, `description`, `updated_at`, `created_at`) VALUES
 ('MY_SST', 'Malaysia SST', 'Sales and Service Tax', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
 SET @TAX_CLASS_ID = LAST_INSERT_ID();
 -- -----
-INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `type`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
-(@TAX_CLASS_ID, @VAT_ZONE_ID, 'percent', 'Malaysia SST (Sales)', '10%', '10.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_tax_rates` (`tax_class_id`, `geo_zone_id`, `name`, `description`, `rate`, `updated_at`, `created_at`) VALUES
+(@TAX_CLASS_ID, @VAT_ZONE_ID, 'Malaysia SST (Sales)', '10%', '10.00000', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

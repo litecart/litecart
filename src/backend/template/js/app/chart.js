@@ -190,7 +190,7 @@
 
 			const {padding, labels} = this.options;
 
-			this.el.innerHTML = '';
+			this.el.replaceChildren();
 
 			// Legend sits above the canvas and takes up its own space
 			if (this.options.legend) this.buildLegend();
@@ -451,7 +451,7 @@
 			this.guide.setAttribute('y2', this.plot.y + this.plot.height);
 			this.guide.setAttribute('stroke-opacity', 1);
 
-			this.tooltip.innerHTML = '';
+			this.tooltip.replaceChildren();
 			const title = htmlNode('div', 'chart-tooltip-title', this.tooltip);
 			title.textContent = this.options.labels[index] || '';
 

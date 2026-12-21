@@ -53,6 +53,65 @@
 		}
 	}
 
+	// TOTP enroll/confirm/disable (admin-side). Mirrors the administrator enrollment flow.
+	if (!empty($customer->data['id']) && (!empty($_POST['totp_setup']) || !empty($_POST['totp_confirm']) || !empty($_POST['totp_disable']))) {
+
+		try {
+
+			if (!empty($_POST['totp_setup'])) {
+				session::$data['totp_pending_secret'] = f::totp_generate_secret();
+				reload();
+				exit;
+			}
+
+			if (!empty($_POST['totp_confirm'])) {
+
+				if (empty(session::$data['totp_pending_secret'])) {
+					throw new Exception(t('error_totp_setup_expired', 'TOTP setup session expired. Please try again.'));
+				}
+
+				if (empty($_POST['totp_code']) || !f::totp_verify_code(session::$data['totp_pending_secret'], $_POST['totp_code'])) {
+					throw new Exception(t('error_invalid_verification_code', 'Invalid verification code'));
+				}
+
+				database::query(
+					"update ". DB_PREFIX ."customers
+					set totp_secret = '". database::input(session::$data['totp_pending_secret']) ."',
+						two_factor_auth = 1
+					where id = ". (int)$customer->data['id'] ."
+					limit 1;"
+				);
+
+				unset(session::$data['totp_pending_secret']);
+				notices::add('success', t('success_totp_enabled', 'TOTP has been enabled'));
+				reload();
+				exit;
+			}
+
+			if (!empty($_POST['totp_disable'])) {
+
+				if (empty($_POST['totp_disable_password']) || !password_verify($_POST['totp_disable_password'], administrator::$data['password_hash'])) {
+					throw new Exception(t('error_wrong_password', 'Wrong password'));
+				}
+
+				database::query(
+					"update ". DB_PREFIX ."customers
+					set totp_secret = null
+					where id = ". (int)$customer->data['id'] ."
+					limit 1;"
+				);
+
+				unset(session::$data['totp_pending_secret']);
+				notices::add('success', t('success_totp_disabled', 'TOTP has been disabled'));
+				reload();
+				exit;
+			}
+
+		} catch (Exception $e) {
+			notices::add('errors', $e->getMessage());
+		}
+	}
+
 	if (isset($_POST['save'])) {
 
 		try {
@@ -242,20 +301,87 @@
 
 						<div class="col-md-6">
 							<label class="form-group">
-								<div class="form-label"><?= t('title_two_factor_authentication', 'Two-Factor Authentication') ?></div>
-								<?= f::form_toggle('two_factor_auth', 'e/d', true) ?>
-							</label>
-						</div>
-					</div>
-
-					<div class="grid">
-						<div class="col-md-6">
-							<label class="form-group">
 								<div class="form-label"><?= t('title_newsletter', 'Newsletter') ?></div>
 								<?= f::form_checkbox('newsletter', ['1', t('title_subscribed', 'Subscribed')], true) ?>
 							</label>
 						</div>
+					</div>
 
+					<?php if (!empty($customer->data['id'])) { ?>
+					<div class="grid">
+						<div class="col-md-6">
+							<label class="form-group">
+								<div class="form-label"><?= t('title_two_factor_authentication', 'Two-Factor Authentication') ?></div>
+								<?= f::form_toggle('two_factor_auth', 'e/d', true) ?>
+							</label>
+						</div>
+
+						<div class="col-md-6">
+							<div class="form-group">
+								<div class="form-label">
+									<?= t('title_totp_authenticator', 'TOTP Authenticator') ?>
+								</div>
+
+								<?php if (!empty($customer->data['totp_secret'])) { ?>
+
+									<div class="alert alert-success" style="margin-bottom: 1em;">
+										<?= t('text_totp_enabled', 'TOTP is enabled. You will be prompted for a code on each login.') ?>
+									</div>
+
+									<p class="text-muted">
+										<?= t('text_administrator_totp_disable_intro', 'Confirm with your administrator password to disable this customer\'s TOTP.') ?>
+									</p>
+
+									<div class="grid">
+										<div class="col-md-7">
+											<?= f::form_input_password('totp_disable_password', '', ['autocomplete' => 'off', 'placeholder' => t('title_password', 'Password')]) ?>
+										</div>
+										<div class="col-md-5">
+											<?= f::form_button('totp_disable', t('title_disable_totp', 'Disable TOTP'), 'submit', ['class' => 'btn btn-danger']) ?>
+										</div>
+									</div>
+
+								<?php } elseif (!empty(session::$data['totp_pending_secret'])) { ?>
+
+									<?php
+										$totp_account = $customer->data['email'] ?: $customer->data['code'];
+										$totp_uri = f::totp_build_uri(session::$data['totp_pending_secret'], $totp_account, settings::get('store_name'));
+										$totp_svg = '';
+										try {
+											$totp_svg = (new type_qr($totp_uri))->render(200);
+										} catch (Throwable $totp_qr_error) {
+											notices::add('errors', t('error_totp_qr_unavailable', 'The enrolment QR code could not be generated. Use the manual setup key instead.'));
+										}
+									?>
+
+									<?php if ($totp_svg) { ?>
+									<div style="text-align: center; margin-bottom: 1em;">
+										<?= $totp_svg ?>
+									</div>
+									<?php } ?>
+
+									<div class="form-group">
+										<div class="form-label"><?= t('title_manual_setup_key', 'Manual Setup Key') ?></div>
+										<code style="word-break: break-all; user-select: all;"><?= f::escape_html(session::$data['totp_pending_secret']) ?></code>
+									</div>
+
+									<div class="grid">
+										<div class="col-md-7">
+											<?= f::form_input_text('totp_code', '', ['placeholder' => t('title_verification_code', 'Verification Code').' ('. t('label_otp_method_totp', 'TOTP').')', 'autocomplete' => 'one-time-code', 'inputmode' => 'numeric', 'maxlength' => '6', 'pattern' => '\d{6}']) ?>
+										</div>
+										<div class="col-md-5">
+											<?= f::form_button('totp_confirm', t('title_confirm', 'Confirm'), 'submit', ['class' => 'btn btn-success']) ?>
+										</div>
+									</div>
+								<?php } else { ?>
+									<?= f::form_button('totp_setup', t('title_enable_totp', 'Enable TOTP'), 'submit', ['class' => 'btn btn-default']) ?>
+								<?php } ?>
+							</div>
+						</div>
+					</div>
+					<?php } ?>
+
+					<div class="grid">
 						<div class="col-md-6">
 							<label class="form-group">
 								<div class="form-label"><?= t('title_language', 'Language') ?></div>

@@ -15,7 +15,7 @@
 	if (!$brands = cache::get($brands_cache_token)) {
 
 		$brands = database::query(
-			"select b.id, b.image, json_value(b.name, '$.". database::input(language::$selected['code']) ."') as name,
+			"select b.id, b.image, b.name,
 				json_value(b.short_description, '$.". database::input(language::$selected['code']) ."') as short_description,
 				json_value(b.link, '$.". database::input(language::$selected['code']) ."') as link
 			from ". DB_PREFIX ."brands b
