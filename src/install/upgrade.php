@@ -177,11 +177,11 @@
 		$monitor_title = 'Console';
 
 		?>
-		<h1>Upgrade LiteCart <?php echo htmlspecialchars(PLATFORM_VERSION); ?></h1>
+		<h1>Upgrade LiteCart <?= htmlspecialchars(PLATFORM_VERSION) ?></h1>
 
 		<div class="grid">
 
-			<div class="col-md-7">
+			<div class="col-md-6">
 
 				<form name="upgrade_form" method="post" action="upgrade.php" target="upgrade_output">
 
@@ -192,7 +192,7 @@
 							<label class="form-group">
 								<div class="form-label">MySQL/MariaDB Server</div>
 								<div class="form-input">
-									<?php echo htmlspecialchars(DB_SERVER); ?>
+									<?= htmlspecialchars(DB_SERVER) ?>
 								</div>
 							</label>
 						</div>
@@ -201,7 +201,7 @@
 							<label class="form-group">
 								<div class="form-label">MySQL/MariaDB Database</div>
 								<div class="form-input">
-									<?php echo htmlspecialchars(DB_DATABASE); ?>
+									<?= htmlspecialchars(DB_DATABASE) ?>
 								</div>
 							</label>
 						</div>
@@ -212,17 +212,17 @@
 						<div class="col-md-3">
 							<label class="form-group">
 								<div class="form-label">Current Version</div>
-								<div class="form-input"><?php echo htmlspecialchars(PLATFORM_DATABASE_VERSION); ?></div>
+								<div class="form-input"><?= htmlspecialchars(PLATFORM_DATABASE_VERSION) ?></div>
 							</label>
 						</div>
 						<?php } else { ?>
 						<div class="col-md-3">
 							<label class="form-group">
-								<div class="form-label">Select the <?php echo htmlspecialchars(PLATFORM_NAME); ?> version you are upgrading from:</div>
+								<div class="form-label">Select the <?= htmlspecialchars(PLATFORM_NAME) ?> version you are upgrading from:</div>
 								<select class="form-input" name="from_version">
 									<option value="">-- Select Version --</option>
 									<?php foreach ($supported_versions as $version) { ?>
-									<option value="<?php echo htmlspecialchars($version); ?>"<?php echo (isset($_REQUEST['from_version']) && $_REQUEST['from_version'] == $version) ? ' selected' : ''; ?>><?php echo htmlspecialchars(PLATFORM_NAME .' '. $version); ?></option>
+									<option value="<?= htmlspecialchars($version) ?>"<?= (isset($_REQUEST['from_version']) && $_REQUEST['from_version'] == $version) ? ' selected' : '' ?>><?= htmlspecialchars(PLATFORM_NAME .' '. $version) ?></option>
 									<?php } ?>
 								</select>
 							</label>
@@ -232,7 +232,7 @@
 						<div class="col-md-3">
 							<label class="form-group">
 								<div class="form-label">New Version</div>
-								<div class="form-input"><?php echo htmlspecialchars(PLATFORM_VERSION); ?></div>
+								<div class="form-input"><?= htmlspecialchars(PLATFORM_VERSION) ?></div>
 							</label>
 						</div>
 					</div>
@@ -249,13 +249,13 @@
 
 					<?php require __DIR__ . '/template/partials/development_type.inc.php'; ?>
 
-					<button class="btn btn-success btn-block" type="submit" name="upgrade" value="true" onclick="if(!confirm('Warning! The procedure cannot be undone.')) return false;" style="font-size: 1.5em; padding: 0.5em;">Upgrade To <?php echo htmlspecialchars(PLATFORM_NAME); ?> <?php echo htmlspecialchars(PLATFORM_VERSION); ?></button>
+					<button class="btn btn-success btn-block" type="submit" name="upgrade" value="true" onclick="if(!confirm('Warning! The procedure cannot be undone.')) return false;" style="font-size: 1.5em; padding: 0.5em;">Upgrade To <?= htmlspecialchars(PLATFORM_NAME) ?> <?= htmlspecialchars(PLATFORM_VERSION) ?></button>
 
 				</form>
 
 			</div>
 
-			<div class="col-md-5">
+			<div class="col-md-6">
 				<?php require __DIR__ . '/template/partials/output_monitor.inc.php'; ?>
 			</div>
 

@@ -79,7 +79,7 @@
 
 <div class="grid">
 
-	<div class="col-md-7">
+	<div class="col-md-6">
 
 		<h2>System Requirements</h2>
 
@@ -87,43 +87,43 @@
 
 		<ul class="installer-requirements">
 			<li>
-				PHP <?php echo $requirements['scripting']['php']['minimumVersion']; ?>+ (recommended: <?php echo $requirements['scripting']['php']['recommendedVersion']; ?>+)
-				<?php echo (PHP_VERSION_ID >= 80000) ? '<span class="ok">'. PHP_VERSION .'</span>' : '<span class="error">'. PHP_VERSION .'</span>'; ?>
+				PHP <?= $requirements['scripting']['php']['minimumVersion'] ?>+ (recommended: <?= $requirements['scripting']['php']['recommendedVersion'] ?>+)
+				<?= (PHP_VERSION_ID >= 80000) ? '<span class="ok">'. PHP_VERSION .'</span>' : '<span class="error">'. PHP_VERSION .'</span>' ?>
 				<ul>
 					<?php if ($php_vulnerable) { ?>
 					<li>
-						<span class="warning">[Warning]</span> PHP <?php echo PHP_VERSION; ?> could be vulnerable to CVE-2026-109618 and CVE-2026-109619. Please upgrade to at minimum PHP 8.5.12, 8.4.27, 8.3.36 or 8.2.35.
+						<span class="warning">[Warning]</span> PHP <?= PHP_VERSION ?> could be vulnerable to CVE-2026-109618 and CVE-2026-109619. Please upgrade to at minimum PHP 8.5.12, 8.4.27, 8.3.36 or 8.2.35.
 					</li>
 					<?php } ?>
 					<li>
 						Extensions
 						<ul class="installer-requirements">
-							<li>apcu <?php echo extension_loaded('apcu') ? '<span class="ok">[OK]</span>' : '<span class="warning">[Missing, optional]</span>'; ?></li>
-							<li>dom <?php echo extension_loaded('dom') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>fileinfo <?php echo extension_loaded('fileinfo') ? '<span class="ok">[OK]</span>' : '<span class="warning">[Missing, optional]</span>'; ?></li>
-							<li>gd / imagick <?php echo extension_loaded('imagick') ? '<span class="ok">[OK]</span>' : (extension_loaded('gd') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'); ?></li>
-							<li>intl <?php echo extension_loaded('intl') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>json <?php echo extension_loaded('json') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>libxml <?php echo extension_loaded('libxml') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>mbstring <?php echo extension_loaded('mbstring') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>mysqli <?php echo extension_loaded('mysqli') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>mysqlnd <?php echo extension_loaded('mysqlnd') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>openssl <?php echo extension_loaded('openssl') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>simplexml <?php echo extension_loaded('simplexml') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
-							<li>zip <?php echo extension_loaded('zip') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>'; ?></li>
+							<li>apcu <?= extension_loaded('apcu') ? '<span class="ok">[OK]</span>' : '<span class="warning">[Missing, optional]</span>' ?></li>
+							<li>dom <?= extension_loaded('dom') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>fileinfo <?= extension_loaded('fileinfo') ? '<span class="ok">[OK]</span>' : '<span class="warning">[Missing, optional]</span>' ?></li>
+							<li>gd / imagick <?= extension_loaded('imagick') ? '<span class="ok">[OK]</span>' : (extension_loaded('gd') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>') ?></li>
+							<li>intl <?= extension_loaded('intl') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>json <?= extension_loaded('json') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>libxml <?= extension_loaded('libxml') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>mbstring <?= extension_loaded('mbstring') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>mysqli <?= extension_loaded('mysqli') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>mysqlnd <?= extension_loaded('mysqlnd') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>openssl <?= extension_loaded('openssl') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>simplexml <?= extension_loaded('simplexml') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
+							<li>zip <?= extension_loaded('zip') ? '<span class="ok">[OK]</span>' : '<span class="error">[Missing, required]</span>' ?></li>
 						</ul>
 					</li>
 					<li>
-						register_globals = <?php echo ini_get('register_globals') ?: 'off'; ?>
-						<?php echo in_array(strtolower(ini_get('register_globals')), ['off', 'false', '', '0']) ? '<span class="ok">[OK]</span>' : '<span class="error">[Alert! Must be disabled]</span>'; ?>
+						register_globals = <?= ini_get('register_globals') ?: 'off' ?>
+						<?= in_array(strtolower(ini_get('register_globals')), ['off', 'false', '', '0']) ? '<span class="ok">[OK]</span>' : '<span class="error">[Alert! Must be disabled]</span>' ?>
 					</li>
 					<li>
-						arg_separator.output = <?php echo htmlspecialchars(ini_get('arg_separator.output')); ?>
-						<?php echo (ini_get('arg_separator.output') == '&') ? '<span class="ok">[OK]</span>' : '<span class="error">[Not recommended]</span>'; ?>
+						arg_separator.output = <?= htmlspecialchars(ini_get('arg_separator.output')) ?>
+						<?= (ini_get('arg_separator.output') == '&') ? '<span class="ok">[OK]</span>' : '<span class="error">[Not recommended]</span>' ?>
 					</li>
 					<li>
-						memory_limit = <?php echo ini_get('memory_limit'); ?>
-						<?php echo (return_bytes(ini_get('memory_limit')) >= 64*1024*1024) ? '<span class="ok">[OK]</span>' : '<span class="warning">[&gt;64M recommended]</span>'; ?>
+						memory_limit = <?= ini_get('memory_limit') ?>
+						<?= (return_bytes(ini_get('memory_limit')) >= 64*1024*1024) ? '<span class="ok">[OK]</span>' : '<span class="warning">[&gt;64M recommended]</span>' ?>
 					</li>
 				</ul>
 			</li>
@@ -132,16 +132,16 @@
 		<h3>HTTP Server</h3>
 
 		<ul class="installer-requirements">
-			<li>Apache Version 2 / LiteSpeed
+			<li>Apache Version 2.4+ / LiteSpeed
 				<ul>
 					<li>
 						Modules
 						<ul class="installer-requirements">
-							<?php if (function_exists('apache_get_modules')) $installed_apache_modules = apache_get_modules(); ?>
-							<li>mod_deflate <?php if (!empty($installed_apache_modules)) echo in_array('mod_deflate', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>'; ?></li>
-							<li>mod_env <?php if (!empty($installed_apache_modules)) echo in_array('mod_env', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>'; ?></li>
-							<li>mod_headers <?php if (!empty($installed_apache_modules)) echo in_array('mod_headers', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>'; ?></li>
-							<li>mod_rewrite <?php if (!empty($installed_apache_modules)) echo in_array('mod_rewrite', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>'; ?></li>
+							<?php if (function_exists('apache_get_modules')) $installed_apache_modules = apache_get_modules() ?>
+							<li>mod_deflate <?php if (!empty($installed_apache_modules)) echo in_array('mod_deflate', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>' ?></li>
+							<li>mod_env <?php if (!empty($installed_apache_modules)) echo in_array('mod_env', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>' ?></li>
+							<li>mod_headers <?php if (!empty($installed_apache_modules)) echo in_array('mod_headers', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>' ?></li>
+							<li>mod_rewrite <?php if (!empty($installed_apache_modules)) echo in_array('mod_rewrite', $installed_apache_modules) ? '<span class="ok">[OK]</span>' : '<span class="warning">[Not Detected]</span>' ?></li>
 						</ul>
 					</li>
 				</ul>
@@ -153,14 +153,14 @@
 		<ul class="installer-requirements">
 			<?php foreach ($requirements['database'] as $database) { ?>
 			<li>
-				<?php echo $database['name']; ?> <?php echo $database['minimumVersion']; ?>+ (recommended: <?php echo $database['recommendedVersion']; ?>+)
+				<?= $database['name'] ?> <?= $database['minimumVersion'] ?>+ (recommended: <?= $database['recommendedVersion'] ?>+)
 			</li>
 			<?php } ?>
 		</ul>
 
 	</div>
 
-	<div class="col-md-5">
+	<div class="col-md-6">
 
 		<h2>When you are ready</h2>
 

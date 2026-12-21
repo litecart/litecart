@@ -12,9 +12,6 @@
 	// Read structure.json
 	$structure = file_get_contents($structure_file);
 
-	// Set table prefixes
-	$structure = str_replace('"table": "', '"table": "'. DB_PREFIX, $structure);
-
 	// Decode database structure
 	$structure = json_decode($structure, true);
 
@@ -326,7 +323,6 @@
 	}
 
 	### Set platform database version #############################
-
 
 	try {
 

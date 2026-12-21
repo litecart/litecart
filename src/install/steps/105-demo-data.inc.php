@@ -44,7 +44,10 @@
 							$value = $columns[$name] ?? '';
 
 							if ($value) {
-								$values[] = "'" . strtr(database::input($value, true), ['\\\\n' => '\\n']) . "'";
+								// The value is escaped for the SQL literal and nothing more.
+								// Unescaping the backslash of a JSON escape here would put a raw
+								// newline inside the JSON string, which no longer parses as JSON.
+								$values[] = "'" . database::input($value, true) . "'";
 							} else if ($column_nullable[$name]) {
 								$values[] = 'NULL';
 							} else {
@@ -62,6 +65,7 @@
 						echo '<span class="ok">✔</span>';
 					} catch (Throwable $t) {
 						echo '<span class="error">𐄂</span>';
+						echo ' <span class="error-message">'. htmlspecialchars($t->getMessage()) .'</span>';
 					}
 				}
 

@@ -32,6 +32,10 @@ header {
 	margin: 2em 0;
 }
 
+main {
+	max-width: 1024px;
+}
+
 footer {
 	font-size: .8em;
 	color: #999;
@@ -47,7 +51,6 @@ footer {
 	margin: 0 auto;
 	margin-bottom: 15px;
 	padding: 15px;
-	max-width: 1200px;
 	border: 1px solid rgba(128,128,128,0.5);
 	border-radius: 30px;
 	box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px rgba(255,255,255,0.3), inset 0 10px rgba(255,255,255,0.2), inset 0 10px 20px rgba(255,255,255,0.25), inset 0 -15px 30px rgba(0,0,0,0.3);
@@ -111,15 +114,11 @@ span.warning {
 .installer-output {
 	display: block;
 	width: 100%;
-	height: 520px;
+	height: calc(100vh - 140px);
 	border: 1px solid rgba(128,128,128,0.5);
 	border-radius: 10px;
 	background: #0b1020;
 	color-scheme: dark;
-}
-
-.installer-development {
-	display: flex;
 }
 
 .text-ellipsis {
@@ -132,13 +131,10 @@ input[name="development_type"] {
 	display: none;
 }
 
-input[name="development_type"] + div {
-	display: inline-block;
+.development-type {
 	padding: 15px;
-	margin: 7.5px;
 	border: 1px solid rgb(0 0 0 / 10%);
-	border-radius: 15px;
-	width: 250px;
+	border-radius: var(--border-radius);
 	height: 145px;
 	text-align: center;
 	cursor: pointer;
