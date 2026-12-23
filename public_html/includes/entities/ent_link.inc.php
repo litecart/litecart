@@ -13,16 +13,25 @@
     private $_components;
     private $_serialized;
 
-    public function __construct($link='') {
-
-      $this->reset();
-
-      $components = is_array($link) ? $link : parse_url($link);
-
-      foreach ($components as $component => $value) {
-        $this->$component = $value;
-      }
-    }
+  public function __construct($link = '') {
+  	$this->reset();
+  
+  	if (is_array($link)) {
+  		$allowed = ['scheme', 'host', 'port', 'user', 'pass', 'path', 'query', 'fragment'];
+  		$components = array_intersect_key($link, array_flip($allowed));
+  	}
+  	else {
+  		$components = parse_url($link);
+  
+  		if ($components === false) {
+  			throw new InvalidArgumentException("Malformed URL: " . var_export($link, true));
+  		}
+  	}
+  
+  	foreach ($components as $component => $value) {
+  		$this->$component = $value;
+  	}
+  }
 
     public function __isset($component) {
       return $this->__get($component);
