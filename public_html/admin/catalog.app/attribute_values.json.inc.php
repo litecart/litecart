@@ -2,6 +2,21 @@
 
   user::require_login();
 
+  if (!empty(user::$data['apps'])) {
+    $has_permission = false;
+    foreach (['catalog/attribute_values.json', 'catalog/edit_product'] as $required_doc) {
+      list($app, $doc) = explode('/', $required_doc, 2);
+      if (!empty(user::$data['apps'][$app]['status']) && !empty(user::$data['apps'][$app]['docs']) && in_array($doc, (array)user::$data['apps'][$app]['docs'], true)) {
+        $has_permission = true;
+        break;
+      }
+    }
+    if (!$has_permission) {
+      http_response_code(403);
+      die('Access Denied');
+    }
+  }
+
   ob_clean();
 
   header('Content-type: application/json; charset='. language::$selected['charset']);

@@ -2,6 +2,21 @@
 
   user::require_login();
 
+  if (!empty(user::$data['apps'])) {
+    $has_permission = false;
+    foreach (['catalog/product_picker', 'catalog/edit_campaign'] as $required_doc) {
+      list($app, $doc) = explode('/', $required_doc, 2);
+      if (!empty(user::$data['apps'][$app]['status']) && !empty(user::$data['apps'][$app]['docs']) && in_array($doc, (array)user::$data['apps'][$app]['docs'], true)) {
+        $has_permission = true;
+        break;
+      }
+    }
+    if (!$has_permission) {
+      http_response_code(403);
+      die('Access Denied');
+    }
+  }
+
   document::$layout = 'ajax';
 ?>
 <style>

@@ -97,7 +97,7 @@
 // App content
   } else {
 
-  // Allow helper endpoints implicitly as long as the user has the app enabled
+  // Helper endpoints perform their own document permission checks
     $is_helper = preg_match('#\.(json|csv)$|_picker$#', isset($_GET['doc']) ? $_GET['doc'] : '');
 
     if (empty(user::$data['apps'])
