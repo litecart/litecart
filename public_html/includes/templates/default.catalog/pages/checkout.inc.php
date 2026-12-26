@@ -367,6 +367,15 @@
     queueUpdateTask('summary', null, true);
   });
 
+// Shipping Form: Post Fields
+
+  $('#box-checkout .shipping.wrapper').on('change', '#box-checkout-shipping .option.active .fields :input', function(){
+    var data = $('#box-checkout-shipping .option.active :input').serialize();
+    queueUpdateTask('shipping', data, false);
+    queueUpdateTask('payment', true, true);
+    queueUpdateTask('summary', null, true);
+  });
+
 // Payment Form: Process Data
 
   $('#box-checkout .payment.wrapper').on('click', '.option:not(.active):not(.disabled)', function(){
