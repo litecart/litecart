@@ -18,7 +18,7 @@
 		flex: 1 1 auto;
 		overflow-y: auto;
 		min-height: 0;
-		padding: 1em .5em;
+		padding: 1em 0;
 		--scrollbar-thumb-background: #ddd;
 		--scrollbar-track-background: transparent;
 		::-moz-scrollbar-button,
@@ -304,7 +304,8 @@
 		}
 
 		.app-icon {
-			background: none;
+			background: var(--app-icon-background);
+			color: var(--app-color);
 		}
 
 		> a > .name {

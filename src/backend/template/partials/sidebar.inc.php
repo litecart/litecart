@@ -12,7 +12,7 @@
 			<ul class="groups">
 				<li class="group">
 					<ul class="apps">
-						<li class="app<?= !defined('__APP__') ? ' active' : '' ?>" style="--app-color: #ccc;">
+						<li class="app<?= !defined('__APP__') ? ' active' : '' ?>" style="--app-color: #64748B;">
 							<a href="<?= document::href_ilink('b:') ?>" title="<?= f::escape_attr(t('title_dashboard', 'Dashboard')) ?>">
 								<span class="app-icon"><?= f::draw_fonticon('icon-grid-view-o') ?></span>
 								<span class="name"><?= t('title_dashboard', 'Dashboard') ?></span>

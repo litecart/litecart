@@ -45,6 +45,7 @@
 	--sidebar-group-background: var(--site-background);
 	--sidebar-border: var(--default-border-color);
 	--sidebar-text-color: #444;
+	--sidebar-bullet-color: #ccc;
 	--sidebar-width: 16rem;
 	--sidebar-app-border-size: 1px;
 	--sidebar-app-border-color: transparent;
@@ -128,9 +129,9 @@
 	--button-shadow--active: 0 1px 0px 0 rgb(37 44 97 / 15%), 0 0px 2px 0 rgb(93 100 148 / 20%);
 	--button-shadow--active: inset 0px 1px 0 0 rgb(0 0 0 / 5%);
 	/* Primary Button */
-	--button-primary-background: #3ba5c6;
-	--button-primary-background--active: #2f8fae;
-	--button-primary-background--hover: #2f8fae;
+	--button-primary-background: #4F46E5;
+	--button-primary-background--active: #3730A3;
+	--button-primary-background--hover: #4338CA;
 	--button-primary-text-color: #fff;
 	--button-primary-border-color: rgb(0 0 0 / 10%);
 	--button-primary-border-color--active: rgb(0 0 0 / 10%);
@@ -171,7 +172,7 @@
 	--card-background: #fff;
 	--card-text-color: #444;
 	--card-title-text-size: 1.35em;
-	--card-title-text-weight: 700;
+	--card-title-text-weight: 600;
 	--card-border-color: #e3e3e4;
 	--card-border-width: 1px;
 	--card-shadow: 0 1px 3px rgb(0 0 0 / 8%);
@@ -219,7 +220,7 @@
 	--panel-background: #fff;
 	--panel-text-color: #444;
 	--panel-title-text-size: 1em;
-	--panel-title-text-weight: 700;
+	--panel-title-text-weight: 600;
 	--panel-border-color: #e0e0e0;
 	--panel-border-width: 1px;
 	--panel-shadow: 0 0 0 0 #0000, 0 0 0 0 #0000, 0 5px 8px -3px rgb(0 0 0 / 10%), 0 2px 3px -2px rgb(0 0 0 / 10%);

@@ -97,7 +97,7 @@ gulp.task('js-framework', function() {
 });
 
 gulp.task('scss-backend', function() {
-	const variables = gulp.src('src/backend/template/scss/[v]aribles.scss') // Glob dynamics to prevent error "File not found with singular glob"
+	const variables = gulp.src('src/backend/template/scss/[v]ariables.scss') // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify())
