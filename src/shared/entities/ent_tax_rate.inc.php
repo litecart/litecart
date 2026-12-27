@@ -21,7 +21,7 @@
 				$this->data[$field['Field']] = database::create_variable($field);
 			}
 
-			$this->data['addrress_type'] = 'shipping';
+			$this->data['address_type'] = 'shipping';
 
 			$this->previous = $this->data;
 		}

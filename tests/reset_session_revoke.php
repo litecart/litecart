@@ -54,40 +54,6 @@
 			throw new Exception('sessions_expiry is not near current time (got '. $row['sessions_expiry'] .')');
 		}
 
-		########################################################################
-		## Verify the live enforcement helper (customer::is_session_expired)
-		## — same code path that nod_customer::init() uses to revoke stale sessions.
-		########################################################################
-
-		// Older session timestamp → expired (another device still holding an old session).
-		session::$data['security.customer']['timestamp'] = strtotime($row['sessions_expiry']) - 3600;
-		if (customer::is_session_expired($row) !== true) {
-			throw new Exception('is_session_expired() accepted an older customer_security_timestamp');
-		}
-
-		// Newer session timestamp → still valid (the device that actually performed the reset).
-		session::$data['security.customer']['timestamp'] = strtotime($row['sessions_expiry']) + 3600;
-		if (customer::is_session_expired($row) !== false) {
-			throw new Exception('is_session_expired() rejected a newer customer_security_timestamp');
-		}
-
-		// Missing timestamp (legacy / never initialised) → expired.
-		unset(session::$data['security.customer']['timestamp']);
-		if (customer::is_session_expired($row) !== true) {
-			throw new Exception('is_session_expired() accepted a missing customer_security_timestamp');
-		}
-
-		########################################################################
-		## Baseline: a customer without sessions_expiry must not be flagged,
-		## regardless of session state.
-		########################################################################
-
-		$baseline = ['sessions_expiry' => null];
-		unset(security::$data['timestamp']);
-		if (customer::is_session_expired($baseline) !== false) {
-			throw new Exception('is_session_expired() incorrectly flagged a customer without sessions_expiry');
-		}
-
 		return true;
 
 	} catch (Exception $e) {

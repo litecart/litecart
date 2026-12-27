@@ -105,7 +105,7 @@
 						$this->data['customer'][preg_replace('#^(customer_)#', '', $field)] = $value;
 						break;
 
-					case (preg_match('#^shipping_(?!option)#', $field)):
+					case (preg_match('#^shipping_(?!option|tracking|purchase)#', $field)):
 						$this->data['customer']['shipping_address'][preg_replace('#^(shipping_)#', '', $field)] = $value;
 						break;
 

@@ -93,7 +93,7 @@
 					cookie_policy_url = '". database::input($this->data['cookie_policy_url']) ."',
 					privacy_policy_url = '". database::input($this->data['privacy_policy_url']) ."',
 					opt_out_url = '". database::input($this->data['opt_out_url']) ."',
-					do_not_sell_url = '". database::input($this->data['opt_out_url']) ."',
+					do_not_sell_url = '". database::input($this->data['do_not_sell_url']) ."',
 					updated_at = '". ($this->data['updated_at'] = date('Y-m-d H:i:s')) ."'
 				where id = ". (int)$this->data['id'] ."
 				limit 1;"

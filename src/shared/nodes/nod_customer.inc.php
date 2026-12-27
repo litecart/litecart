@@ -134,6 +134,10 @@
 
 			event::register('before_capture', [__CLASS__, 'before_capture']);
 			event::register('after_capture', [__CLASS__, 'after_capture']);
+
+			// The security node validates the CSRF token, so it must be initialized
+			// before any POST request is handled
+			class_exists('security', true);
 		}
 
 		public static function before_capture(): void {
@@ -172,15 +176,15 @@
 
 		public static function after_capture(): void {
 
-			// Load regional settings screen
+			// Load session settings screen
 			if (!empty(route::$selected['endpoint']) && route::$selected['endpoint'] == 'frontend') {
-				if (settings::get('regional_settings_screen')) {
-					if (empty(session::$data['skip_regional_settings_screen'])) {
+				if (settings::get('session_settings_screen')) {
+					if (empty(session::$data['skip_session_settings_screen'])) {
 
 						if (!customer::check_login()) {
-							f::draw_lightbox(document::ilink('regional_settings'));
+							f::draw_lightbox(document::ilink('session_settings'));
 						}
-						session::$data['skip_regional_settings_screen'] = true;
+						session::$data['skip_session_settings_screen'] = true;
 					}
 				}
 			}

@@ -2,9 +2,12 @@
 
 	return [
 		'f:page' => [
-			'pattern' => '#^pages/(\d+)(?:/.*)?$#',
-			'controller' => 'app://frontend/pages/page.inc.php',
-			'params' => 'page_id=$1',
+			'resolve' => [
+				'#^pages/(\d+)(?:/.*)?$#' => [
+					'controller' => 'app://frontend/pages/page.inc.php',
+					'params' => 'page_id=$1',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,

@@ -140,7 +140,7 @@
 				// Perform Action from Order Module
 				default:
 
-					list($module_id, $action_id) = explode(':', $_POST['action']);
+					[$module_id, $action_id] = explode(':', $_POST['action']);
 
 					$mod_order = new mod_order();
 					$actions = $mod_order->actions();

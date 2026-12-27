@@ -120,13 +120,26 @@
 			<?php } ?>
 			<?php } ?>
 
-			<?php if (!empty($regional_settings)) { ?>
-			<li class="regional-settings">
-				<a class="navbar-item" href="<?= f::escape_attr($regional_settings['link']) ?>">
-				<?= f::draw_fonticon('icon-world hidden-xs hidden-sm hidden-md hidden-lg', 'aria-hidden="true"') ?> <?= $regional_settings['title'] ?>
+			<?php if (!empty($session_settings)) { ?>
+			<li class="session-settings">
+				<a class="navbar-item" href="<?= f::escape_attr($session_settings['link']) ?>">
+				<?= f::draw_fonticon('icon-world hidden-xs hidden-sm hidden-md hidden-lg', 'aria-hidden="true"') ?> <?= $session_settings['title'] ?>
 				</a>
 			</li>
 			<?php } ?>
+
+			<li class="theme-toggle">
+				<button type="button" class="navbar-item theme-toggle-button" name="theme_toggle">
+					<span class="theme-toggle-light">
+						<?= f::draw_fonticon('icon-moon', 'aria-hidden="true"') ?>
+						<span class="visually-hidden"><?= t('title_switch_to_dark_theme', 'Switch to dark theme') ?></span>
+					</span>
+					<span class="theme-toggle-dark">
+						<?= f::draw_fonticon('icon-sun', 'aria-hidden="true"') ?>
+						<span class="visually-hidden"><?= t('title_switch_to_light_theme', 'Switch to light theme') ?></span>
+					</span>
+				</button>
+			</li>
 
 			<li class="favorites<?php if (!empty($favorites['items'])) echo ' filled'; ?> dropdown dropdown-end">
 				<a class="navbar-item" href="<?= document::href_ilink('favorites') ?>" aria-label="<?= f::escape_attr(t('title_favorites', 'Favorites')) ?>">

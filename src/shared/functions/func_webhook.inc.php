@@ -17,6 +17,8 @@
 				$payload = f::format_json($data);
 
 				$client = new http_client();
+				$client->set_timeout(5);
+
 				$client->call('POST', $webhook['url'], $payload, $headers);
 
 				$delivered = in_array((int)($client->last_response['status_code'] ?? 0), [200, 201, 202, 204, 304]);

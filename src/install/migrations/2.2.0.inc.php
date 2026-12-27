@@ -325,7 +325,7 @@
 	)->fetch(function($product) {
 
 		foreach (explode(',', $product['product_groups']) as $product_group) {
-			list($group_id, $value_id) = explode('-', $product_group);
+			[$group_id, $value_id] = explode('-', $product_group);
 
 			database::insert('products_attributes', [
 				'product_id' => (int)$product['id'],

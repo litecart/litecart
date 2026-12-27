@@ -170,16 +170,14 @@
 
 	$variables = $parse_variables(file_get_contents($stylesheet));
 
-	// The colour variables of the stylesheet, grouped by the selector they are declared in
+	// The variables of the stylesheet, grouped by the selector they are declared in
 	$fields = [];
 	foreach ($variables as $variable) {
-
-		if (!preg_match('~^(#[0-9a-f]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\)|transparent)$~i', $variable['value'])) continue;
 
 		$context = implode("\n", $variable['context']);
 
 		$fields[$context]['context'] = $variable['context'];
-		$fields[$context]['variables'][] = $variable;
+		$fields[$context]['variables'][$variable['name']] = $variable;
 	}
 
 	if (!$fields) {
@@ -195,6 +193,7 @@
 	// The light theme is the root selector, the dark theme is a selector with a dark mode
 	$light_context = null;
 	$dark_context = null;
+	$media_fields = [];
 	$other_fields = [];
 
 	foreach ($fields as $context => $field) {
@@ -206,12 +205,25 @@
 			continue;
 		}
 
-		if ($is_dark($selector) && $dark_context === null) {
-			$dark_context = $context;
+		// The dark theme is merged into the light theme, additional dark selectors are the same theme
+		if ($is_dark($selector)) {
+			$dark_context ??= $context;
+			continue;
+		}
+
+		// A media query variant of the root selector holds responsive values of the general variables
+		if (end($field['context']) === ':root') {
+			$media_fields[$context] = $field;
 			continue;
 		}
 
 		$other_fields[$context] = $field;
+	}
+
+	// Without a dark theme the responsive variants keep tables of their own
+	if ($dark_context === null) {
+		$other_fields += $media_fields;
+		$media_fields = [];
 	}
 
 	// The dark variables by name
@@ -424,11 +436,34 @@
 			];
 		}
 
+		// Responsive overrides of the :root variables
+		foreach ($media_fields as $context => $field) {
+
+			foreach ($field['variables'] as $variable) {
+
+				$name = $variable['name'];
+				$value = $stored[$context][$name] ?? $variable['value'];
+
+				$cells = [$value_cell($context_key($context), $name, $value)];
+
+				if ($dark_context !== null) {
+					$cells[] = '';
+				}
+
+				$rows[] = [
+					'name' => $name,
+					'group' => $field['context'][0] ?? '',
+					'search' => $name .' '. $value,
+					'cells' => $cells,
+				];
+			}
+		}
+
 		$tables[] = [
 			'title' => $dark_context !== null ? t('title_themes', 'Themes') : t('title_light_theme', 'Light theme'),
 			'headers' => $dark_context !== null
 				? [t('title_variable', 'Variable'), t('title_light_theme', 'Light theme'), t('title_dark_theme', 'Dark theme')]
-				: [t('title_variable', 'Variable'), t('title_color', 'Colour')],
+				: [t('title_variable', 'Variable'), t('title_value', 'Value')],
 			'rows' => $rows,
 		];
 	}
@@ -462,7 +497,7 @@
 
 		$tables[] = [
 			'title' => $is_dark($selector) ? t('title_dark_theme', 'Dark theme') : $selector,
-			'headers' => [t('title_variable', 'Variable'), t('title_color', 'Colour')],
+			'headers' => [t('title_variable', 'Variable'), t('title_value', 'Value')],
 			'rows' => $rows,
 		];
 	}

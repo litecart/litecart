@@ -15,7 +15,7 @@
 	$_GET['date_to'] = !empty($_GET['date_to']) ? date('Y-m-d', strtotime($_GET['date_to'])) : date('Y-m-d');
 
 	if ($_GET['date_from'] > $_GET['date_to']) {
-		list($_GET['date_from'], $_GET['date_to']) = [$_GET['date_to'], $_GET['date_from']];
+		[$_GET['date_from'], $_GET['date_to']] = [$_GET['date_to'], $_GET['date_from']];
 	}
 
 	if ($_GET['date_from'] > date('Y-m-d')) {

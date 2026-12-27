@@ -1083,6 +1083,18 @@ waitFor('jQuery', ($) => {
 				this.close(e);
 			});
 
+			// Arrow keys navigate the gallery, unless the focus is in a field or media control
+			this.$instance.on('keydown.litebox', (e) => {
+				if (!this.enableKeyboard) return;
+				if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+				if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+				const target = e.target;
+				if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(target.tagName)) return;
+				if (!this.$source || this.$source.length < 2) return;
+				this.$instance.trigger(e.key === 'ArrowLeft' ? 'previous' : 'next');
+				e.preventDefault();
+			});
+
 			// The dialog may also be closed by the browser, e.g. by a form with method="dialog"
 			this.$instance.on('close', (e) => {
 				if (this._skipCloseEvent) {

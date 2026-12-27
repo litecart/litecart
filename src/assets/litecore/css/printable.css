@@ -9,8 +9,17 @@
 	--page-margin: 10mm;
 }
 
+/* Dark paper
+ *
+ * The document is white paper in the light theme, but in the dark theme it is
+ * dark paper with white text.
+ */
 .page {
+	/* The document is white paper, so its own colours do not follow the theme */
 	--default-text-color: #000;
+	--default-title-color: #1d1d1f;
+	--default-border-color: rgb(0 0 0 / 10%);
+	--table-border-color: rgb(0 0 0 / 10%);
 	--table-header-background: transparent;
 	--table-header-text-color: #000;
 	--table-body-background: transparent;
@@ -18,6 +27,12 @@
 	--table-body-text-color: #000;
 	--table-footer-background: transparent;
 	--table-footer-text-color: #000;
+	--button-border-width: 0;
+	--button-default-text-color: #333;
+	--button-default-border-color: rgba(0, 0, 0, .075);
+	--button-default-background: #ecf1f7;
+	--button-default-background--hover: #e3e9f1;
+	--button-default-background--active: #e3e9f1;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -135,13 +150,19 @@ hr {
 	#actions {
 		display: none;
 	}
+	.actions-toggle-btn {
+		display: none;
+	}
 }
 @media screen {
 	body {
 		background: var(--site-background);
 		padding: var(--page-margin);
+		display: flex;
+		align-items: flex-start;
 	}
 	.page {
+		flex: 0 0 auto;
 		margin: 5mm auto;
 		background: #fff;
 		box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
@@ -154,41 +175,131 @@ hr {
 		margin: var(--page-margin) calc(-1 * var(--page-margin));
 		line-height: 0;
 	}
+	/* The actions of the document are docked to the right of the window */
 	#actions {
-		display: block;
-		position: fixed;
-		top: 1em;
-		inset-inline-end: 1em;
-		font-size: 1.25em;
-		z-index: 999999;
+		flex: 0 0 12rem;
+		align-self: flex-start;
+		position: sticky;
+		top: var(--page-margin);
+		flex-direction: column;
+		font-size: 1em;
 	}
+	#actions .form-label {
+		text-align: start;
+	}
+	/* The button that pulls in the actions when they are an offcanvas */
+	.actions-toggle-btn {
+		display: none;
+		position: fixed;
+		inset-block-start: 1em;
+		inset-inline-end: 0;
+		z-index: 1002;
+	}
+	/* Without room for the docked actions, they become an offcanvas that is
+		 pulled in with the button */
+}
+@media screen and (width < 1100px) {
+	#actions {
+		position: fixed;
+		inset-block: 0;
+		inset-inline-end: 0;
+		z-index: 1001;
+		width: 12rem;
+		max-width: 85vw;
+		padding: var(--page-margin);
+		padding-top: 4.5em;
+		background: var(--site-background);
+		box-shadow: 0 0 2rem rgba(0, 0, 0, 0.2);
+		transform: translateX(100%);
+		visibility: hidden;
+		transition: transform 0.25s ease, visibility 0s linear 0.25s;
+	}
+	html[dir=rtl] #actions {
+		transform: translateX(-100%);
+	}
+	body:has(#actions-toggle:checked) #actions {
+		transform: translateX(0);
+		visibility: visible;
+		transition: transform 0.25s ease, visibility 0s;
+	}
+	.actions-toggle-btn {
+		display: inline-flex;
+	}
+}
+@media screen {
+	/* A document without actions has no button to pull them in */
+	body:not(:has(#actions)) .actions-toggle-btn {
+		display: none;
+	}
+	/* The area around the document follows the theme */
+	html[data-theme=dark],
+	html.theme-dark {
+		--site-background: #1e222a;
+		--default-text-color: #acb6c2;
+	}
+	/* The paper of the document is dark in the dark theme */
 	html[data-theme=dark] .page,
 	html.theme-dark .page {
-		--default-text-color: #acb6c2;
+		--default-text-color: #fff;
+		--default-title-color: #fff;
+		--default-border-color: #ffffff26;
+		--table-border-color: #ffffff26;
 		--table-header-background: transparent;
-		--table-header-text-color: #acb6c2;
+		--table-header-text-color: #fff;
 		--table-body-background: transparent;
-		--table-border-color: #ffffff14;
 		--table-body-background--hover: #ffffff14;
-		--table-body-text-color: #acb6c2;
+		--table-body-text-color: #fff;
 		--table-footer-background: transparent;
-		--table-footer-text-color: #acb6c2;
-		color: #c7d0db;
+		--table-footer-text-color: #fff;
+		--button-default-text-color: #fff;
+		--button-default-border-color: rgba(255, 255, 255, .15);
+		--button-default-background: #2f3644;
+		--button-default-background--hover: #39414f;
+		--button-default-background--active: #39414f;
+		color: #fff;
 		background: #242934;
+		/* The invoice template draws its boxes with a solid black border, which is
+			 not seen on dark paper */
+	}
+	html[data-theme=dark] .page .rounded-rectangle,
+	html[data-theme=dark] .page #invoice-total .summary,
+	html[data-theme=dark] .page #fingerprint,
+	html.theme-dark .page .rounded-rectangle,
+	html.theme-dark .page #invoice-total .summary,
+	html.theme-dark .page #fingerprint {
+		border-color: rgba(255, 255, 255, 0.2509803922);
 	}
 }
 @media screen and (prefers-color-scheme: dark) {
-	html:not([data-theme=light]):not(.theme-light) .page {
+	html:not([data-theme=light]):not(.theme-light) {
+		--site-background: #1e222a;
 		--default-text-color: #acb6c2;
+	}
+	html:not([data-theme=light]):not(.theme-light) .page {
+		--default-text-color: #fff;
+		--default-title-color: #fff;
+		--default-border-color: #ffffff26;
+		--table-border-color: #ffffff26;
 		--table-header-background: transparent;
-		--table-header-text-color: #acb6c2;
+		--table-header-text-color: #fff;
 		--table-body-background: transparent;
-		--table-border-color: #ffffff14;
 		--table-body-background--hover: #ffffff14;
-		--table-body-text-color: #acb6c2;
+		--table-body-text-color: #fff;
 		--table-footer-background: transparent;
-		--table-footer-text-color: #acb6c2;
-		color: #c7d0db;
+		--table-footer-text-color: #fff;
+		--button-default-text-color: #fff;
+		--button-default-border-color: rgba(255, 255, 255, .15);
+		--button-default-background: #2f3644;
+		--button-default-background--hover: #39414f;
+		--button-default-background--active: #39414f;
+		color: #fff;
 		background: #242934;
+		/* The invoice template draws its boxes with a solid black border, which is
+			 not seen on dark paper */
+	}
+	html:not([data-theme=light]):not(.theme-light) .page .rounded-rectangle,
+	html:not([data-theme=light]):not(.theme-light) .page #invoice-total .summary,
+	html:not([data-theme=light]):not(.theme-light) .page #fingerprint {
+		border-color: rgba(255, 255, 255, 0.2509803922);
 	}
 }

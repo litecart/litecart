@@ -6,5 +6,6 @@
 	align-items: center;
 	font-size: 2rem;
 	font-weight: bold;
-	color: #666;
+	color: var(--placeholder-text-color, #666);
+	background: var(--placeholder-background, transparent);
 }

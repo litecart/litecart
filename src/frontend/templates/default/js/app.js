@@ -398,11 +398,13 @@ waitFor('jQuery', ($) => {
 						alert(result.alert);
 					}
 
-					$('#site-navigation .shopping-cart .badge').text(result.items.length);
-					$('#site-navigation .shopping-cart').toggleClass('filled', result.items.length ? true : false);
+					const items = result.items || [];
+
+					$('#site-navigation .shopping-cart .badge').text(items.length);
+					$('#site-navigation .shopping-cart').toggleClass('filled', items.length ? true : false);
 					$('#site-navigation .shopping-cart ul .item').remove();
 
-					$.each(result.items, function(key, item) {
+					$.each(items, function(key, item) {
 						$('#site-navigation .shopping-cart .items').append([
 							'<li class="item">',
 							'  <div class="grid">',
@@ -961,103 +963,126 @@ waitFor('jQuery', ($) => {
 });
 
 /* Privacy Consent Manager */
-waitFor('jQuery', ($) => {
 
-	$.fn.privacyConsent = function(privacyClasses, consents) {
-		var $element = $(this);
+(function() {
 
-		$element.privacyClasses = privacyClasses || [];
-		$element.consents = consents || [];
+	var consents = {};
 
-		$element.on('open', function(e) {
-			e.preventDefault();
-			$element.hide();
-			$element.fadeIn();
-		});
+	/* Check the consent of a privacy class, optionally for a single third party */
+	function hasPrivacyConsent(privacyClass, third_party_id) {
 
-		$element.on('openExpanded', function(e) {
-			e.preventDefault();
-			$element.hide().find('.privacy-classes').addClass('expanded');
-			$element.fadeIn();
-		});
+		var values = consents[privacyClass] || [];
 
-		$element.on('close', function(e) {
-			e.preventDefault();
-			$element.fadeOut(function(){
-				$element.find('.privacy-classes').removeClass('expanded');
-			});
-		});
+		if (!values.length) return false;
+		if (values.indexOf('all') > -1) return true;
+		if (third_party_id && values.indexOf(String(third_party_id)) > -1) return true;
 
-		$element.on('cookiesAccepted', function(e) {
-			$('.require-consent').each(function() {
-				if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
-					$(this).replaceWith($(this).data('content'));
-				}
-			});
+		return false;
+	}
 
-			$('script[type="application/x-privacy-script"]').each(function() {
-				if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
-					$newElement = $('<script>').attr('src', $(this).attr('src')).html($(this).prop('innerHTML'));
-					$(this).replaceWith($newElement);
-				}
+	waitFor('jQuery', ($) => {
+
+		$.fn.privacyConsent = function(privacyClasses, classConsents) {
+
+			var $element = $(this);
+
+			$element.privacyClasses = privacyClasses || [];
+			$element.consents = classConsents || {};
+
+			consents = classConsents || {};
+
+			$element.on('open', function(e) {
+				e.preventDefault();
+				$element.hide();
+				$element.fadeIn();
 			});
 
-			$('script[type="application/x-privacy-content"]').each(function() {
-				if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
-					$(this).replaceWith($(this).prop('innerHTML'));
-				}
+			$element.on('openExpanded', function(e) {
+				e.preventDefault();
+				$element.hide().find('.privacy-classes').addClass('expanded');
+				$element.fadeIn();
 			});
 
-			$('.require-consent[data-privacy-class][third-party-id]').each(function() {
-				if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
-					$(this).replaceWith($(this).data('content'));
-				}
+			$element.on('close', function(e) {
+				e.preventDefault();
+				$element.fadeOut(function(){
+					$element.find('.privacy-classes').removeClass('expanded');
+				});
 			});
-		});
 
-		$element.hasConsent = function(privacyClass, third_party_id) {
-
-		};
-
-		$element.find('button[name="customize"]').on('click', function() {
-			$element.find('.privacy-classes').toggleClass('expanded');
-		});
-
-		$element.find('input[name^="consents"][value="all"]').change(function() {
-			var state = $(this).prop('checked');
-			$(this).closest('.privacy-class').find('input[name^="consents"][value!="all"]').each(function() {
-				$(this).prop('disabled', state);
-				if (state) {
-					$(this).prop('checked', true);
-				}
-			});
-		}).trigger('change');
-
-		$(document).ready(function() {
-			$('.require-consent[data-privacy-class][third-party-id]').each(function() {
-				var $output = $([
-					'<p>This element requires a privacy consent for class &quot;' + $(this).data('privacy-class') + '&quot;).</p>',
-					'<button class="btn btn-default"></button>'
-				].join('\n'));
-
-				$('button', $output).text("Click here to manage your cookie consents");
-
-				$('button', $output).on('click', function() {
-					$element.trigger('openExpanded');
+			$element.on('cookiesAccepted', function(e) {
+				$('.require-consent').each(function() {
+					if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
+						$(this).replaceWith($(this).data('content'));
+					}
 				});
 
-				$(this).html($output);
+				$('script[type="application/x-privacy-script"]').each(function() {
+					if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
+						$newElement = $('<script>').attr('src', $(this).attr('src')).html($(this).prop('innerHTML'));
+						$(this).replaceWith($newElement);
+					}
+				});
+
+				$('script[type="application/x-privacy-content"]').each(function() {
+					if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
+						$(this).replaceWith($(this).prop('innerHTML'));
+					}
+				});
+
+				$('.require-consent[data-privacy-class][third-party-id]').each(function() {
+					if (hasPrivacyConsent($(this).data('privacy-class'), $(this).data('third-party-id'))) {
+						$(this).replaceWith($(this).data('content'));
+					}
+				});
 			});
 
-			if (document.cookie.match(/privacy_consents=/)) {
-				$element.trigger('cookiesAccepted');
-			}
-		});
+			$element.hasConsent = function(privacyClass, third_party_id) {
+				return hasPrivacyConsent(privacyClass, third_party_id);
+			};
 
-		return this;
-	};
+			$element.find('button[name="customize"]').on('click', function() {
+				$element.find('.privacy-classes').toggleClass('expanded');
+			});
 
-});
+			$element.find('input[name^="consents"][value="all"]').change(function() {
+				var state = $(this).prop('checked');
+				$(this).closest('.privacy-class').find('input[name^="consents"][value!="all"]').each(function() {
+					$(this).prop('disabled', state);
+					if (state) {
+						$(this).prop('checked', true);
+					}
+				});
+			}).trigger('change');
+
+			$(document).ready(function() {
+				$('.require-consent[data-privacy-class][third-party-id]').each(function() {
+					var $output = $([
+						'<p>This element requires a privacy consent for class &quot;' + $(this).data('privacy-class') + '&quot;).</p>',
+						'<button class="btn btn-default"></button>'
+					].join('\n'));
+
+					$('button', $output).text("Click here to manage your cookie consents");
+
+					$('button', $output).on('click', function() {
+						$element.trigger('openExpanded');
+					});
+
+					$(this).html($output);
+				});
+
+				if (document.cookie.match(/privacy_consents=/)) {
+					$element.trigger('cookiesAccepted');
+				}
+			});
+
+			return this;
+		};
+
+	});
+
+})();
+
 
 // Product gallery: click a thumbnail to show it as the main image
 // Delegated on the document so it also covers galleries injected by AJAX
@@ -1313,3 +1338,84 @@ waitFor('jQuery', ($) => {
 		});
 	});
 });
+
+/* Theme toggle */
+
+(function() {
+
+	const cookie_max_age = 2592000; // 30 days
+
+	function read_theme() {
+		return /(?:^|;\s*)theme=(light|dark)/.exec(document.cookie)?.[1] ?? null;
+	}
+
+	function write_theme(theme) {
+		const path = (typeof _env !== 'undefined' && _env.platform.path) ? _env.platform.path : '/';
+		document.cookie = 'theme=; Path=' + path + '; Max-Age=0; SameSite=Lax';
+		if (theme) {
+			document.cookie = 'theme=' + theme + '; Path=' + path + '; Max-Age=' + cookie_max_age + '; SameSite=Lax';
+		}
+	}
+
+	function apply_theme(theme) {
+		const root = document.documentElement;
+		root.classList.toggle('dark-mode', theme === 'dark');
+		root.classList.toggle('light-mode', theme === 'light');
+		const meta = document.querySelector('meta[name="color-scheme"]');
+		if (meta) meta.content = theme ?? 'light dark';
+
+		// Keep the theme setting of the page in step with the theme in use
+		document.querySelectorAll('input[name="theme"]').forEach(function(input) {
+			input.checked = (input.value === (theme ?? 'system'));
+		});
+	}
+
+	function system_theme() {
+		return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	}
+
+	// The theme in effect, which is the system preference when nothing is stored
+	function current_theme() {
+		return read_theme() ?? system_theme();
+	}
+
+	function init() {
+
+		// The button in the menu switches to the opposite theme
+		document.addEventListener('click', function(e) {
+			const button = e.target.closest('[name="theme_toggle"]');
+			if (!button) return;
+			e.preventDefault();
+
+			const theme = current_theme() === 'dark' ? 'light' : 'dark';
+
+			// Storing the system preference would pin the theme for no reason
+			const stored = theme === system_theme() ? null : theme;
+			write_theme(stored);
+			apply_theme(stored);
+		});
+
+		// The settings page applies the theme right away
+		document.addEventListener('change', function(e) {
+			const input = e.target.closest('input[name="theme"]');
+			if (!input) return;
+
+			const theme = (input.value === 'light' || input.value === 'dark') ? input.value : null;
+			write_theme(theme);
+			apply_theme(theme);
+		});
+
+		// Follow the theme when it is changed in another tab
+		window.addEventListener('storage', function(e) {
+			if (e.name !== 'theme') return;
+			apply_theme(read_theme());
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', init);
+	} else {
+		init();
+	}
+
+})();

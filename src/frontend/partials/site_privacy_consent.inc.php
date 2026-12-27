@@ -117,7 +117,7 @@
 
 	if (!empty($_COOKIE['privacy_consents'])) {
 		foreach (preg_split('#\|#', $_COOKIE['privacy_consents'], -1, PREG_SPLIT_NO_EMPTY) as $consent) {
-			list($privacy_class, $values) = preg_split('#:#', $consent, 2);
+			[$privacy_class, $values] = preg_split('#:#', $consent, 2);
 			$values = preg_split('#,#', $values, -1, PREG_SPLIT_NO_EMPTY);
 			$consents[$privacy_class] = $values;
 		}

@@ -1,13 +1,13 @@
 <?php
 
 	function image_scale_by_width(int $width, string $aspect_ratio): array {
-		list($x, $y) = preg_split('#[:/]#', $aspect_ratio, 2);
+		[$x, $y] = preg_split('#[:/]#', $aspect_ratio, 2);
 		if (!$y) return [$width, $width];
 		return [$width, round($width / $x * $y)];
 	}
 
 	function image_scale_by_height(int $height, string $aspect_ratio): array {
-		list($x, $y) = preg_split('#[:/]#', $aspect_ratio, 2);
+		[$x, $y] = preg_split('#[:/]#', $aspect_ratio, 2);
 		if (!$x) return [$height, $height];
 		return [round($height / $y * $x), $height];
 	}

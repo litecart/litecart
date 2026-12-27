@@ -80,11 +80,11 @@
 			];
 		});
 
-		// Regional Settings
+		// Session Settings
 
-		$snippets['regional_settings'] = [
+		$snippets['session_settings'] = [
 			'title' => language::$selected['code'] .' / '. customer::$data['country_code'] .' / '. currency::$selected['code'],
-			'link' => document::ilink('regional_settings'),
+			'link' => document::ilink('session_settings'),
 		];
 
 		// Information

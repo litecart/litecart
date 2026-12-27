@@ -333,7 +333,7 @@
 			f::image_delete_cache('storage://images/' . $filename);
 
 			if (settings::get('image_downsample_size')) {
-				list($width, $height) = f::string_split(settings::get('image_downsample_size'));
+				[$width, $height] = f::string_split(settings::get('image_downsample_size'));
 				$image->resample($width, $height, 'FIT_ONLY_BIGGER');
 			}
 

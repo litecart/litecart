@@ -338,7 +338,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 		if (preg_match('#[:\t]#', $line)) {
 
-			@list($key, $value) = preg_split('#([:\t]+)#', $line, -1, PREG_SPLIT_NO_EMPTY);
+			@[$key, $value] = preg_split('#([:\t]+)#', $line, -1, PREG_SPLIT_NO_EMPTY);
 
 			echo implode(PHP_EOL, [
 				'  <tr>',

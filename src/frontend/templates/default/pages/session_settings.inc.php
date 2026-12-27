@@ -24,13 +24,13 @@
 		<div class="col-md-9">
 			<div id="content">
 
-				<article id="box-regional-settings" class="card" aria-label="<?= f::escape_attr(t('title_regional_settings', 'Regional Settings')) ?>">
+				<article id="box-session-settings" class="card" aria-label="<?= f::escape_attr(t('title_session_settings', 'Session Settings')) ?>">
 					<header class="card-header">
-						<h1 class="card-title"><?= t('title_regional_settings', 'Regional Settings') ?></h1>
+						<h1 class="card-title"><?= t('title_session_settings', 'Session Settings') ?></h1>
 					</header>
 
 					<div class="card-body">
-						<?= f::form_begin('region_form', 'post', document::ilink(), false, ['style' => 'max-width: 640px;', 'aria-label' => f::escape_attr(t('title_regional_settings', 'Regional Settings'))]) ?>
+						<?= f::form_begin('session_form', 'post', document::ilink(), false, ['style' => 'max-width: 640px;', 'aria-label' => f::escape_attr(t('title_session_settings', 'Session Settings'))]) ?>
 
 							<div class="grid">
 
@@ -85,6 +85,19 @@
 								</div>
 							</div>
 
+							<div class="grid">
+								<div class="col-sm-12">
+									<label class="form-group">
+										<div class="form-label"><?= t('title_theme', 'Theme') ?></div>
+										<?= f::form_toggle('theme', [
+											'light' => f::draw_fonticon('icon-sun') .' '. t('title_light_mode', 'Light'),
+											'dark' => f::draw_fonticon('icon-moon') .' '. t('title_dark_mode', 'Dark'),
+											'system' => f::draw_fonticon('icon-display') .' '. t('title_system_mode', 'System'),
+										], $theme) ?>
+									</label>
+								</div>
+							</div>
+
 							<?= f::form_button('save', t('title_save', 'Save')) ?>
 
 						<?= f::form_end() ?>
@@ -97,11 +110,6 @@
 </main>
 
 <script>
-	if ($('#regional-settings .title').parents('.modal')) {
-		$('#regional-settings .title').closest('.modal').find('.modal-title').text($('#regional-settings .title').text());
-		$('#regional-settings .title').remove();
-	}
-
 	$('select[name="country_code"]').on('change', function() {
 
 		$.ajax({

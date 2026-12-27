@@ -92,9 +92,13 @@
 
 	// Append a route for last destination
 	route::add('*', [
-		'pattern' => '#^.+$#',
+		'resolve' => [
+			'#^.+$#' => [
+				'controller' => 'app://frontend/pages/$0.inc.php',
+				'params' => '',
+			],
+		],
 		'endpoint' => 'frontend',
-		'controller' => 'app://frontend/pages/$0.inc.php',
 	]);
 
 	// Find destination for the current request

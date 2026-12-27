@@ -24,7 +24,7 @@
 
 			if (empty($module_id)) {
 				if (empty($this->data['selected']['id'])) return false;
-				list($module_id, $option_id) = explode(':', $this->data['selected']['id']);
+				[$module_id, $option_id] = explode(':', $this->data['selected']['id']);
 			}
 
 			if (!empty($this->modules[$module_id]) && method_exists($this->modules[$module_id], $method_name)) {

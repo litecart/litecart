@@ -58,7 +58,7 @@
 		padding: .25em;
 		opacity: 0;
 		overflow-y: scroll;
-		background-color: #fff;
+		background-color: var(--navbar-background, #fff);
 		box-shadow: 0 0 15px #0003;
 		transition: margin 200ms ease-out;
 

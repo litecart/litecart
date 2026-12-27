@@ -11,7 +11,7 @@
 
 .strikethrough-divider {
 	align-items: center;
-	color: #7e8999;
+	color: var(--default-text-color-muted, #7e8999);
 	display: flex;
 	font-size: 12px;
 	justify-content: center;
@@ -30,6 +30,6 @@
 .strikethrough-divider::after,
 .strikethrough-divider::before {
 	flex: 1;
-	border-top: 1px solid #d3dce2;
+	border-top: 1px solid var(--default-border-color, #d3dce2);
 	content: "";
 }

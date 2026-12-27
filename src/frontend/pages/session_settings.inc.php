@@ -3,14 +3,14 @@
 	/*
 		This file contains PHP logic that is separated from the HTML view.
 		Visual changes can be made to the file found in the template folder:
-		- frontend/templates/default/pages/regional_settings.inc.php
+		- frontend/templates/default/pages/session_settings.inc.php
 	*/
 
 	header('X-Robots-Tag: noindex');
 
-	document::$title[] = t('regional_settings:head_title', 'Regional Settings');
+	document::$title[] = t('session_settings:head_title', 'Session Settings');
 
-	breadcrumbs::add(t('title_regional_settings', 'Regional Settings'), document::ilink('regional_settings'));
+	breadcrumbs::add(t('title_session_settings', 'Session Settings'), document::ilink('session_settings'));
 
 	if (isset($_POST['save'])) {
 
@@ -52,6 +52,12 @@
 				}
 			}
 
+			// Theme, where an empty value lets the system preference decide
+			if (isset($_POST['theme'])) {
+				$theme = in_array($_POST['theme'], ['light', 'dark']) ? $_POST['theme'] : '';
+				header('Set-Cookie: theme='. $theme .'; Path='. WS_DIR_APP .'; Expires='. ($theme ? gmdate('r', strtotime('+1 month')) : gmdate('r', time() - 3600)) .'; SameSite=Lax', false);
+			}
+
 			if (!empty($_GET['redirect_url'])) {
 				$redirect_url = new type_url($_GET['redirect_url']);
 				$redirect_url->host = '';
@@ -68,9 +74,10 @@
 		}
 	}
 
-	$_page = new ent_view('app://frontend/templates/'.settings::get('template').'/pages/regional_settings.inc.php', [
+	$_page = new ent_view('app://frontend/templates/'.settings::get('template').'/pages/session_settings.inc.php', [
 		'currencies' => [],
 		'languages' => [],
+		'theme' => (!empty($_COOKIE['theme']) && in_array($_COOKIE['theme'], ['light', 'dark'])) ? $_COOKIE['theme'] : 'system',
 	]);
 
 	foreach (currency::$currencies as $currency) {

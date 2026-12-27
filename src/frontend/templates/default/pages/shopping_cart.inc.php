@@ -114,7 +114,7 @@
 								</div>
 
 								<div>
-									<a class="btn btn-default change" href="<?= document::href_ilink('regional_settings', ['redirect_url' => document::link()]) ?>#box-regional-settings" data-toggle="lightbox" data-seamless="true">
+									<a class="btn btn-default change" href="<?= document::href_ilink('session_settings', ['redirect_url' => document::link()]) ?>#box-session-settings" data-toggle="lightbox" data-seamless="true">
 										<?= t('title_change', 'Change') ?>
 									</a>
 								</div>

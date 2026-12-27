@@ -33,7 +33,7 @@
 			if (($key = array_search($id, array_combine(array_keys($options), array_column($options, 'id')))) === false) return;
 			if (!empty($options[$key]['error'])) return;
 
-			list($module_id, $option_id) = explode(':', $id);
+			[$module_id, $option_id] = explode(':', $id);
 			if (method_exists($this->modules[$module_id], 'select')) {
 				if ($error = $this->modules[$module_id]->select($option_id)) {
 					notices::add('errors', $error);

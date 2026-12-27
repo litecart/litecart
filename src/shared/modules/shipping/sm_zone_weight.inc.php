@@ -19,7 +19,10 @@
 				return null;
 			}
 
-			$total_weight = f::convert_weight($total['weight']['value'], $total['weight']['unit'], $this->settings['weight_unit']);
+			// A module without a weight unit of its own works in the unit of the store
+			$weight_unit = $this->settings['weight_unit'] ?: $total['weight']['unit'];
+
+			$total_weight = f::convert_weight($total['weight']['value'], $total['weight']['unit'], $weight_unit);
 
 			$options = [];
 
@@ -82,7 +85,7 @@
 				case 'ITEM_WEIGHT_LOWER_THAN_VALUE':
 
 					foreach (array_reverse(preg_split('#[\|;]#', $rate_table, -1, PREG_SPLIT_NO_EMPTY)) as $rate) {
-						list($rate_weight, $rate_fee) = explode(':', $rate);
+						[$rate_weight, $rate_fee] = explode(':', $rate);
 						if ($shipping_weight < $rate_weight) {
 							$fee = $rate_fee;
 						}
@@ -94,7 +97,7 @@
 				case 'ITEM_WEIGHT_LOWER_THAN_OR_EQUALS_VALUE':
 
 					foreach (array_reverse(preg_split('#[\|;]#', $rate_table, -1, PREG_SPLIT_NO_EMPTY)) as $rate) {
-						list($rate_weight, $rate_fee) = explode(':', $rate);
+						[$rate_weight, $rate_fee] = explode(':', $rate);
 						if ($shipping_weight <= $rate_weight) {
 							$fee = $rate_fee;
 						}
@@ -106,7 +109,7 @@
 				case 'ITEM_WEIGHT_HIGHER_THAN_VALUE':
 
 					foreach (preg_split('#[|;]#', $rate_table, -1, PREG_SPLIT_NO_EMPTY) as $rate) {
-						list($rate_weight, $rate_fee) = explode(':', $rate);
+						[$rate_weight, $rate_fee] = explode(':', $rate);
 						if ($shipping_weight > $rate_weight) {
 							$fee = $rate_fee;
 						}
@@ -119,7 +122,7 @@
 				default:
 
 					foreach (preg_split('#[|;]#', $rate_table, -1, PREG_SPLIT_NO_EMPTY) as $rate) {
-						list($rate_weight, $rate_fee) = explode(':', $rate);
+						[$rate_weight, $rate_fee] = explode(':', $rate);
 						if ($shipping_weight >= $rate_weight) {
 							$fee = $rate_fee;
 						}

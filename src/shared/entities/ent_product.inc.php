@@ -371,7 +371,7 @@
 						database::insert('products_attributes', [
 							'product_id' => (int)$this->data['id'],
 							'group_id' => (int)$attribute['group_id'],
-							'value_id' => (int)$attribute['value_id'],
+							'value_id' => !empty($attribute['value_id']) ? (int)$attribute['value_id'] : null,
 							'custom_value' => $attribute['custom_value'],
 						]);
 
@@ -381,7 +381,7 @@
 					database::query(
 						"update ". DB_PREFIX ."products_attributes
 						set group_id = ". (int)$attribute['group_id'] .",
-							value_id = ". (int)$attribute['value_id'] .",
+							value_id = ". (!empty($attribute['value_id']) ? (int)$attribute['value_id'] : 'null') .",
 							custom_value = '". database::input($attribute['custom_value']) ."',
 							priority = ". (int)++$i ."
 						where product_id = ". (int)$this->data['id'] ."
@@ -455,7 +455,7 @@
 								database::insert('products_customizations_values', [
 									'product_id' => (int)$this->data['id'],
 									'group_id' => (int)$option['group_id'],
-									'value_id' => (int)$value['value_id'],
+									'value_id' => !empty($value['value_id']) ? (int)$value['value_id'] : null,
 								]);
 
 								$value['id'] = $this->data['customizations'][$key]['values'][$value_key]['id'] = database::insert_id();
@@ -466,7 +466,7 @@
 							database::query(
 								"update ". DB_PREFIX ."products_customizations_values
 								set group_id = ". (int)$option['group_id'] .",
-									value_id = ". (int)$value['value_id'] .",
+									value_id = ". (!empty($value['value_id']) ? (int)$value['value_id'] : 'null') .",
 									custom_value = '". database::input($value['custom_value']) ."',
 									price_modifier = '". database::input($value['price_modifier']) ."',
 									price_adjustment = '". database::input(f::format_json($prices)) ."',
@@ -571,7 +571,7 @@
 			$priority = count($this->data['images'])+1;
 
 			if (settings::get('image_downsample_size')) {
-				list($width, $height) = explode(',', settings::get('image_downsample_size'));
+				[$width, $height] = explode(',', settings::get('image_downsample_size'));
 				$image->resample($width, $height, 'FIT_ONLY_BIGGER');
 			}
 

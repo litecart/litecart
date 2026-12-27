@@ -278,9 +278,9 @@
 
 		// Extract pattern for current directory
 		if (($pos = strpos($remains, '/')) !== false) {
-			list($pattern, $remains) = [substr($remains, 0, $pos+1), substr($remains, $pos+1)];
+			[$pattern, $remains] = [substr($remains, 0, $pos+1), substr($remains, $pos+1)];
 		} else {
-			list($pattern, $remains) = [$remains, ''];
+			[$pattern, $remains] = [$remains, ''];
 		}
 
 		// fnmatch() doesn't support GLOB_BRACE. Let's create a regex pattern instead.

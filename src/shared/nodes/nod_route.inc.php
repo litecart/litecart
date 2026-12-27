@@ -86,14 +86,10 @@
 				default => 'frontend',
 			};
 
-			$route['patterns'] ??= [$route['pattern']];
-
 			self::$_routes[] = [
 				'resource' => $resource,
-				'patterns' => $route['patterns'] ?? '',
+				'resolve' => $route['resolve'] ?? [],
 				'endpoint' => $route['endpoint'] ?? 'frontend',
-				'controller' => $route['controller'] ?? null,
-				'params' => $route['params'] ?? [],
 				'options' => $route['options'] ?? [],
 				'rewrite' => $route['rewrite'] ?? null,
 			];
@@ -106,9 +102,12 @@
 			foreach (self::$_routes as $route) {
 
 				// Does any pattern of the route match the request?
-				foreach ($route['patterns'] as $pattern) {
+				foreach ($route['resolve'] as $pattern => $target) {
 
 					if (preg_match($pattern, self::$request)) {
+
+						$route['controller'] = $target['controller'] ?? null;
+						$route['params'] = $target['params'] ?? '';
 
 						// Resolve resource logic
 						if (preg_match('#\*#', $route['resource'])) {

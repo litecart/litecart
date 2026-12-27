@@ -736,6 +736,7 @@ CHANGE COLUMN `key` `key` VARCHAR(64) NOT NULL DEFAULT '',
 CHANGE COLUMN `value` `value` VARCHAR(8192) NOT NULL DEFAULT '',
 CHANGE COLUMN `description` `description` TEXT NOT NULL DEFAULT '{}',
 ADD COLUMN `required` TINYINT(1) UNSIGNED NOT NULL DEFAULT '0' AFTER `function`,
+ADD COLUMN `datatype` VARCHAR(32) NOT NULL DEFAULT 'string' AFTER `key`,
 DROP COLUMN `type`,
 DROP INDEX `setting_group_key`,
 ADD INDEX `group_key` (`group_key`);
@@ -813,31 +814,33 @@ INSERT INTO `lc_banners` (`status`, `name`, `languages`, `html`, `image`, `link`
 INSERT INTO `lc_customer_groups` (`id`, `type`, `name`, `description`, `updated_at`, `created_at`)
 VALUES (NULL, 'retail', 'Default', '', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 -- -----
-INSERT INTO `lc_modules` (`module_id`, `type`, `status`, `priority`, `settings`)
-VALUES ('job_sitemap_generator', 'job', 1, 0, '{"status":"1","frequency":"Daily","priority":"0"}');
+INSERT INTO `lc_modules` (`module_id`, `type`, `status`, `priority`, `settings`) VALUES
+('job_sitemap_generator', 'job', 1, 0, '{"status":"1","frequency":"Daily","priority":"0"}'),
+('job_webhook_deliverer', 'job', 1, 0, '{"status":"1","priority":"0"}');
 -- -----
 INSERT INTO `lc_settings_groups` (`key`, `name`, `description`, `priority`) VALUES
 ('social_media', 'Social Media', 'Social media related settings.', 30);
 -- -----
-INSERT INTO `lc_settings` (`group_key`, `title`, `description`, `key`, `value`, `function`, `required`, `priority`, `date_created`, `date_updated`) VALUES
-('defaults', 'Default Order Status', 'Default order status for new orders if nothing else is set.', 'default_order_status_id', '1', 'order_status()', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('defaults', 'Default Address Format', 'The default address format if not specified otherwise.', 'default_address_format', '%company\n%firstname %lastname\n%address1\n%address2\n%country_code-%postcode %city\n%country_name', 'textarea()', 1, 14, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('customer_details', 'Different Shipping Address', 'Allow customers to provide a different address for shipping.', 'customer_shipping_address', '1', 'toggle("y/n")', 0, 24, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('customer_details', 'Newsletter Subscription', 'Allow customers to subscribe to newsletter.', 'newsletter_enabled', '1', 'toggle("e/d")', 0, 25, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('catalog', 'Featured Products Box: Number of Items', 'The maximum number of items to be displayed in the box.', 'box_featured_products_num_items', '10', 'number()', 0, 17, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('checkout', 'Order Number Format', 'Specify the format for creating order numbers. {id} = order id, {yy} = year, {mm} = month, {q} = quarter, {l} length digit, {#} = luhn checksum digit', 'order_no_format', '{id}', 'text()', 1, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('advanced', 'Static Content Domain Name', 'Use the given alias domain name for static content (fonts, images, stylesheets, javascripts, etc.).', 'static_domain', '', 'text()', 0, 12, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'Facebook Link', 'The link to your Facebook page.', 'facebook_link', '', 'url()', 0, 10, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'Instagram Link', 'The link to your Instagram page.', 'instagram_link', '', 'url()', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'LinkedIn Link', 'The link to your LinkedIn page.', 'linkedin_link', '', 'url()', 0, 30, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'Pinterest Link', 'The link to your Pinterest page.', 'pinterest_link', '', 'url()', 0, 40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'X Link', 'The link to your X page.', 'x_link', '', 'url()', 0, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('social_media', 'YouTube Link', 'The link to your YouTube channel.', 'youtube_link', '', 'url()', 0, 60, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('email', 'IMAP Enabled', 'Whether or not to use an IMAP server for receiving email.', 'imap_status', '0', 'toggle("e/d")', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('email', 'IMAP Host', 'IMAP hostname, e.g. imap.myprovider.tld.', 'imap_host', 'localhost', 'text()', 0, 21, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('email', 'IMAP Port', 'IMAP port, e.g. 143, 993 (SSL/TLS).', 'imap_port', '143', 'number()', 0, 22, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('email', 'IMAP Username', 'Username for IMAP authentication.', 'imap_username', '', 'text()', 0, 23, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-('email', 'IMAP Password', 'Password for IMAP authentication.', 'imap_password', '', 'password()', 0, 24, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+INSERT INTO `lc_settings` (`group_key`, `title`, `description`, `key`, `value`, `datatype`, `function`, `required`, `priority`, `date_created`, `date_updated`) VALUES
+('defaults', 'Default Order Status', 'Default order status for new orders if nothing else is set.', 'default_order_status_id', '1', 'number', 'order_status()', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('defaults', 'Default Address Format', 'The default address format if not specified otherwise.', 'default_address_format', '%company\n%firstname %lastname\n%address1\n%address2\n%country_code-%postcode %city\n%country_name', 'string', 'textarea()', 1, 14, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('customer_details', 'Different Shipping Address', 'Allow customers to provide a different address for shipping.', 'customer_shipping_address', '1', 'bool', 'toggle("y/n")', 0, 24, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('customer_details', 'Newsletter Subscription', 'Allow customers to subscribe to newsletter.', 'newsletter_enabled', '1', 'bool', 'toggle("e/d")', 0, 25, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('catalog', 'Featured Products Box: Number of Items', 'The maximum number of items to be displayed in the box.', 'box_featured_products_num_items', '10', 'number', 'number()', 0, 17, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('checkout', 'Order Number Format', 'Specify the format for creating order numbers. {id} = order id, {yy} = year, {mm} = month, {q} = quarter, {l} length digit, {#} = luhn checksum digit', 'order_no_format', '{id}', 'string', 'text()', 1, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('advanced', 'Static Content Domain Name', 'Use the given alias domain name for static content (fonts, images, stylesheets, javascripts, etc.).', 'static_domain', '', 'string', 'text()', 0, 12, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'Facebook Link', 'The link to your Facebook page.', 'facebook_link', '', 'string', 'url()', 0, 10, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'Instagram Link', 'The link to your Instagram page.', 'instagram_link', '', 'string', 'url()', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'LinkedIn Link', 'The link to your LinkedIn page.', 'linkedin_link', '', 'string', 'url()', 0, 30, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'Pinterest Link', 'The link to your Pinterest page.', 'pinterest_link', '', 'string', 'url()', 0, 40, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'X Link', 'The link to your X page.', 'x_link', '', 'string', 'url()', 0, 50, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('social_media', 'YouTube Link', 'The link to your YouTube channel.', 'youtube_link', '', 'string', 'url()', 0, 60, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('email', 'IMAP Enabled', 'Whether or not to use an IMAP server for receiving email.', 'imap_status', '0', 'bool', 'toggle("e/d")', 0, 20, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('email', 'IMAP Host', 'IMAP hostname, e.g. imap.myprovider.tld.', 'imap_host', 'localhost', 'string', 'text()', 0, 21, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('email', 'IMAP Port', 'IMAP port, e.g. 143, 993 (SSL/TLS).', 'imap_port', '143', 'number', 'number()', 0, 22, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('email', 'IMAP Username', 'Username for IMAP authentication.', 'imap_username', '', 'string', 'text()', 0, 23, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('email', 'IMAP Password', 'Password for IMAP authentication.', 'imap_password', '', 'string', 'password()', 0, 24, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+-- -----
 -- -----
 UPDATE `lc_attribute_groups`
 SET name = '{}';
@@ -1321,6 +1324,3 @@ DROP TABLE `lc_orders_totals`;
 DROP TABLE `lc_slides`;
 -- -----
 DROP TABLE `lc_slides_info`;
--- -----
-INSERT INTO `lc_settings` (`group_key`, `title`, `description`, `key`, `value`, `function`, `required`, `priority`, `date_created`, `date_updated`) VALUES
-('images', 'JXL Enabled', 'Use JPEG XL images if supported by the browser.', 'jxl_enabled', '0', 'toggle("e/d")', 0, 44, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

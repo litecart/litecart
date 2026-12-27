@@ -2,9 +2,12 @@
 
 	return [
 		'f:checkout' => [
-			'pattern' => '#^checkout(/(index)?)?$#',
-			'controller' => 'app://frontend/pages/checkout/index.inc.php',
-			'params' => '',
+			'resolve' => [
+				'#^checkout(/(index)?)?$#' => [
+					'controller' => 'app://frontend/pages/checkout/index.inc.php',
+					'params' => '',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,

@@ -2,9 +2,16 @@
 
 	return [
 		'f:product' => [
-			'pattern' => '#^p/(\d+)(?:/.*)?$#',
-			'controller' => 'app://frontend/pages/product.inc.php',
-			'params' => 'product_id=$1',
+			'resolve' => [
+				'#^p/(\d+)(?:/.*)?$#' => [
+					'controller' => 'app://frontend/pages/product.inc.php',
+					'params' => 'product_id=$1',
+				],
+				'#^(?:.*-c-(\d+)/)?(?:.*-m-(\d+)/)?.*-p-(\d+)$#' => [
+					'controller' => 'app://frontend/pages/product.inc.php',
+					'params' => 'category_id=$1&brand_id=$2&product_id=$3',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,
@@ -38,15 +45,5 @@
 
 				return $link;
 			}
-		],
-
-		'' => [
-			'pattern' => '#^(?:.*-c-(\d+)/)?(?:.*-m-(\d+)/)?.*-p-(\d+)$#',
-			'controller' => 'app://frontend/pages/product.inc.php',
-			'params' => 'category_id=$1&brand_id=$2&product_id=$3',
-			'endpoint' => 'frontend',
-			'options' => [
-				'redirect' => true,
-			],
 		],
 	];

@@ -3,6 +3,7 @@
 	class http_client {
 
 		public $follow_redirects = false;
+		public $max_redirects = 5;
 		public $timeout = 20;
 		public $last_request;
 		public $last_response;
@@ -16,7 +17,7 @@
 			return $this;
 		}
 
-		public function call(string $method, string $url='', mixed $data=null, array $headers=[], bool $asynchronous=false): string|bool {
+		public function call(string $method, string $url='', mixed $data=null, array $headers=[], bool $asynchronous=false, int $redirects=0): string|bool {
 
 			$this->last_request = [];
 			$this->last_response = [];
@@ -154,9 +155,21 @@
 				'bytes' => null,
 			];
 
+			// On Windows the script time limit counts real time, so the socket timeout must stay below it. On Unix it counts CPU time, which a blocking read does not consume.
+			$max_execution_time = (int)ini_get('max_execution_time');
+			$socket_timeout = $this->timeout;
+
+			if ($max_execution_time > 0 && PHP_OS_FAMILY === 'Windows') {
+				$request_start = defined('SCRIPT_TIMESTAMP_START') ? SCRIPT_TIMESTAMP_START : (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? $timestamp);
+				$script_time_left = $max_execution_time - (int)(microtime(true) - $request_start) - 2;
+				$socket_timeout = max(1, min($socket_timeout, $script_time_left));
+			}
+
 			// A host that cannot be reached is a normal outcome for an external
-			// service, so the failure is reported through the return value only
-			if (!$socket = @stream_socket_client(strtr('scheme://host:port', $parts), $errno, $errstr, $this->timeout)) {
+			// service, so the failure is reported through the return value only.
+			// The connect is given the same timeout as the read, or an
+			// unreachable host blocks the request until the script time limit kills it.
+			if (!$socket = @stream_socket_client(strtr('scheme://host:port', $parts), $errno, $errstr, $socket_timeout)) {
 				return false;
 			}
 
@@ -188,16 +201,6 @@
 				self::$stats['duration'] += microtime(true) - $timestamp;
 				self::$stats['requests']++;
 				return true;
-			}
-
-			// On Windows the script time limit counts real time, so the socket timeout must stay below it. On Unix it counts CPU time, which a blocking read does not consume.
-			$max_execution_time = (int)ini_get('max_execution_time');
-			$socket_timeout = $this->timeout;
-
-			if ($max_execution_time > 0 && PHP_OS_FAMILY === 'Windows') {
-				$request_start = defined('SCRIPT_TIMESTAMP_START') ? SCRIPT_TIMESTAMP_START : (float)($_SERVER['REQUEST_TIME_FLOAT'] ?? $timestamp);
-				$script_time_left = $max_execution_time - (int)(microtime(true) - $request_start) - 2;
-				$socket_timeout = max(1, min($socket_timeout, $script_time_left));
 			}
 
 			stream_set_timeout($socket, $socket_timeout);
@@ -330,18 +333,47 @@
 					return false;
 				}
 
-				$redirect_url = preg_replace('#^Location:\s*(.*)$#mi', '$1', $response_headers, 1, $count);
+				if ($redirects >= $this->max_redirects) {
+					trigger_error('Too many redirects', E_USER_WARNING);
+					return false;
+				}
 
-				if (!$redirect_url) {
+				$redirect_url = preg_match('#^Location:\s*(.*?)\r?$#mi', $response_headers, $location_match) ? trim($location_match[1]) : '';
+
+				if ($redirect_url === '') {
 					trigger_error('Destination is redirecting to a null destination', E_USER_WARNING);
 					return false;
 				}
 
-				if (in_array($status_code, [307, 308]) && $method != 'HEAD') {
-					return $this->call($method, $redirect_url, $data, $headers);
+				// A location without a host is relative to the host that redirected
+				$redirect_scheme = ($parts['scheme'] == 'ssl') ? 'https' : 'http';
+				$redirect_port = (($parts['scheme'] == 'ssl' && $parts['port'] != 443) || ($parts['scheme'] == 'tcp' && $parts['port'] != 80)) ? ':'. $parts['port'] : '';
+
+				if (str_starts_with($redirect_url, '//')) {
+					$redirect_url = $redirect_scheme .':'. $redirect_url;
+				} else if (str_starts_with($redirect_url, '/')) {
+					$redirect_url = $redirect_scheme .'://'. $parts['host'] . $redirect_port . $redirect_url;
 				}
 
-				return $this->call($method, $redirect_url, '', $headers);
+				// A credential is not carried to another host
+				$redirect_parts = parse_url($redirect_url);
+
+				if (!empty($redirect_parts['host']) && strcasecmp($redirect_parts['host'], $parts['host']) !== 0) {
+					foreach (array_keys($headers) as $header_name) {
+						if (strcasecmp($header_name, 'Authorization') === 0) unset($headers[$header_name]);
+					}
+				}
+
+				if (in_array($status_code, [307, 308]) && $method != 'HEAD') {
+					return $this->call($method, $redirect_url, $data, $headers, false, $redirects + 1);
+				}
+
+				// A redirected request with a body is repeated as a GET of the new destination
+				foreach (array_keys($headers) as $header_name) {
+					if (in_array(strtolower($header_name), ['content-type', 'content-length'])) unset($headers[$header_name]);
+				}
+
+				return $this->call($method === 'HEAD' ? 'HEAD' : 'GET', $redirect_url, '', $headers, false, $redirects + 1);
 			}
 
 			return $response_body;

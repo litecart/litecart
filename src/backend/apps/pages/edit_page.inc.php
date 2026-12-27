@@ -43,7 +43,7 @@
 				$_POST['status'] = 0;
 			}
 
-			list($page->data['dock'], $page->data['parent_id']) = preg_split('#:#', $_POST['parent'], 2, PREG_SPLIT_NO_EMPTY);
+			[$page->data['dock'], $page->data['parent_id']] = preg_split('#:#', $_POST['parent'], 2, PREG_SPLIT_NO_EMPTY);
 
 			foreach ([
 				'status',

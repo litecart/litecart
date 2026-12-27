@@ -59,12 +59,17 @@
 					'sum_tax' => $item['sum_tax'] ?? null,
 				];
 
-				$this->_total['amount']['value'] += $item['sum'];
-				$this->_total['amount']['tax'] += $item['sum_tax'];
+				$this->_total['amount']['value'] += $item['sum'] ?? 0;
+				$this->_total['amount']['tax'] += $item['sum_tax'] ?? 0;
 
 				foreach (($item['stock_items'] ?? []) as $stock_item) {
-					$this->_total['weight']['value'] += f::convert_weight($stock_item['weight'], $stock_item['weight_unit'], $this->_total['weight']['unit']) * $item['quantity'] * $stock_item['quantity'];
-					$this->_total['volume']['value'] += f::convert_volume($stock_item['length'] * $stock_item['width'] * $stock_item['height'], $stock_item['length_unit'].'3', $this->_total['volume']['unit']) * $item['quantity'] * $stock_item['quantity'];
+
+					// A stock item without a unit of its own is measured in the unit of the store
+					$weight_unit = $stock_item['weight_unit'] ?: settings::get('store_weight_unit');
+					$length_unit = $stock_item['length_unit'] ?: settings::get('store_length_unit');
+
+					$this->_total['weight']['value'] += f::convert_weight($stock_item['weight'], $weight_unit, $this->_total['weight']['unit']) * $item['quantity'] * $stock_item['quantity'];
+					$this->_total['volume']['value'] += f::convert_volume($stock_item['length'] * $stock_item['width'] * $stock_item['height'], $length_unit.'3', $this->_total['volume']['unit']) * $item['quantity'] * $stock_item['quantity'];
 				}
 			}
 
@@ -95,7 +100,7 @@
 			if (($key = array_search($id, array_combine(array_keys($options), array_column($options, 'id')))) === false) return;
 			if (!empty($options[$key]['error'])) return;
 
-			list($module_id, $option_id) = explode(':', $id);
+			[$module_id, $option_id] = explode(':', $id);
 			if (method_exists($this->modules[$module_id], 'select')) {
 				if ($error = $this->modules[$module_id]->select($option_id)) {
 					notices::add('errors', $error);

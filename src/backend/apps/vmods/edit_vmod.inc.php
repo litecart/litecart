@@ -97,23 +97,7 @@
 				throw new Exception(t('error_must_provide_vmod', 'You must provide a vmod'));
 			}
 
-			if (!empty($_POST['cleanup'])) {
-
-				if (!$vmods_settings = @json_decode(file_get_contents('storage://vmods/.settings'), true)) {
-					$vmods_settings = [];
-				}
-
-				if (isset($vmods_settings[$vmod->data['id']])) {
-					unset($vmods_settings[$vmod->data['id']]);
-					// The lock needs a regular file, the stream wrapper has none
-					file_put_contents(FS_DIR_STORAGE . 'vmods/.settings', f::format_json($vmods_settings), LOCK_EX);
-				}
-
-				$vmod->delete(true);
-
-			} else {
-				$vmod->delete();
-			}
+			$vmod->delete(!empty($_POST['cleanup']));
 
 			notices::add('success', t('success_changes_saved', 'Changes saved'));
 			redirect(document::ilink(__APP__.'/vmods'), 303);

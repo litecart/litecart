@@ -39,8 +39,8 @@
 
 		public function load(string $file): void {
 
-			// If absolute path is not provided, search for the file in the vmods directory
-			if (!preg_match('#^(\w:)?/#', str_replace('\\', '/', $file))) {
+			// An absolute path or a stream URL is used as is, anything else is a file in the vmods directory
+			if (!preg_match('#^(\w:)?/#', str_replace('\\', '/', $file)) && !preg_match('#^[a-z]+://#i', $file)) {
 				$file = FS_DIR_STORAGE . 'vmods/' . $file;
 			}
 
@@ -348,11 +348,75 @@
 			cache::clear_cache('vmods');
 		}
 
-		public function delete(): void {
+		public function delete(bool|null $cleanup = false): void {
 
 			if (empty($this->previous['file'])) return;
 
+			if ($cleanup) {
+
+				$installed_file = FS_DIR_STORAGE . 'vmods/.installed';
+
+				$installed = is_file($installed_file)
+					? preg_split('#\r\n?|\n#', rtrim(file_get_contents($installed_file), "\r\n"))
+					: [];
+
+				$is_installed = false;
+
+				foreach ($installed as $key => $line) {
+
+					if (empty($line)) {
+						unset($installed[$key]);
+						continue;
+					}
+
+					if (preg_split('#;#', $line, 2)[0] == $this->previous['id']) {
+						$is_installed = true;
+						unset($installed[$key]);
+					}
+				}
+
+				if ($is_installed) {
+
+					// The uninstall script of the modification is executed
+					if (!empty($this->data['uninstall'])) {
+
+						$tmp_file = stream_get_meta_data(tmpfile())['uri'];
+						file_put_contents($tmp_file, "<?php\r\n" . $this->data['uninstall']);
+
+						(function() {
+							include func_get_arg(0);
+						})($tmp_file);
+					}
+
+					// The modification is no longer installed
+					file_put_contents($installed_file, $installed ? implode(PHP_EOL, $installed) . PHP_EOL : '', LOCK_EX);
+
+					// The settings of the modification are removed
+					if (is_file($settings_file = FS_DIR_STORAGE . 'vmods/.settings')) {
+						if ($settings = @json_decode(file_get_contents($settings_file), true)) {
+							if (isset($settings[$this->previous['id']])) {
+								unset($settings[$this->previous['id']]);
+								file_put_contents($settings_file, f::format_json($settings), LOCK_EX);
+							}
+						}
+					}
+				}
+			}
+
 			unlink($this->previous['file']);
+
+			// The cached files of the modification are removed, they are not used any more
+			foreach ($this->previous['files'] as $file) {
+
+				foreach (glob(FS_DIR_APP . $file['name'], GLOB_BRACE) as $original_file) {
+
+					$cache_file = FS_DIR_STORAGE .'vmods/.cache/'. preg_replace('#[/\\\\]+#', '-', preg_replace('#^'. preg_quote(FS_DIR_APP, '#') .'#', '', $original_file));
+
+					if (is_file($cache_file)) {
+						unlink($cache_file);
+					}
+				}
+			}
 
 			$this->reset();
 

@@ -123,11 +123,13 @@ waitFor('jQuery', ($) => {
 						alert(result.alert);
 					}
 
-					$('#site-navigation .shopping-cart .badge').text(result.items.length);
-					$('#site-navigation .shopping-cart').toggleClass('filled', result.items.length ? true : false);
+					const items = result.items || [];
+
+					$('#site-navigation .shopping-cart .badge').text(items.length);
+					$('#site-navigation .shopping-cart').toggleClass('filled', items.length ? true : false);
 					$('#site-navigation .shopping-cart ul .item').remove();
 
-					$.each(result.items, function(key, item) {
+					$.each(items, function(key, item) {
 						$('#site-navigation .shopping-cart .items').append([
 							'<li class="item">',
 							'  <div class="grid">',

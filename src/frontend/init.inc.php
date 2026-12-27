@@ -61,7 +61,7 @@
 
 	if (!empty($_COOKIE['privacy_consents'])) {
 		foreach (preg_split('#\s*\|\s*#', $_COOKIE['privacy_consents'], -1, PREG_SPLIT_NO_EMPTY) as $consent) {
-			list($privacy_class, $third_parties) = preg_split('#:#', $consent, -1, PREG_SPLIT_NO_EMPTY);
+			[$privacy_class, $third_parties] = preg_split('#:#', $consent, -1, PREG_SPLIT_NO_EMPTY);
 		}
 	}
 
@@ -85,7 +85,7 @@
 				return;
 			}
 
-			list($privacy_class, $third_party) = preg_split('#:#', $site_tag['require_consent'], 2);
+			[$privacy_class, $third_party] = preg_split('#:#', $site_tag['require_consent'], 2);
 
 			// Check if consent is collected for either the third party or all in the privacy class
 			if (empty($privacy_consents['privacy_class']) || (!in_array('all', $privacy_consents['privacy_class']) && !in_array($third_party, $privacy_consents['third_parties']))) {

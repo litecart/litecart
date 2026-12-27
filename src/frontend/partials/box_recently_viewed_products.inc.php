@@ -29,7 +29,7 @@
 		'products' => [],
 	]);
 
-	list($width, $height) = f::image_scale_by_width(160, settings::get('product_image_ratio'));
+	[$width, $height] = f::image_scale_by_width(160, settings::get('product_image_ratio'));
 
 	$count = 0;
 	foreach ($recently_viewed_products as $product) {

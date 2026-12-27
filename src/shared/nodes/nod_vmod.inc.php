@@ -114,7 +114,7 @@
 
 			// Load installed
 			foreach (file($installed_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $installed) {
-				list($id, $version) = preg_split('#;#', $installed, 2);
+				[$id, $version] = preg_split('#;#', $installed, 2);
 				self::$_installed[$id] = $version;
 			}
 
@@ -134,7 +134,7 @@
 			// Create a list of checked files
 			if (filemtime($checked_file) > $last_modified) {
 				foreach (file($checked_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-					list($original_file, $modified_file, $checksum) = preg_split('#;#', $line, 3);
+					[$original_file, $modified_file, $checksum] = preg_split('#;#', $line, 3);
 					if (is_file(FS_DIR_APP . $original_file) && is_file(FS_DIR_STORAGE . $modified_file) && filemtime(FS_DIR_STORAGE . $modified_file) > filemtime(FS_DIR_APP . $original_file)) {
 						self::$_checked[$original_file] = $modified_file;
 						self::$_checksums[$original_file] = $checksum;
@@ -547,7 +547,7 @@
 			}
 		}
 
-		public static function parse_xml(DoMDocument|null $dom, string $file): array {
+		public static function parse_xml(DOMDocument|null $dom, string $file): array {
 
 			if (!$dom) {
 

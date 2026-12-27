@@ -1232,7 +1232,7 @@
 		}, $attributes);
 
 		foreach ($attributes as $attribute) {
-			list($group_id, $value_id) = $attribute;
+			[$group_id, $value_id] = $attribute;
 
 			database::query(
 				"select * from ". DB_PREFIX ."products_customizations_values

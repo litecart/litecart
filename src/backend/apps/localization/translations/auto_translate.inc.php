@@ -165,7 +165,7 @@
 			throw new Exception('Could not decode entity translation code ('. $row['code'] .')');
 		}
 
-		list($entity, $id, $column) = array_slice($matches, 1);
+		[$entity, $id, $column] = array_slice($matches, 1);
 
 		if (empty($collections_by_entity[$entity])) {
 			throw new Exception('Unsupported entity ('. $entity .')');

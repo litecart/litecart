@@ -64,18 +64,14 @@
 				throw new Exception('Could not find '. $this->data['location'] .'vmod.xml');
 			}
 
-			$xml = file_get_contents($this->data['location'] .'vmod.xml');
-			$dom = new \DOMDocument('1.0', 'UTF-8');
-			$dom->preserveWhiteSpace = false;
-
-			libxml_clear_errors();
-
-			if (!$dom->loadXml($xml)) {
-				$errors = array_map(function($error) {
-					return trim($error->message);
-				}, libxml_get_errors());
-				throw new Exception('Invalid XML: '. implode('; ', $errors));
+			// The add-on vMod file is parsed by the vMod entity
+			try {
+				$vmod = new ent_vmod($this->data['location'] .'vmod.xml');
+			} catch (Exception $e) {
+				throw new Exception('Invalid XML: '. $e->getMessage());
 			}
+
+			$dom = $vmod->dom;
 
 			$this->data['id'] = preg_replace('#\.disabled$#', '', $this->data['folder']);
 			$this->data['name'] = $dom->getElementsByTagName('name')?->item(0)?->textContent ?? '';
@@ -123,16 +119,6 @@
 				$this->data['aliases'][] = [
 					'key' => $alias_node->getAttribute('key'),
 					'value' => $alias_node->getAttribute('value'),
-				];
-			}
-
-			foreach ($dom->getElementsByTagName('setting') as $setting_node) {
-				$this->data['settings'][] = [
-					'title' => $setting_node->getElementsByTagName('title')->item(0)->textContent,
-					'description' => $setting_node->getElementsByTagName('description')->item(0)->textContent,
-					'function' => $setting_node->getElementsByTagName('function')->item(0)->textContent,
-					'key' => $setting_node->getElementsByTagName('key')->item(0)->textContent,
-					'default_value' => $setting_node->getElementsByTagName('default_value')->item(0)->textContent,
 				];
 			}
 

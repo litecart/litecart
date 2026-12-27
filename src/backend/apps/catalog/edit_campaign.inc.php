@@ -43,7 +43,7 @@
 
 			// Parse scope checkboxes (format: "category:5", "brand:3")
 			$_POST['scopes'] = f::array_each(array_filter($_POST['scopes'] ?? []), function($val) {
-				list($type, $id) = explode(':', $val, 2);
+				[$type, $id] = explode(':', $val, 2);
 				return ['scope_type' => $type, 'scope_id' => (int)$id];
 			});
 

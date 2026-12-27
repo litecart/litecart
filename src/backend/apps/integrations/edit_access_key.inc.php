@@ -233,7 +233,7 @@
 					<div class="form-group">
 						<div class="form-label"><?= t('title_access_key_expires_at', 'Expires At') ?></div>
 						<?= f::form_input_datetime('expires_at', $_POST['expires_at'] ?? '') ?>
-						<div class="form-help"><?= t('text_access_key_expires_at_help', 'The key stops working at this time. Empty means the key never expires.') ?></div>
+						<div class="form-description"><?= t('text_access_key_expires_at_help', 'The key stops working at this time. Empty means the key never expires.') ?></div>
 					</div>
 				</div>
 

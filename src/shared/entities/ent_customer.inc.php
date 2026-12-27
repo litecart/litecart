@@ -132,7 +132,7 @@
 				"update ". DB_PREFIX ."customers
 				set code = '". database::input($this->data['code']) ."',
 					status = '". (!empty($this->data['status']) ? '1' : '0') ."',
-					group_id = ". (int)$this->data['group_id'] .",
+					group_id = ". (!empty($this->data['group_id']) ? (int)$this->data['group_id'] : 'null') .",
 					tags = '". database::input($this->data['tags']) ."',
 					email = '". database::input(strtolower($this->data['email'])) ."',
 					tax_id = '". database::input($this->data['tax_id']) ."',

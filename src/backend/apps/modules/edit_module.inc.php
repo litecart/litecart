@@ -10,7 +10,7 @@
 
 	$module_id = basename($_GET['module_id']);
 
-	list($type, $return_doc) = match(true) {
+	[$type, $return_doc] = match(true) {
 		str_starts_with($module_id, 'am_') => ['authentication', 'authentication'],
 		str_starts_with($module_id, 'chk_') => ['checkout', 'checkout'],
 		str_starts_with($module_id, 'cm_') => ['customer', 'customer'],

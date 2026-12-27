@@ -48,24 +48,35 @@
 
 		// Add test routes
 		route::add('f:test-page', [
-			'pattern' => '#^test-page$#',
-			'controller' => 'test_controller.php',
-			'params' => 'param1=value1&param2=value2',
+			'resolve' => [
+				'#^test-page$#' => [
+					'controller' => 'test_controller.php',
+					'params' => 'param1=value1&param2=value2',
+				],
+			],
 			'options' => ['redirect' => false]
 		]);
 
 		route::add('b:admin/dashboard', [
-			'pattern' => '#^admin/dashboard$#',
-			'controller' => 'admin_dashboard.php'
+			'resolve' => [
+				'#^admin/dashboard$#' => [
+					'controller' => 'admin_dashboard.php',
+					'params' => '',
+				],
+			],
 		]);
 
 		route::add('f:product/{id}', [
-			'patterns' => [
-				'#^product/(\d+)$#',
-				'#^item/(\d+)$#'
+			'resolve' => [
+				'#^product/(\d+)$#' => [
+					'controller' => 'product.php',
+					'params' => 'product_id=$1',
+				],
+				'#^item/(\d+)$#' => [
+					'controller' => 'product.php',
+					'params' => 'product_id=$1',
+				],
 			],
-			'controller' => 'product.php',
-			'params' => 'product_id=$1'
 		]);
 
 		########################################################################

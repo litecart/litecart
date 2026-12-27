@@ -1197,7 +1197,7 @@ button.chip {
 	height: 1px;
 	margin: 9px 0;
 	overflow: hidden;
-	background: #e5e5e5;
+	background: var(--dropdown-divider-color, #e5e5e5);
 }
 .dropdown-menu > li > a:not(.btn):hover, .dropdown-menu > li > a:not(.btn):focus, .dropdown-menu > li > a:not(.btn):active,
 .dropdown-content > li > a:not(.btn):hover,
@@ -1287,8 +1287,8 @@ html[dir=rtl] .dropdown label:has([data-toggle=dropdown]) {
 .empty {
 	padding: 4em 2em;
 	border-radius: var(--border-radius);
-	background: #f7f8f9;
-	color: #66758c;
+	background: var(--empty-background, #f7f8f9);
+	color: var(--empty-text-color, #66758c);
 }
 .empty .empty-icon {
 	font-size: 2.5em;
@@ -1419,7 +1419,7 @@ html[dir=rtl] .dropdown label:has([data-toggle=dropdown]) {
 	font-family: "LiteCore";
 	font-style: normal;
 	font-weight: 400;
-	src: url("../fonts/fonticons.woff2?1797813420") format("woff2");
+	src: url("../fonts/fonticons.woff2?1796221681") format("woff2");
 }
 [class^=icon-], [class*=" icon-"] {
 	display: inline-block;
@@ -2447,6 +2447,11 @@ html[dir=rtl] .dropdown label:has([data-toggle=dropdown]) {
 	color: var(--form-label-text-color, inherit);
 }
 
+.form-description {
+	font-size: 0.75rem;
+	padding: 0.25rem 0;
+}
+
 label.form-check {
 	display: block;
 	user-select: none;
@@ -2746,7 +2751,7 @@ label.form-check > input:is([type=radio]):checked {
 .input-group .input-group-icon {
 	flex: 0 1 auto;
 	padding: var(--input-padding-y) var(--input-padding-x);
-	color: #555;
+	color: var(--default-text-color, #555);
 	text-align: center;
 }
 .input-group .btn {
@@ -3581,6 +3586,19 @@ img.crop {
 	display: none !important;
 }
 
+/* Available to assistive technology, but not shown */
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
 @media (max-width: 575px) {
 	.hidden, .hidden-xs {
 		display: none !important;
@@ -3817,7 +3835,7 @@ body.litebox-open {
 /* Strike-through Divider */
 .strikethrough-divider {
 	align-items: center;
-	color: #7e8999;
+	color: var(--default-text-color-muted, #7e8999);
 	display: flex;
 	font-size: 12px;
 	justify-content: center;
@@ -3836,7 +3854,7 @@ body.litebox-open {
 .strikethrough-divider::after,
 .strikethrough-divider::before {
 	flex: 1;
-	border-top: 1px solid #d3dce2;
+	border-top: 1px solid var(--default-border-color, #d3dce2);
 	content: "";
 }
 
@@ -3964,7 +3982,7 @@ body.litebox-open {
 	padding: 0.25em;
 	opacity: 0;
 	overflow-y: scroll;
-	background-color: #fff;
+	background-color: var(--navbar-background, #fff);
 	box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
 	transition: margin 200ms ease-out;
 }
@@ -4611,7 +4629,8 @@ html[data-theme=dark] .navbar-toggle-btn:hover, html:not([data-theme=light]) .na
 	align-items: center;
 	font-size: 2rem;
 	font-weight: bold;
-	color: #666;
+	color: var(--placeholder-text-color, #666);
+	background: var(--placeholder-background, transparent);
 }
 
 * {

@@ -39,7 +39,7 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 							<div class="gallery-main">
 								<a class="main-image" href="<?= document::href_rlink($image) ?>" data-toggle="lightbox" data-gallery="product" aria-label="<?= f::escape_attr(t('title_view_image', 'View image') .': '. $name) ?>">
-									<?= f::draw_thumbnail($image, 320, 0, 'product', 'alt="'. f::escape_attr($name) .'"') ?>
+									<?= f::draw_thumbnail($image, 480, 0, 'product', 'alt="'. f::escape_attr($name) .'"') ?>
 									{{sticker}}
 								</a>
 							</div>
@@ -180,13 +180,11 @@ form[name="buy_now_form"] .dropdown-menu .image {
 									<br>
 									<?= f::draw_price_tag($regular_price, $final_price, currency::$selected['code']) ?>
 
-									<div class="tax" style="margin: 0 0 1em;">
 									<?php if ($tax_rates) { ?>
+									<div class="tax" style="margin: 0 0 1em;">
 										<?= $including_tax ? t('title_including_tax', 'Including Tax') : t('title_excluding_tax', 'Excluding Tax') ?>: <span class="total-tax">{{tax|money}}</span>
-									<?php } else { ?>
-										<?= t('title_excluding_tax', 'Excluding Tax') ?>
-									<?php } ?>
 									</div>
+									<?php } ?>
 								</div>
 							</div>
 
@@ -194,46 +192,6 @@ form[name="buy_now_form"] .dropdown-menu .image {
 
 					<?= f::form_end() ?>
 					<?php } ?>
-
-					<div class="social-bookmarks">
-
-						<a class="link btn btn-default" href="#">
-							<?= f::draw_fonticon('icon-link', 'style="background: #333; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(t('text_share_url', 'Share URL')) ?></div>
-						</a>
-
-						<a class="btn btn-default" href="<?= 'mailto:user@email.com?', http_build_query(['subject' => t('text_is_this_a_product_for_you', 'Is this a product for you?'), 'body' => document::ilink()]) ?>" >
-							<?= f::draw_fonticon('icon-envelope', 'style="background: #333; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(t('text_share_via_email', 'Share via Email')) ?></div>
-						</a>
-
-						<?php /* Requires appId
-						<a class="x btn btn-default" href="<?= document::href_link('fb-messenger://share/', ['link' => $link]) ?>" target="_blank">
-							<?= f::draw_fonticon('icon-brand-messenger', 'style="background: #000; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(t('text_share_via_s', 'Share via {s}'), ['{s}' => 'Messenger']) ?></div>
-						</a>
-							*/ ?>
-
-						<a class="x btn btn-default" href="<?= document::href_link('https://wa.me/', ['text' => $name .' - '. $link]) ?>" target="_blank">
-							<?= f::draw_fonticon('icon-brand-whatsapp', 'style="background: #25D366; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(strtr(t('text_share_on_s', 'Share on {s}'), ['{s}' => 'WhatsApp'])) ?></div>
-						</a>
-
-						<a class="facebook btn btn-default" href="<?= document::href_link('https://www.facebook.com/sharer.php', ['u' => $link]) ?>" target="_blank">
-							<?= f::draw_fonticon('icon-brand-facebook', 'style="background: #3b5998; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(strtr(t('text_share_on_s', 'Share on {s}'), ['{s}' => 'Facebook'])) ?></div>
-						</a>
-
-						<a class="x btn btn-default" href="<?= document::href_link('https://x.com/intent/tweet/', ['text' => $name .' - '. $link]) ?>" target="_blank">
-							<?= f::draw_fonticon('icon-brand-x', 'style="background: #000; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(strtr(t('text_share_on_s', 'Share on {s}'), ['{s}' => 'X'])) ?></div>
-						</a>
-
-						<a class="pinterest btn btn-default" href="<?= document::href_link('https://pinterest.com/pin/create/button/', ['url' => $link]) ?>" target="_blank">
-							<?= f::draw_fonticon('icon-brand-pinterest', 'style="background: #bd081c; color: #fff;"') ?>
-							<div class="description"><?= f::escape_html(strtr(t('text_share_on_s', 'Share on {s}'), ['{s}' => 'Pinterest'])) ?></div>
-						</a>
-					</div>
 
 				</div>
 			</div>

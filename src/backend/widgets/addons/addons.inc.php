@@ -62,15 +62,6 @@
 
 ?>
 <style>
-#widget-addons {
-	--widget-accent: #4dcac3;
-	--widget-tone-1: #4dcac3;
-	--widget-tone-2: #3ba5c6;
-	--widget-tone-3: #7b6cf6;
-	--widget-tone-4: #f5a623;
-	--widget-tone-5: #87aefd;
-}
-
 .dark-mode #widget-addons {
 	--widget-accent: #4dcac3;
 }
@@ -150,20 +141,6 @@
 	opacity: .65;
 }
 
-#widget-addons .addon-category:before {
-	content: '';
-	width: .45em;
-	height: .45em;
-	border-radius: 50%;
-	background: var(--tone);
-}
-
-#widget-addons .tone-1 { --tone: var(--widget-tone-1); }
-#widget-addons .tone-2 { --tone: var(--widget-tone-2); }
-#widget-addons .tone-3 { --tone: var(--widget-tone-3); }
-#widget-addons .tone-4 { --tone: var(--widget-tone-4); }
-#widget-addons .tone-5 { --tone: var(--widget-tone-5); }
-
 #widget-addons .addon-title {
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -222,7 +199,6 @@
 <article id="widget-addons" class="widget card">
 	<header class="card-header">
 		<div class="card-title">
-			<span class="widget-icon"><?= f::draw_fonticon('icon-cube') ?></span>
 			<?= t('title_latest_addons', 'Latest Add-ons') ?>
 		</div>
 
@@ -244,7 +220,7 @@
 				?>
 				<div class="addon">
 					<?php if (!empty($addon['category'])) { ?>
-						<div class="addon-category tone-<?= (abs(crc32($addon['category'])) % 5) + 1 ?>">
+						<div class="addon-category">
 							<?= f::escape_html($addon['category']) ?>
 						</div>
 					<?php } ?>

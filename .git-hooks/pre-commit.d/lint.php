@@ -86,7 +86,7 @@
 		'js' => ['node --version', 'Install Node.js.'],
 		'less' => ['npx lessc --version', 'Install it with: npm install less --save-dev'],
 		'css' => ['npx lessc --version', 'Install it with: npm install less --save-dev'],
-	] as $extension => list($command, $hint)) {
+	] as $extension => [$command, $hint]) {
 
 		if (!in_array($extension, $staged_extensions)) continue;
 

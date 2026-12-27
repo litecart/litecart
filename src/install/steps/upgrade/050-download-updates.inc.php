@@ -36,7 +36,7 @@
 
 				$files_updated = 0;
 				foreach (file(FS_DIR_APP . 'install/checksums.md5', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-					list($checksum, $file) = explode("\t", $line);
+					[$checksum, $file] = explode("\t", $line);
 					if ($calculate_md5($file) != $checksum) {
 						if ($update_file($file)) $files_updated++;
 					}

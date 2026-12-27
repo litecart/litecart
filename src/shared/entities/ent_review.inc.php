@@ -63,7 +63,7 @@
 			if (empty($this->data['id'])) {
 				database::insert('reviews', [
 					'product_id' => (int)$this->data['product_id'],
-					'customer_id' => (int)$this->data['customer_id'],
+					'customer_id' => !empty($this->data['customer_id']) ? (int)$this->data['customer_id'] : null,
 					'created_at' => date('Y-m-d H:i:s'),
 				]);
 
@@ -80,7 +80,7 @@
 				"update ". DB_PREFIX ."reviews
 				set status = ". (int)$this->data['status'] .",
 					product_id = ". (int)$this->data['product_id'] .",
-					customer_id = ". (int)$this->data['customer_id'] .",
+					customer_id = ". (!empty($this->data['customer_id']) ? (int)$this->data['customer_id'] : 'null') .",
 					customer_email = '". database::input($this->data['customer_email']) ."',
 					customer_name = '". database::input($this->data['customer_name']) ."',
 					rating = ". (int)$this->data['rating'] .",

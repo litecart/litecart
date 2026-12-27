@@ -328,7 +328,7 @@
 			$sticker = '<div class="sticker new" title="'. t('title_new', 'New') .'">'. t('sticker_new', 'New') .'</div>';
 		}
 
-		list($width, $height) = f::image_scale_by_width(320, settings::get('product_image_ratio'));
+		[$width, $height] = f::image_scale_by_width(320, settings::get('product_image_ratio'));
 
 		$is_favourite = database::query(
 			"select id from ". DB_PREFIX ."favorites
@@ -383,8 +383,8 @@
 		}
 
 		// Watermark Original Image
-		if (settings::get('product_image_watermark') && !empty($listing_product->snippets['image'])) {
-			$listing_product->snippets['image'] = f::image_process($listing_product->snippets['image'], ['watermark' => true]);
+		if (settings::get('product_image_watermark') && !empty($product['image'])) {
+			$listing_product->snippets['image']['original'] = f::image_process($listing_product->snippets['image'], ['watermark' => true]);
 		}
 
 		return $listing_product->render();
@@ -568,7 +568,7 @@
 		}
 
 		if ($final_price > $regular_price) {
-			list($regular_price, $final_price) = [$final_price, $regular_price];
+			[$regular_price, $final_price] = [$final_price, $regular_price];
 		}
 
 		$currency_code ??= currency::$selected['code'];
@@ -587,7 +587,6 @@
 
 		return implode(PHP_EOL, $price_tag);
 	}
-
 
 	// ▮▮▮▯▯▯▯▯▯▯▯▯▯▯▯ 25%
 	function draw_progress_bar(float $progress, int $width=15): string {

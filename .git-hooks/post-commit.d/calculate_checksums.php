@@ -19,7 +19,7 @@
 	if (is_file($checksums_file)) {
 		$checksum_files = preg_split('#(\r\n?|\n)#', (string)file_get_contents($checksums_file), -1, PREG_SPLIT_NO_EMPTY);
 		foreach ($checksum_files as $line) {
-			list($checksum, $short_file) = explode("\t", $line);
+			[$checksum, $short_file] = explode("\t", $line);
 			if (isset($checksums[$short_file])) {
 				$checksums[$short_file] = $checksum;
 			}

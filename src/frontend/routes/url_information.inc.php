@@ -2,9 +2,16 @@
 
 	return [
 		'f:information' => [
-			'pattern' => '#^i/(\d+)(?:/.*)?$#',
-			'controller' => 'app://frontend/pages/information.inc.php',
-			'params' => 'page_id=$1',
+			'resolve' => [
+				'#^i/(\d+)(?:/.*)?$#' => [
+					'controller' => 'app://frontend/pages/information.inc.php',
+					'params' => 'page_id=$1',
+				],
+				'#^.*-[is]-(\d+)/?$#' => [
+					'controller' => 'app://frontend/pages/information.inc.php',
+					'params' => 'page_id=$1',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,
@@ -23,15 +30,5 @@
 
 				return $link;
 			}
-		],
-
-		'' => [
-			'pattern' => '#^.*-[is]-(\d+)/?$#',
-			'controller' => 'app://frontend/pages/information.inc.php',
-			'params' => 'page_id=$1',
-			'endpoint' => 'frontend',
-			'options' => [
-				'redirect' => true,
-			],
 		],
 	];

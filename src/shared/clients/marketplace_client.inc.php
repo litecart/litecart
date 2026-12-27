@@ -157,9 +157,17 @@
 
 				$url = document::link('https://www.litecart.net/api'.$endpoint);
 
-				$response = self::$_client->call($method, $url, $data, [
+				$headers = [
 					'X-Access-Token' => settings::get('marketplace_access_token'),
-				]);
+				];
+
+				// A request with a body is sent as JSON, which is what the
+				// marketplace API reads
+				if (!in_array($method, ['GET', 'HEAD'])) {
+					$headers['Content-Type'] = 'application/json';
+				}
+
+				$response = self::$_client->call($method, $url, $data, $headers);
 
 				if ($response === false) {
 					throw new Exception('Failed to reach the add-on market');

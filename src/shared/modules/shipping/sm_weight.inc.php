@@ -31,7 +31,7 @@
 			// Get rate table name from destination
 			foreach ($rate_tables_map as $map) {
 
-				list($zones, $table) = preg_split('#\s*;\s*#', $map);
+				[$zones, $table] = preg_split('#\s*;\s*#', $map);
 				$zones = preg_split('#\s*,\s*#', $map, -1, PREG_SPLIT_NO_EMPTY);
 
 				foreach ($zones as $zone) {
@@ -72,7 +72,7 @@
 
 				// Calculate cost
 					foreach ($rates as $rate) {
-						list($max_weight, $charge) = preg_split('#:#', $rate);
+						[$max_weight, $charge] = preg_split('#:#', $rate);
 						if (!isset($cost) || $total_weight >= $max_weight) {
 							$cost = $charge;
 						}

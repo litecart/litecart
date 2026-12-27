@@ -172,8 +172,8 @@ html.condensed {
 
 	.card-action {
 		position: absolute;
-		top:  var(--gutter-y);
-		inset-inline-end: var(--gutter-x);
+		top:  .55rem;
+		inset-inline-end: .55rem;
 		display: flex;
 		gap: .5em;
 	}
@@ -213,24 +213,51 @@ html.condensed {
 	.app-icon {
 		display: none;
 	}
-
-	.card-action {
-	}
 }
 
-/* Notices (floating) */
+/* Notices (floating)
+ *
+ * The notices float at the top center of the screen, where the eye goes first
+ * after an action, the way the admin panels of the trade show their toasts.
+ */
 
 .notices.notices-floating {
 	position: fixed;
 	top: var(--gutter-y);
-	inset-inline-end: var(--gutter-x);
-	z-index: 999;
-	max-width: 28em;
+	inset-inline: var(--gutter-x);
+	z-index: 10000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .75em;
 	margin: 0;
+	// The bar spans the screen, so it must not swallow the clicks meant for the page
+	pointer-events: none;
 
 	.notice {
-		min-width: 250px;
+		min-width: min(250px, 100%);
+		max-width: 36em;
 		box-shadow: 0 2px .5rem rgb(0 0 0 / 15%);
+		pointer-events: auto;
+		animation: notice-drop .25s ease backwards;
+	}
+}
+
+@keyframes notice-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-.5em);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.notices.notices-floating .notice {
+		animation: none;
 	}
 }
 

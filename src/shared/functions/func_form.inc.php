@@ -1073,13 +1073,13 @@
 			if (preg_match('#\[\]$#', $name)) {
 				$content .= implode(PHP_EOL, [
 					'	<label>',
-					'		<input type="checkbox" name="'. f::escape_attr($name) .'" value="'. f::escape_attr($option[0]) .'" hidden'. ((is_array($input) && in_array($option[0], $input)) ? ' checked' : '') . (!empty($option[2]) ? ' '. $option[2] : '') .'>'. $option[1],
+					'		<input type="checkbox" name="'. f::escape_attr($name) .'" value="'. f::escape_attr($option[0]) .'" class="visually-hidden"'. ((is_array($input) && in_array($option[0], $input)) ? ' checked' : '') . (!empty($option[2]) ? ' '. $option[2] : '') .'>'. $option[1],
 					'	</label>',
 				]) . PHP_EOL;
 			} else {
 				$content .= implode(PHP_EOL, [
 					'	<label>',
-					'		<input type="radio" name="'. f::escape_attr($name) .'" value="'. f::escape_attr($option[0]) .'" hidden'. (($option[0] == $input) ? ' checked' : '') . (!empty($option[2]) ? ' '. $option[2] : '') .'>'. $option[1],
+					'		<input type="radio" name="'. f::escape_attr($name) .'" value="'. f::escape_attr($option[0]) .'" class="visually-hidden"'. (($option[0] == $input) ? ' checked' : '') . (!empty($option[2]) ? ' '. $option[2] : '') .'>'. $option[1],
 					'	</label>',
 				]) . PHP_EOL;
 			}

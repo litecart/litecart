@@ -89,6 +89,13 @@
 			// Create primary key
 			if (!empty($table['primary_key'])) {
 				if ($table_exists) {
+					if (database::query(
+						"SHOW INDEX FROM `". database::input($table['name']) ."`
+						WHERE Key_name = 'PRIMARY';"
+					)->num_rows) {
+						// An AUTO_INCREMENT column can only lose its key in the same statement that restores it
+						$sql .= 'DROP PRIMARY KEY,' . PHP_EOL;
+					}
 					$sql .= 'ADD PRIMARY KEY (`'. implode('`, `', database::input($table['primary_key'])) .'`),' . PHP_EOL;
 				} else {
 					$sql .= '  PRIMARY KEY (`'. implode('`, `', database::input($table['primary_key'])) .'`),' . PHP_EOL;

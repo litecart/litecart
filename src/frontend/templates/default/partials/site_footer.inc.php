@@ -31,7 +31,7 @@
 				<section class="footer-column" aria-label="<?= f::escape_attr(t('title_account', 'Account')) ?>">
 					<h3 class="title"><?= t('title_account', 'Account') ?></h3>
 					<ul>
-						<li><a href="<?= document::href_ilink('regional_settings') ?>"><?= t('title_regional_settings', 'Regional Settings') ?></a></li>
+						<li><a href="<?= document::href_ilink('session_settings') ?>"><?= t('title_session_settings', 'Session Settings') ?></a></li>
 
 						<?php if (!customer::check_login()) { ?>
 						<li><a href="<?= document::href_ilink('account/sign_in') ?>"><?= t('title_sign_in', 'Sign In') ?></a></li>

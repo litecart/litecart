@@ -37,6 +37,12 @@ BingSiteAuth.xml
 # Development files #
 #####################
 
+/.agents/
+/.cursor/
+/.claude/
+/.copilot/
+/.minimax/
+/.trae/
 node_modules/
 playwright/
 test-results/

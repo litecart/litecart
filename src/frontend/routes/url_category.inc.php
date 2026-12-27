@@ -2,9 +2,16 @@
 
 	return [
 		'f:category' => [
-			'pattern' => '#^c/(\d+)(?:/.*)?$#',
-			'controller' => 'app://frontend/pages/category.inc.php',
-			'params' => 'category_id=$1',
+			'resolve' => [
+				'#^c/(\d+)(?:/.*)?$#' => [
+					'controller' => 'app://frontend/pages/category.inc.php',
+					'params' => 'category_id=$1',
+				],
+				'#^.*-c-(\d+)/?$#' => [
+					'controller' => 'app://frontend/pages/category.inc.php',
+					'params' => 'category_id=$1',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,
@@ -25,15 +32,5 @@
 
 				return $link;
 			}
-		],
-
-		'' => [
-			'pattern' => '#^.*-c-(\d+)/?$#',
-			'controller' => 'app://frontend/pages/category.inc.php',
-			'params' => 'category_id=$1',
-			'endpoint' => 'frontend',
-			'options' => [
-				'redirect' => true,
-			],
 		],
 	];

@@ -10,11 +10,11 @@
 
 	$menu_items = [
 		[
-			'title' => t('title_regional_settings', 'Regional Settings'),
-			'description' => t('text_language_currency_and_units', 'Language, currency and units'),
+			'title' => t('title_session_settings', 'Session Settings'),
+			'description' => t('text_language_currency_theme_and_units', 'Language, currency, theme and units'),
 			'icon' => 'icon-globe',
-			'link' => document::href_ilink('regional_settings'),
-			'active' => (route::$selected['resource'] == 'f:regional_settings'),
+			'link' => document::href_ilink('session_settings'),
+			'active' => (route::$selected['resource'] == 'f:session_settings'),
 		],
 	];
 

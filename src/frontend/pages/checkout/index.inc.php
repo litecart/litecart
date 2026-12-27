@@ -199,7 +199,7 @@
 				}
 			}
 
-			if ($error = $order->validate()) {
+			if ($error = $order->validate([], $shipping, $payment)) {
 				throw new Exception($error);
 			}
 

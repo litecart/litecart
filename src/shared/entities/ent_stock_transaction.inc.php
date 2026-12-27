@@ -121,7 +121,7 @@
 
 					database::insert('stock_transactions_contents', [
 						'transaction_id' => (int)$this->data['id'],
-						'stock_item_id' => (int)$content['stock_item_id'],
+						'stock_item_id' => !empty($content['stock_item_id']) ? (int)$content['stock_item_id'] : null,
 					]);
 
 					$this->data['contents'][$key]['id'] = $content['id'] = database::insert_id();
@@ -129,7 +129,7 @@
 
 				database::query(
 					"update ". DB_PREFIX ."stock_transactions_contents
-					set stock_item_id = ". (int)$content['stock_item_id'] .",
+					set stock_item_id = ". (!empty($content['stock_item_id']) ? (int)$content['stock_item_id'] : 'null') .",
 						quantity_adjustment = ". (float)$content['quantity_adjustment'] ."
 					where id = ". (int)$content['id'] ."
 					and transaction_id = ". (int)$this->data['id'] ."

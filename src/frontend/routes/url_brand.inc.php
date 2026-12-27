@@ -2,9 +2,12 @@
 
 	return [
 		'f:brands' => [
-			'pattern' => '#^b/?$#',
-			'controller' => 'app://frontend/pages/brands.inc.php',
-			'params' => 'brand_id=$1',
+			'resolve' => [
+				'#^b/?$#' => [
+					'controller' => 'app://frontend/pages/brands.inc.php',
+					'params' => 'brand_id=$1',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,
@@ -16,9 +19,16 @@
 		],
 
 		'f:brand' => [
-			'pattern' => '#^b/(\d+)(?:/.*)?$#',
-			'controller' => 'app://frontend/pages/brand.inc.php',
-			'params' => 'brand_id=$1',
+			'resolve' => [
+				'#^b/(\d+)(?:/.*)?$#' => [
+					'controller' => 'app://frontend/pages/brand.inc.php',
+					'params' => 'brand_id=$1',
+				],
+				'#^.*-m-(\d+)/?$#' => [
+					'controller' => 'app://frontend/pages/brand.inc.php',
+					'params' => 'brand_id=$1',
+				],
+			],
 			'endpoint' => 'frontend',
 			'options' => [
 				'redirect' => true,
@@ -35,15 +45,5 @@
 
 				return $link;
 			}
-		],
-
-		'' => [
-			'pattern' => '#^.*-m-(\d+)/?$#',
-			'controller' => 'app://frontend/pages/brand.inc.php',
-			'params' => 'brand_id=$1',
-			'endpoint' => 'frontend',
-			'options' => [
-				'redirect' => true,
-			],
 		],
 	];

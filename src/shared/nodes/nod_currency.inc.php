@@ -230,7 +230,7 @@
 			}
 
 			if ($decimals) {
-				list($integers, $fractions) = explode('.', number_format($amount, $decimals, '.', ''));
+				[$integers, $fractions] = explode('.', number_format($amount, $decimals, '.', ''));
 			} else {
 				$integers = $amount;
 				$fractions = 0;

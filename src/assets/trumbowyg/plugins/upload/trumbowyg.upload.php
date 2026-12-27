@@ -27,7 +27,7 @@
 			}
 
 			if (settings::get('image_downsample_size')) {
-				list($width, $height) = explode(',', settings::get('image_downsample_size'));
+				[$width, $height] = explode(',', settings::get('image_downsample_size'));
 				$image->resample($width, $height, 'FIT_ONLY_BIGGER');
 			}
 

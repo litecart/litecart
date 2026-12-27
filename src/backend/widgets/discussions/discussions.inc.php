@@ -145,20 +145,6 @@
 	opacity: .65;
 }
 
-#widget-discussions .topic-category:before {
-	content: '';
-	width: .45em;
-	height: .45em;
-	border-radius: 50%;
-	background: var(--tone);
-}
-
-#widget-discussions .tone-1 { --tone: var(--widget-tone-1); }
-#widget-discussions .tone-2 { --tone: var(--widget-tone-2); }
-#widget-discussions .tone-3 { --tone: var(--widget-tone-3); }
-#widget-discussions .tone-4 { --tone: var(--widget-tone-4); }
-#widget-discussions .tone-5 { --tone: var(--widget-tone-5); }
-
 #widget-discussions .topic-title {
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -210,7 +196,6 @@
 <article id="widget-discussions" class="widget card">
 	<header class="card-header">
 		<div class="card-title">
-			<span class="widget-icon"><?= f::draw_fonticon('icon-comments') ?></span>
 			<?= t('title_most_recent_forum_topics', 'Most Recent Forum Topics') ?>
 		</div>
 
@@ -232,7 +217,7 @@
 				?>
 				<div class="topic">
 					<?php if (!empty($discussion['category'])) { ?>
-						<div class="topic-category tone-<?= (abs(crc32($discussion['category'])) % 5) + 1 ?>">
+						<div class="topic-category">
 							<?= f::escape_html($discussion['category']) ?>
 						</div>
 					<?php } ?>
