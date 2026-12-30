@@ -17,7 +17,26 @@
 
       $this->reset();
 
-      $components = is_array($link) ? $link : parse_url($link);
+      switch (true) {
+
+        case is_string($link):
+        case $link instanceof ent_link:
+
+          if (!$components = parse_url((string)$link)) {
+            trigger_error('Could not parse a malformed URL ('. var_export($link, true) .')', E_USER_WARNING);
+            return;
+          }
+
+          break;
+
+        case is_array($link):
+          $components = $link;
+          break;
+
+        default:
+          trigger_error('Invalid link type ('. gettype($link) .')', E_USER_WARNING);
+          return;
+      }
 
       foreach ($components as $component => $value) {
         $this->$component = $value;

@@ -505,8 +505,8 @@
   Database queries should be line breaked, indented, and presented in lowercase.
 
     $query = database::query(
-      "select * from ". DB_TABLE_NAME ."
-      where id = '". (int)$integrer ."'
+      "select * from ". DB_TABLE_PREFIX ."tablename
+      where id = ". (int)$integrer ."
       ". (isset($string) ? "and string = '". database::input($string) ."'" : "") ."
       limit 1;"
     );
