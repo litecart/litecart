@@ -49,8 +49,8 @@
           'name' => $name,
           'description' => language::translate(__CLASS__.':title_option_description_zone_'.$i, ''),
           'fields' => '',
-          'cost' => $cost,
-          'tax_class_id' => $this->settings['tax_class_id'] + (float)$this->settings['handling_fee'],
+          'cost' => (float)$cost + (float)$this->settings['handling_fee'],
+          'tax_class_id' => $this->settings['tax_class_id'],
           'exclude_cheapest' => false,
         ];
       }
