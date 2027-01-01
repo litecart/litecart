@@ -274,7 +274,7 @@
     // Create translation if it doesn't exist
       if (!$translation = database::fetch($translation_query)) {
         database::query(
-          "insert into ". DB_TABLE_PREFIX ."translations
+          "insert ignore into ". DB_TABLE_PREFIX ."translations
           (code, text_en, html, date_created, date_updated)
           values ('". database::input($code) ."', '". database::input($default, true) ."', '". (($default != strip_tags($default)) ? 1 : 0) ."', '". date('Y-m-d H:i:s') ."', '". date('Y-m-d H:i:s') ."');"
         );
