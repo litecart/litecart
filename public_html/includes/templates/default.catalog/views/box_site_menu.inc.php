@@ -10,10 +10,12 @@
     <?php echo functions::form_draw_form_end(); ?>
 
     <div class="quick-access">
+      <?php if (settings::get('regional_settings_screen')) { ?>
       <a class="regional-setting text-center" href="<?php echo document::href_ilink('regional_settings'); ?>#box-regional-settings" data-toggle="lightbox" data-seamless="true">
         <div class="navbar-icon"><?php echo functions::draw_fonticon('fa-globe'); ?></div>
         <small class="hidden-xs"><?php echo language::$selected['code']; ?> / <?php echo customer::$data['country_code']; ?> / <?php echo currency::$selected['code']; ?></small>
       </a>
+      <?php } ?>
 
       <?php if (settings::get('accounts_enabled')) { ?>
       <a class="account text-center" href="<?php echo document::href_ilink('edit_account'); ?>">
