@@ -22,9 +22,9 @@ waitFor('jQuery', ($) => {
 						+ (numbers ? 10 : 0) + (lowercases ? 10 : 0) + (uppercases ? 10 : 0) + (symbols ? 10 : 0),
 			meter = $('<meter min="0" low="80" high="120" optimum="150" max="150" value="'+ score +'"></meter>').css({
 			position: 'absolute',
-			bottom: '-1em',
+			bottom: '-1rem',
 			width: '100%',
-			height: '1em'
+			height: '1rem'
 		});
 
 		$(this).after(meter);

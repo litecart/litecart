@@ -1009,6 +1009,8 @@ waitFor('jQuery', ($) => {
 		barRadius: 3,
 		lineWidth: 2,
 		pointRadius: 3,
+		showPoints: true,
+		labelStepThreshold: 38,
 		smooth: true,
 		area: false,
 		dashed: false,
@@ -1189,6 +1191,7 @@ waitFor('jQuery', ($) => {
 			this.overlay = svgNode('g', {'class': 'chart-overlay'}, this.svg);
 
 			this.guide = null;
+			this.hoverPoints = null;
 			this.tooltip = null;
 
 			this.drawGrid();
@@ -1236,7 +1239,7 @@ waitFor('jQuery', ($) => {
 		labelStep() {
 			const count = Math.max(1, this.options.labels.length);
 			const band = this.plot.width / count;
-			return Math.max(1, Math.ceil(38 / band));
+			return Math.max(1, Math.ceil(this.options.labelStepThreshold / band));
 		}
 
 		drawGrid() {
@@ -1366,16 +1369,18 @@ waitFor('jQuery', ($) => {
 				if (!this.options.dashed) attributes.pathLength = 1;
 				svgNode('path', attributes, this.data);
 
-				points.forEach((point, index) => {
-					svgNode('circle', {
-						'class': 'chart-point',
-						cx: point.x,
-						cy: point.y,
-						r: pointRadius,
-						style: 'fill: ' + this.colorValue(seriesIndex)
-							+ '; stroke: var(--chart-point-border); animation-delay: ' + (400 + index * 40) + 'ms'
-					}, this.data);
-				});
+				if (this.options.showPoints) {
+					points.forEach((point, index) => {
+						svgNode('circle', {
+							'class': 'chart-point',
+							cx: point.x,
+							cy: point.y,
+							r: pointRadius,
+							style: 'fill: ' + this.colorValue(seriesIndex)
+								+ '; stroke: var(--chart-point-border); animation-delay: ' + (400 + index * 40) + 'ms'
+						}, this.data);
+					});
+				}
 			});
 		}
 
@@ -1417,6 +1422,21 @@ waitFor('jQuery', ($) => {
 			this.guide.setAttribute('y2', this.plot.y + this.plot.height);
 			this.guide.setAttribute('stroke-opacity', 1);
 
+			if (this.options.type === 'line' && !this.options.showPoints) {
+				if (!this.hoverPoints) {
+					this.hoverPoints = this.series.map((series, seriesIndex) => svgNode('circle', {
+						'class': 'chart-hover-point',
+						r: this.options.pointRadius + 1,
+						style: 'fill: ' + this.colorValue(seriesIndex)
+					}, this.overlay));
+				}
+				this.hoverPoints.forEach((point, seriesIndex) => {
+					point.setAttribute('cx', this.x(index));
+					point.setAttribute('cy', this.y(Number(this.series[seriesIndex].data[index]) || 0));
+					point.style.opacity = 1;
+				});
+			}
+
 			this.tooltip.replaceChildren();
 			const title = htmlNode('div', 'chart-tooltip-title', this.tooltip);
 			title.textContent = this.options.labels[index] || '';
@@ -1443,6 +1463,7 @@ waitFor('jQuery', ($) => {
 		hideTooltip() {
 			if (this.tooltip) this.tooltip.classList.remove('chart-tooltip-visible');
 			if (this.guide) this.guide.setAttribute('stroke-opacity', 0);
+			if (this.hoverPoints) this.hoverPoints.forEach((point) => point.style.opacity = 0);
 		}
 
 		// Redraw when the container is resized
@@ -1502,7 +1523,7 @@ waitFor('jQuery', ($) => {
 	function addNotice(text) {
 
 		// The server only renders the container when a notice is queued, so build it when missing
-		let $container = $('.notices');
+		let $container = $('.notices-floating');
 
 		if (!$container.length) {
 			$container = $('<div class="notices notices-floating" role="status" aria-live="polite"></div>').prependTo('#content');

@@ -7,8 +7,8 @@
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: .5em .75em;
-		margin-bottom: .75em;
+		gap: .5rem .75rem;
+		margin-bottom: .75rem;
 	}
 
 	.review-detail-header .name {
@@ -22,13 +22,13 @@
 
 	.review-detail-header .date {
 		color: var(--review-date-color);
-		font-size: .85em;
+		font-size: .85rem;
 	}
 
 	.title {
 		font-weight: 600;
-		font-size: 1.075em;
-		margin-bottom: .35em;
+		font-size: 1.075rem;
+		margin-bottom: .35rem;
 	}
 
 	.description {
@@ -40,8 +40,8 @@
 	.attachments {
 		display: flex;
 		flex-wrap: wrap;
-		gap: .5em;
-		margin-top: 1em;
+		gap: .5rem;
+		margin-top: 1rem;
 	}
 
 	.attachment {
@@ -54,7 +54,7 @@
 		justify-content: center;
 		width: 5rem;
 		height: 5rem;
-		padding: .25em;
+		padding: .25rem;
 		background: var(--site-background);
 		border: var(--review-border-width) solid var(--review-border-color);
 		border-radius: calc(var(--review-radius) / 2);
@@ -74,9 +74,9 @@
 		align-items: center;
 		justify-content: space-between;
 		flex-wrap: wrap;
-		gap: .75em;
-		margin-top: 1.25em;
-		padding-top: 1em;
+		gap: .75rem;
+		margin-top: 1.25rem;
+		padding-top: 1rem;
 		border-top: var(--review-border-width) solid var(--review-border-color);
 	}
 
@@ -88,18 +88,18 @@
 
 	.vote {
 		display: flex;
-		gap: .5em;
+		gap: .5rem;
 	}
 
 	.upvote,
 	.downvote {
 		display: inline-flex;
 		align-items: center;
-		gap: .375em;
-		padding: .25em .75em;
+		gap: .375rem;
+		padding: .25rem .75rem;
 		background: var(--review-vote-background);
 		border: var(--review-border-width) solid var(--review-vote-border-color);
-		border-radius: 2em;
+		border-radius: 2rem;
 		color: var(--review-vote-text-color);
 		text-decoration: none;
 		line-height: 1.5;

@@ -2,7 +2,7 @@
 .divider {
 	display: flex;
 	align-items: center;
-	padding: .5em;
+	padding: .5rem;
 
 	&::before,
 	&::after {
@@ -12,11 +12,11 @@
 	}
 
 	&::before {
-		margin-right: .75em;
+		margin-right: .75rem;
 	}
 
 	&::after {
-		margin-left: .75em;
+		margin-left: .75rem;
 	}
 
 	span::before {

@@ -1,12 +1,13 @@
 /*!
-	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
-	Link: https://www.litecart.net/
+	LiteCore v1.0.0 - Lightweight website core framework built with PHP and HTML.
+	Link: https://www.litecore.dev/
 	License: CC-BY-ND-4.0
-	Author: T. Almroth, LiteCart AB
+	Author: T. Almroth
 */
 
 :root {
 	--page-margin: 10mm;
+	--swatch-border-color: #000;
 }
 
 /* Dark paper
@@ -20,6 +21,7 @@
 	--default-title-color: #1d1d1f;
 	--default-border-color: rgb(0 0 0 / 10%);
 	--table-border-color: rgb(0 0 0 / 10%);
+	--table-row-border-color: #f5f5f5;
 	--table-header-background: transparent;
 	--table-header-text-color: #000;
 	--table-body-background: transparent;
@@ -33,6 +35,8 @@
 	--button-default-background: #ecf1f7;
 	--button-default-background--hover: #e3e9f1;
 	--button-default-background--active: #e3e9f1;
+	--stamp-background: #fff;
+	--stamp-border-color: #000;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -95,7 +99,7 @@
 	flex: 0 1 auto;
 	padding: var(--page-margin);
 	padding-top: 0;
-	font-size: 0.85em;
+	font-size: 0.85rem;
 }
 
 hr {
@@ -182,7 +186,7 @@ hr {
 		position: sticky;
 		top: var(--page-margin);
 		flex-direction: column;
-		font-size: 1em;
+		font-size: 1rem;
 	}
 	#actions .form-label {
 		text-align: start;
@@ -191,7 +195,7 @@ hr {
 	.actions-toggle-btn {
 		display: none;
 		position: fixed;
-		inset-block-start: 1em;
+		inset-block-start: 1rem;
 		inset-inline-end: 0;
 		z-index: 1002;
 	}
@@ -207,7 +211,7 @@ hr {
 		width: 12rem;
 		max-width: 85vw;
 		padding: var(--page-margin);
-		padding-top: 4.5em;
+		padding-top: 4.5rem;
 		background: var(--site-background);
 		box-shadow: 0 0 2rem rgba(0, 0, 0, 0.2);
 		transform: translateX(100%);
@@ -231,11 +235,10 @@ hr {
 	body:not(:has(#actions)) .actions-toggle-btn {
 		display: none;
 	}
-	/* The area around the document follows the theme */
+	/* The colour picker sits on the dark chrome, so its swatch ring uses the accent */
 	html[data-theme=dark],
 	html.theme-dark {
-		--site-background: #1e222a;
-		--default-text-color: #acb6c2;
+		--swatch-border-color: var(--brand-400, #818cf8);
 	}
 	/* The paper of the document is dark in the dark theme */
 	html[data-theme=dark] .page,
@@ -244,6 +247,7 @@ hr {
 		--default-title-color: #fff;
 		--default-border-color: #ffffff26;
 		--table-border-color: #ffffff26;
+		--table-row-border-color: #ffffff26;
 		--table-header-background: transparent;
 		--table-header-text-color: #fff;
 		--table-body-background: transparent;
@@ -256,6 +260,8 @@ hr {
 		--button-default-background: #2f3644;
 		--button-default-background--hover: #39414f;
 		--button-default-background--active: #39414f;
+		--stamp-background: #2f3644;
+		--stamp-border-color: #ffffff40;
 		color: #fff;
 		background: #242934;
 		/* The invoice template draws its boxes with a solid black border, which is
@@ -269,17 +275,31 @@ hr {
 	html.theme-dark .page #fingerprint {
 		border-color: rgba(255, 255, 255, 0.2509803922);
 	}
+	html[data-theme=dark] .page,
+	html.theme-dark .page {
+		/* Template colours are chosen for white paper, so they are toned to suit dark paper */
+	}
+	html[data-theme=dark] .page .template-color,
+	html[data-theme=dark] .page .theme-color,
+	html.theme-dark .page .template-color,
+	html.theme-dark .page .theme-color {
+		background: color-mix(in srgb, var(--template-color, #eee) 22%, #242934);
+	}
+	html[data-theme=dark] .page .border-color,
+	html.theme-dark .page .border-color {
+		border-color: color-mix(in srgb, var(--template-color, #eee) 45%, #242934);
+	}
 }
 @media screen and (prefers-color-scheme: dark) {
 	html:not([data-theme=light]):not(.theme-light) {
-		--site-background: #1e222a;
-		--default-text-color: #acb6c2;
+		--swatch-border-color: var(--brand-400, #818cf8);
 	}
 	html:not([data-theme=light]):not(.theme-light) .page {
 		--default-text-color: #fff;
 		--default-title-color: #fff;
 		--default-border-color: #ffffff26;
 		--table-border-color: #ffffff26;
+		--table-row-border-color: #ffffff26;
 		--table-header-background: transparent;
 		--table-header-text-color: #fff;
 		--table-body-background: transparent;
@@ -292,6 +312,8 @@ hr {
 		--button-default-background: #2f3644;
 		--button-default-background--hover: #39414f;
 		--button-default-background--active: #39414f;
+		--stamp-background: #2f3644;
+		--stamp-border-color: #ffffff40;
 		color: #fff;
 		background: #242934;
 		/* The invoice template draws its boxes with a solid black border, which is
@@ -301,5 +323,15 @@ hr {
 	html:not([data-theme=light]):not(.theme-light) .page #invoice-total .summary,
 	html:not([data-theme=light]):not(.theme-light) .page #fingerprint {
 		border-color: rgba(255, 255, 255, 0.2509803922);
+	}
+	html:not([data-theme=light]):not(.theme-light) .page {
+		/* Template colours are chosen for white paper, so they are toned to suit dark paper */
+	}
+	html:not([data-theme=light]):not(.theme-light) .page .template-color,
+	html:not([data-theme=light]):not(.theme-light) .page .theme-color {
+		background: color-mix(in srgb, var(--template-color, #eee) 22%, #242934);
+	}
+	html:not([data-theme=light]):not(.theme-light) .page .border-color {
+		border-color: color-mix(in srgb, var(--template-color, #eee) 45%, #242934);
 	}
 }

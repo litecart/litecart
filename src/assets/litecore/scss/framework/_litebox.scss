@@ -61,7 +61,7 @@ body.litebox-open {
 		&:not(.litebox-seamless) {
 			padding: var(--gutter-y) var(--gutter-x);
 			background: var(--modal-background, #fff);
-			box-shadow: 0 5px 2em rgb(0 0 0 / 25%);
+			box-shadow: 0 5px 2rem rgb(0 0 0 / 25%);
 		}
 
 		&.litebox-seamless > * {
@@ -71,9 +71,9 @@ body.litebox-open {
 
 	.litebox-close {
 		position: absolute;
-		top: 1em;
-		inset-inline-end: 1em;
-		width: 1em;
+		top: 1rem;
+		inset-inline-end: 1rem;
+		width: 1rem;
 		line-height: 1;
 		font-weight: bold;
 		cursor: pointer;
@@ -91,10 +91,10 @@ body.litebox-open {
 
 	.litebox-previous,
 	.litebox-next {
-		padding: .75em 1em;
+		padding: .75rem 1rem;
 		position: absolute;
 		top: 50%;
-		margin-top: -1.5em;
+		margin-top: -1.5rem;
 		background: rgb(0 0 0 / 33%);
 		color: var(--modal-text-color, #fff);
 		border-radius: var(--border-radius);
@@ -109,11 +109,11 @@ body.litebox-open {
 	}
 
 	.litebox-previous {
-		left: -4em;
+		left: -4rem;
 	}
 
 	.litebox-next {
-		right: -4em;
+		right: -4rem;
 	}
 
 	.litebox-modal > img {
@@ -130,8 +130,8 @@ body.litebox-open {
 
 .litebox-loading {
 	.litebox-loader {
-		border: 2em solid #f3f3f3;
-		border-top: 2em solid #c00;
+		border: 2rem solid #f3f3f3;
+		border-top: 2rem solid #c00;
 		border-radius: 50%;
 		width: 128px;
 		height: 128px;

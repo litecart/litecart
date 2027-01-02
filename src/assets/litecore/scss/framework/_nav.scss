@@ -5,14 +5,14 @@
 .nav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: .25em;
+	gap: .25rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 
 	ul {
-		margin-inline-start: 1em;
-		margin-top: .25em;
+		margin-inline-start: 1rem;
+		margin-top: .25rem;
 		list-style: none;
 		padding: 0;
 
@@ -33,7 +33,7 @@
 	.nav-item {
 		position: relative;
 		display: block;
-		padding: .75em 1em;
+		padding: .75rem 1rem;
 		color: inherit;
 		text-decoration: none;
 		border-radius: var(--border-radius);

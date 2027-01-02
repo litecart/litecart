@@ -5,7 +5,7 @@
 
 	--chart-color: var(--default-text-color, #222);
 	--chart-grid-color: var(--default-border-color, #e3e3e4);
-	--chart-label-color: var(--default-text-color, #666);
+	--chart-label-color: var(--text-muted-color, var(--default-text-color, #666));
 	--chart-series-1: #3ba5c6;
 	--chart-series-2: #7b6cf6;
 	--chart-series-3: #4e90ad;
@@ -63,21 +63,29 @@
 		transform-origin: center;
 	}
 
+	.chart-hover-point {
+		stroke: var(--chart-point-border);
+		stroke-width: 2px;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity .15s ease;
+	}
+
 	.chart-legend {
 		position: absolute;
-		top: -1em;
-  	inset-inline-end: 1em;
+		top: -1rem;
+  	inset-inline-end: 1rem;
 		display: flex;
 		flex-wrap: wrap;
-		gap: .25em 1em;
-		margin-bottom: .75em;
+		gap: .25rem 1rem;
+		margin-bottom: .75rem;
 		font-size: 11px;
 		color: var(--chart-label-color);
 
 		.chart-legend-item {
 			display: inline-flex;
 			align-items: center;
-			gap: .4em;
+			gap: .4rem;
 		}
 
 		.chart-legend-swatch {
@@ -96,7 +104,7 @@
 		position: absolute;
 		z-index: 10;
 		min-width: 120px;
-		padding: .5em .7em;
+		padding: .5rem .7rem;
 		background: var(--chart-tooltip-background);
 		color: var(--chart-tooltip-color);
 		border: 1px solid var(--chart-grid-color);
@@ -116,13 +124,13 @@
 
 		.chart-tooltip-title {
 			font-weight: 600;
-			margin-bottom: .25em;
+			margin-bottom: .25rem;
 		}
 
 		.chart-tooltip-row {
 			display: flex;
 			align-items: center;
-			gap: .5em;
+			gap: .5rem;
 		}
 
 		.chart-tooltip-swatch {

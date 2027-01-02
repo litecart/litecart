@@ -2,7 +2,7 @@
 
 .form-group {
 	display: block;
-	margin-bottom: 1.5em;
+	margin-bottom: 1.5rem;
 
 	&:has([required]) .form-label::after {
 		content: ' *';
@@ -12,11 +12,11 @@
 
 .form-label {
 	display: block;
-	margin-bottom: .25em;
+	margin-bottom: .25rem;
 	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
-	font-size: .75em;
+	font-size: .75rem;
 	color: var(--form-label-text-color, inherit);
 }
 
@@ -35,12 +35,12 @@ label.form-check {
 label.form-check > input {
 	&:is(input), &:is(label) > input {
 		display: inline-block;
-		margin-inline-end: .25em;
+		margin-inline-end: .25rem;
 		background: var(--input-checkbox-background);
 		border: var(--input-border-color);
 		vertical-align: text-bottom;
-		height: 1.33em;
-		width: 1.33em;
+		height: 1.33rem;
+		width: 1.33rem;
 		appearance: none;
 
 		&:checked {
@@ -115,7 +115,7 @@ label.form-check > input {
 
 	&input[type="file"],
 	input[type="file"] {
-		font-size: .9em;
+		font-size: .9rem;
 	}
 
 	&[disabled],
@@ -136,23 +136,23 @@ label.form-check > input {
 
 	.form-input-feedback {
 		position: absolute;
-		inset-inline-end: 1em;
-		top: 3em;
+		inset-inline-end: 1rem;
+		top: 3rem;
 		transform: translateY(-50%);
 		pointer-events: none;
 	}
 }
 
 .form-select {
-	padding-inline-end: 2.5em;
+	padding-inline-end: 2.5rem;
 	appearance: none;
 	user-select: none;
 	cursor: default;
 
 	&:not([multiple]) {
-		background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+		background-image: var(--form-select-arrow, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e"));
 		background-repeat: no-repeat;
-		background-position: right 1em center;
+		background-position: right 1rem center;
 		background-size: 16px 12px;
 	}
 
@@ -212,15 +212,15 @@ label.form-check > input {
 .form-toggle {
 	display: flex;
 	flex-direction: row;
-	padding: .5em var(--input-padding-x);
-	gap: 1em;
+	padding: .5rem var(--input-padding-x);
+	gap: 1rem;
 	overflow: hidden;
 
 	label {
 		flex: 0 0 auto;
 		display: inline-block;
 		border-radius: var(--border-radius);
-		padding: .25em 1em;
+		padding: .25rem 1rem;
 		text-align: center;
 		border: var(--input-border-width) solid transparent;
 
@@ -245,7 +245,7 @@ label.form-check > input {
 	background: var(--input-code-background);
 	color: var(--input-code-text-color);
 	min-height: 320px;
-	font-size: .85em;
+	font-size: .85rem;
 	overflow-y: auto;
 	font-family: Lucida Console, Monospace;
 	white-space: pre-wrap;
@@ -258,7 +258,7 @@ label.form-check > input {
 	overflow: hidden;
 
 	+ .input-group {
-		margin-top: .25em;
+		margin-top: .25rem;
 	}
 
 	.form-input,
@@ -364,7 +364,7 @@ label.form-check > input {
 .form-group > .input-group + .form-input,
 .form-group > .input-group + .form-select,
 .form-group > .input-group + .input-group {
-	margin-top: .25em;
+	margin-top: .25rem;
 }
 
 fieldset[disabled] > :not(legend),
@@ -407,13 +407,13 @@ fieldset[disabled] > :not(legend),
 	align-items: center;
 	list-style: none;
 	padding: 0;
-	font-size: .8em;
+	font-size: .8rem;
 
 	.tag {
 		background: rgba(0, 93, 152, 0.2);
-		padding: 0.25em 0.5em;
-		margin: .25em;
-		border-radius: .25em;
+		padding: 0.25rem 0.5rem;
+		margin: .25rem;
+		border-radius: .25rem;
 		cursor: default;
 
 		.value {
@@ -423,8 +423,8 @@ fieldset[disabled] > :not(legend),
 		.remove {
 			background: rgba(255, 15, 15, 0.4);
 			color: #fff;
-			border-radius: .25em;
-			padding: 0 .25em;
+			border-radius: .25rem;
+			padding: 0 .25rem;
 			cursor: pointer;
 
 			&:hover {
@@ -438,7 +438,7 @@ input[data-toggle="tags"] + .form-input {
 	position: relative;
 
 	.tokens {
-		margin: -.5em;
+		margin: -.5rem;
 		cursor: text;
 	}
 
@@ -447,7 +447,7 @@ input[data-toggle="tags"] + .form-input {
 		background: transparent;
 		border: none;
 		outline: none;
-		padding: .5em .5em;
+		padding: .5rem .5rem;
 	}
 
 	.suggestions {
@@ -456,23 +456,23 @@ input[data-toggle="tags"] + .form-input {
 		z-index: 10;
 		inset-inline: 0;
 		top: 100%;
-		max-height: 12em;
+		max-height: 12rem;
 		overflow-y: auto;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 		background: #fff;
 		border: 1px solid rgba(0, 0, 0, 0.15);
-		border-radius: .25em;
-		box-shadow: 0 .25em .5em rgba(0, 0, 0, 0.15);
-		font-size: .8em;
+		border-radius: .25rem;
+		box-shadow: 0 .25rem .5rem rgba(0, 0, 0, 0.15);
+		font-size: .8rem;
 
 		&.open {
 			display: block;
 		}
 
 		li {
-			padding: .5em;
+			padding: .5rem;
 			cursor: pointer;
 
 			&.active,
@@ -484,7 +484,7 @@ input[data-toggle="tags"] + .form-input {
 }
 
 html[dir="rtl"] .form-select {
-	background-position: left 1em center;
+	background-position: left 1rem center;
 }
 
 label.form-check:hover > input[type="checkbox"]:not([disabled]),

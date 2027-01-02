@@ -70,7 +70,7 @@
 .dots::after {
   content: '';
   display: inline-block;
-  width: 1.5em;
+  width: 1.5rem;
   text-align: left;
   animation: dots 1.4s steps(4, end) infinite;
 }

@@ -2,3 +2,11 @@
 body {
 	background: var(--site-background);
 }
+
+/* Contact details links have a comfortable tap target */
+.phone a,
+.email a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.75rem;
+}

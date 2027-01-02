@@ -8,7 +8,7 @@
 	list-style: none;
 
 	li {
-		margin: .25em 0;
+		margin: .25rem 0;
 
 		ul {
 			margin-inline-start: 18px;
@@ -20,7 +20,7 @@
 :is(ul, menu).list-inline {
 	display: flex;
 	flex-flow: row wrap;
-	gap: 1em;
+	gap: 1rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;

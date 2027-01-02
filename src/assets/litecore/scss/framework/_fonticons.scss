@@ -1,6 +1,6 @@
 
 @font-face {
-	font-display: auto;
+	font-display: swap;
 	font-family: "LiteCore";
 	font-style: normal;
 	font-weight: 400;
@@ -15,14 +15,12 @@
 	font-variant: normal;
 	text-rendering: auto;
 	text-align: center;
-	width: 1em;
-	height: 1em;
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;
 }
 
 .icon-lg {
-	font-size: 1.2em;
+	font-size: 1.2rem;
 }
 .icon-zoom-out:before { content: "\e000"; }
 .icon-zoom-in:before { content: "\e001"; }

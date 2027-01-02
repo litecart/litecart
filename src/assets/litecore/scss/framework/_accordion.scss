@@ -24,10 +24,10 @@
 	.accordion-header {
 		display: flex;
 		align-items: center;
-		gap: .75em;
+		gap: .75rem;
 		width: 100%;
 		margin: 0;
-		padding: .75em 1em;
+		padding: .75rem 1rem;
 		background: var(--accordion-header-background);
 		color: var(--accordion-header-text-color);
 		font-size: inherit;

@@ -3,15 +3,15 @@
 .chips {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--chips-gap, .5em);
+	gap: var(--chips-gap, .5rem);
 }
 
 .chip {
 	display: inline-flex;
 	align-items: center;
 	white-space: nowrap;
-	padding: var(--chip-padding, .333em .833em);
-	font-size: var(--chip-text-size, .85em);
+	padding: var(--chip-padding, .333rem .833rem);
+	font-size: var(--chip-text-size, .85rem);
 	font-weight: var(--chip-text-weight, 500);
 	color: var(--chip-text-color, var(--default-text-color));
 	background: var(--chip-background, var(--card-background));

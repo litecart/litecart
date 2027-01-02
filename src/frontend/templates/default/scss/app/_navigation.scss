@@ -5,9 +5,9 @@
 		color: var(--navigation-text-color);
 
 		.code {
-			font-size: 0.8em;
+			font-size: 0.8rem;
 			background: var(--code-background);
-			padding: .25em .5em;
+			padding: .25rem .5rem;
 			text-transform: none;
 		}
 	}
@@ -22,7 +22,7 @@
 		.theme-toggle-dark {
 			display: inline-flex;
 			align-items: center;
-			gap: .35em;
+			gap: .35rem;
 		}
 
 		.theme-toggle-dark {
@@ -34,7 +34,7 @@
 		.dropdown-menu {
 			left: 0;
 			right: 0;
-			padding: .5em 0;
+			padding: .5rem 0;
 
 			@media (width >= 576px) {
 				// width: 400px;
@@ -43,8 +43,8 @@
 		}
 
 		.search-suggestions-header {
-			padding: .5em 1em .25em;
-			font-size: .7em;
+			padding: .5rem 1rem .25rem;
+			font-size: .7rem;
 			font-weight: 600;
 			text-transform: uppercase;
 			letter-spacing: .06em;
@@ -64,8 +64,8 @@
 		.search-suggestion-link {
 			display: flex;
 			align-items: center;
-			gap: .75em;
-			padding: .55em 1em;
+			gap: .75rem;
+			padding: .55rem 1rem;
 			color: inherit;
 			text-decoration: none;
 			transition: background-color 120ms ease-out;
@@ -95,7 +95,7 @@
 			border-radius: var(--border-radius);
 			background: var(--input-background);
 			color: var(--color-stock-unavailable);
-			font-size: 1.1em;
+			font-size: 1.1rem;
 			flex-shrink: 0;
 		}
 
@@ -117,8 +117,8 @@
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			gap: .35em;
-			padding: 1.5em 1em;
+			gap: .35rem;
+			padding: 1.5rem 1rem;
 			text-align: center;
 			color: var(--color-stock-unavailable);
 			opacity: .75;
@@ -127,7 +127,7 @@
 		}
 
 		.search-suggestions-empty-icon {
-			font-size: 1.6em;
+			font-size: 1.6rem;
 			opacity: .55;
 		}
 
@@ -137,7 +137,7 @@
 		}
 
 		.search-suggestions-empty-hint {
-			font-size: .85em;
+			font-size: .85rem;
 			opacity: .8;
 		}
 
@@ -146,7 +146,7 @@
 		}
 
 		@media (width >= 768px) {
-			margin: 0 1em;
+			margin: 0 1rem;
 		}
 	}
 
@@ -154,7 +154,7 @@
 		order: -1;
 
 		form {
-			padding: 0.5em;
+			padding: 0.5rem;
 		}
 	}
 
@@ -354,6 +354,6 @@ html.dark-mode #site-navigation .theme-toggle-button {
 	#site-navigation .categories .dropdown-menu {
 		flex-wrap: wrap;
 		max-height: 250px;
-		gap: 0 1.5em;
+		gap: 0 1.5rem;
 	}
 }

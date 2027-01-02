@@ -11,14 +11,15 @@
 	overflow: hidden;
 	background: var(--sidebar-background);
 	box-shadow: 0 1px 1rem rgb(0 0 0 / 5%);
-	padding: 1em;
-	gap: 1em;
+	padding: 1rem;
+	gap: 1rem;
 
 	.sidebar-content {
 		flex: 1 1 auto;
 		overflow-y: auto;
 		min-height: 0;
-		padding: 1em 0;
+		padding: 0 .5rem;
+		margin: 0 -.5rem;
 		--scrollbar-thumb-background: #ddd;
 		--scrollbar-track-background: transparent;
 		::-moz-scrollbar-button,
@@ -35,9 +36,9 @@
 	.platform {
 		display: flex;
 		flex-direction: row;
-		gap: 1em;
+		gap: 1rem;
 		align-items: center;
-		padding: .5em;
+		padding: .5rem;
 		color: var(--copyright-text-color);
 		border: 1px solid transparent;
 		border-radius: var(--border-radius);
@@ -53,13 +54,13 @@
 		}
 
 		img {
-			width: 2em;
-			height: 2em;
-			padding: .25em;
+			width: 2rem;
+			height: 2rem;
+			padding: .25rem;
 			border: 1px solid var(--default-border-color, #ccc);
 			border-radius: var(--border-radius);
 			line-height: 1;
-			font-size: 1.5em;
+			font-size: 1.5rem;
 			background: var(--whitespace-color);
 		}
 
@@ -71,7 +72,7 @@
 	}
 
 	.copyright {
-		font-size: .75em;
+		font-size: .75rem;
 		color: var(--copyright-text-color);
 		text-align: center;
 
@@ -115,7 +116,9 @@
 		z-index: 1001;
 		width: var(--sidebar-width);
 		max-width: 85vw;
-		height: auto;
+		height: 100vh;
+		// The sticky rule's align-self would size the fixed drawer to its content
+		align-self: auto;
 		transform: translateX(-100%);
 		// A closed drawer is out of sight and out of the way of the keyboard.
 		// The visibility waits for the slide out, so the drawer is seen on its way
@@ -158,43 +161,111 @@
 
 /* Compact mode
  *
- * The sidebar is folded to its icons on a wide screen. On a narrow screen it
- * is a drawer, and there is nothing to fold.
+ * The sidebar is folded to an icon rail on a wide screen. On a narrow screen
+ * it is a drawer, and there is nothing to fold.
  */
 
 @media (width >= 1024px) {
 
 	#sidebar:has(#sidebar-compact-toggle:checked) {
-		flex-basis: auto;
+		flex-basis: 3.5rem;
 		padding: 0;
 
-		.app {
-			&:hover {
-				transform: scale(1.25);
-			}
-			> a {
-				text-align: center;
-				padding: 0 .25em;
-			}
-			.app-icon {
-				font-size: 1.5em;
-			}
-		}
-
-		.group > .title {
+		.sidebar-header,
+		.sidebar-footer {
 			display: none;
 		}
 
-		.name, .docs, .app-toggle {
-			display: none;
+		.sidebar-content {
+			padding-block: .5rem;
+			// A rail shows no scrollbar, but the list still scrolls with the wheel
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
 		}
 
-		.logotype,
-		.filter,
-		//.platform .name,
-		.platform,
-		.copyright {
-			display: none;
+		#sidebar-menu {
+			padding: 0 .5rem;
+
+			.group {
+				padding-block: .25rem;
+
+				+ .group {
+					border-top: 1px solid var(--default-border-color);
+				}
+
+				> .title {
+					display: none;
+				}
+			}
+
+			.apps {
+				display: flex;
+				flex-direction: column;
+				gap: .125rem;
+			}
+
+			.app {
+				margin: 0;
+				border: 0;
+				overflow: visible;
+
+				> a {
+					width: 2.5rem;
+					height: 2.5rem;
+					margin-inline: auto;
+					padding: 0;
+					justify-content: center;
+					gap: 0;
+				}
+
+				.app-icon {
+					padding: 0;
+					margin: 0;
+					aspect-ratio: auto;
+					font-size: 1.5rem;
+					background: transparent;
+					color: var(--sidebar-icon-color);
+					transition: color 120ms ease, transform 120ms ease;
+				}
+
+				> a:hover .app-icon {
+					color: var(--sidebar-text-color--hover);
+				}
+
+				> a:active .app-icon {
+					transform: scale(.9);
+				}
+
+				> a:focus-visible {
+					outline: 2px solid var(--accent-color);
+					outline-offset: -2px;
+				}
+			}
+
+			.app.active {
+				margin: 0;
+
+				&::before {
+					inset-block: .5rem;
+					border-radius: 3px;
+				}
+
+				> a,
+				> a:hover {
+					background: color-mix(in lab, var(--accent-color) 12%, transparent);
+				}
+
+				.app-icon {
+					color: var(--accent-color);
+				}
+			}
+
+			.name, .docs, .app-toggle {
+				display: none;
+			}
 		}
 	}
 }
@@ -216,18 +287,18 @@
 
 	a {
 		display: block;
-		padding: .25em .5em;
+		padding: .25rem .5rem;
 		text-decoration: none;
 		color: inherit;
 	}
 
 	.group {
 		margin: 0;
-		padding: .5em 0;
+		padding: .5rem 0;
 		list-style: none;
 
 		> .title {
-			font-size: .8em;
+			font-size: .8rem;
 			text-transform: uppercase;
 			font-weight: 500;
 			letter-spacing: .25pt;
@@ -238,35 +309,34 @@
 		position: relative;
 		display: block;
 		border: var(--sidebar-app-border-size) solid transparent;
-		margin: -.25em 0;
+		margin: -.25rem 0;
 		border-radius: var(--border-radius);
 		transition: all 100ms linear;
 		overflow: hidden;
 
 		&.active > a {
-			padding: .25em .5em;
+			padding: .25rem .5rem;
 		}
 
 		> a {
-			padding: .25em .5em;
+			padding: .25rem .5rem;
 			padding-inline-start: 0;
 			transition: linear 100ms all;
 			display: flex;
 			align-items: center;
-			gap: .35em;
+			gap: .35rem;
 			border: var(--sidebar-app-border-size) solid transparent;
 			border-radius: var(--border-radius);
 
 			&:hover {
-				padding: .25em .5em;
+				padding: .25rem .5rem;
 				background: var(--sidebar-app-background--hover);
-				border: var(--sidebar-app-border-size) solid var(--app-color);
-				background: transparent;
+				border-color: transparent;
 				color: var(--sidebar-text-color--hover);
 			}
 
 			.icon-stack {
-				font-size: 1em;
+				font-size: 1rem;
 			}
 
 			// Disclosure toggle: chevron glyph indicates if the app has docs
@@ -276,6 +346,8 @@
 				flex: 0 0 auto;
 				margin-inline-start: auto;
 				opacity: .6;
+				width: 1em;
+				height: 1em;
 				// The glyph sits on the text baseline, so the line height of the
 				// row would drop it to the bottom of the box. A line height of
 				// one keeps it in the middle of the box.
@@ -301,11 +373,6 @@
 
 		&:hover > a > .app-toggle {
 			opacity: 1;
-		}
-
-		.app-icon {
-			background: var(--app-icon-background);
-			color: var(--app-color);
 		}
 
 		> a > .name {
@@ -345,30 +412,34 @@
 					border: 1px solid transparent;
 					border-radius: var(--border-radius);
 					opacity: 0;
-					transform: translateY(-.25em);
+					transform: translateY(-.25rem);
 					transition: opacity .2s ease, transform .2s ease;
 
-					&:hover,
-					&:active {
-						border-color: color-mix(in lab, var(--app-color) 50%, transparent 100%);
+					&:hover {
+						//background: var(--sidebar-doc-background--hover);
+						border-color: color-mix(in lab, var(--accent-color) 35%, transparent);
 					}
 
 					&.active {
-						background: color-mix(in lab, var(--app-color) 15%, transparent 100%);
-						border-color: color-mix(in lab, var(--app-color) 50%, transparent 100%);
+						//background: color-mix(in lab, var(--accent-color) 14%, transparent);
+						border-color: color-mix(in lab, var(--accent-color) 45%, transparent);
+
+						a:before {
+							color: var(--accent-color);
+						}
 					}
 
 					a {
-						padding: .15em 1em;
+						padding: .15rem 1rem;
 						margin: -2px 0;
 						&:before {
 							content: '■ ';
 							//color: var(--app-color);
 							color: var(--sidebar-bullet-color);
-							padding: 0 .25em;
+							padding: 0 .25rem;
 						}
 						.name {
-							margin-inline-start: .75em;
+							margin-inline-start: .75rem;
 						}
 					}
 				}
@@ -380,7 +451,7 @@
 		&.expanded > .docs,
 		.docs.filtered {
 			grid-template-rows: 1fr;
-			padding-block: .5em;
+			padding-block: .5rem;
 			visibility: visible;
 
 			> .doc-list > .doc {
@@ -398,20 +469,15 @@
 
 		// Active-route styling only (not for click-toggled peers)
 		&.active {
-			margin: .25em 0;
+			margin: .25rem 0;
 
 			a {
-				padding: .25em .5em;
+				padding: .25rem .5rem;
 			}
 
 			> a {
-				background: color-mix(in lab,var(--app-color) 25%,transparent);
+				background: color-mix(in lab, var(--accent-color) 12%, transparent);
 				border-radius: var(--border-radius);
-
-				.name {
-					font-weight: 500;
-					margin-inline-start: .75em;
-				}
 			}
 		}
 

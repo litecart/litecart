@@ -18,7 +18,7 @@
 			scrollbar-width: auto;
 
 			&::-webkit-scrollbar {
-				height: 0.5em;
+				height: 0.5rem;
 
 				* {
 					background: transparent;
@@ -36,17 +36,17 @@
 	button[name="right"] {
 		position: absolute;
 		top: 40%;
-		width: 3em;
-		height: 3em;
+		width: 3rem;
+		height: 3rem;
 		border-radius: var(--border-radius);
 		padding: 0;
 
 		&[name="left"] {
-			inset-inline-start: 1em;
+			inset-inline-start: 1rem;
 		}
 
 		&[name="right"] {
-			inset-inline-end: 1em;
+			inset-inline-end: 1rem;
 		}
 	}
 }

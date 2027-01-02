@@ -122,7 +122,7 @@ window.waitFor = (objectName, callback, waitTime=50, retries=100) => {
 	}
 
 	if (typeof(window[objectName]) !== 'undefined') {
-		callback(window[objectName]);
+		setTimeout(() => callback(window[objectName]), 0); // Run each callback in its own task
 
 	} else if (retries > 0) {
 
@@ -1546,7 +1546,7 @@ waitFor('jQuery', ($) => {
 
 	// Auto-dismiss after 20s, error notices stay until the user dismisses them
 	window._noticesTimeoutId = window.setTimeout(function() {
-		$('.notices').each(function() {
+		$('.notices:not(.notices-static)').each(function() {
 			const $bar = $(this);
 			const $dismiss = $bar.find('.notice:not(.notice-danger)');
 			// Nothing to dismiss, drop an empty bar
@@ -1599,6 +1599,12 @@ waitFor('jQuery', ($) => {
 // Off-Canvas Sidebar (data-toggle="offcanvas")
 waitFor('jQuery', ($) => {
 
+	const close = function() {
+		$('.navbar.expanded').removeClass('expanded');
+		$('body').removeClass('offcanvas-open').css('overflow', '');
+		$('[data-toggle="offcanvas"]').attr('aria-expanded', false);
+	};
+
 	$('[data-toggle="offcanvas"]').on('click', function() {
 		const $navbar = $(this).closest('.navbar');
 		const $button = $(this);
@@ -1607,6 +1613,14 @@ waitFor('jQuery', ($) => {
 		$('body').toggleClass('offcanvas-open', isExpanded);
 		$('body').css('overflow', isExpanded ? 'hidden' : '');
 		$button.attr('aria-expanded', isExpanded);
+	});
+
+	$(document).on('click', '#navbar-backdrop', close);
+
+	$(document).on('keydown', function(e) {
+		if (e.key === 'Escape' && $('body').hasClass('offcanvas-open')) {
+			close();
+		}
 	});
 
 });
@@ -1635,9 +1649,9 @@ waitFor('jQuery', ($) => {
 						+ (numbers ? 10 : 0) + (lowercases ? 10 : 0) + (uppercases ? 10 : 0) + (symbols ? 10 : 0),
 			meter = $('<meter min="0" low="80" high="120" optimum="150" max="150" value="'+ score +'"></meter>').css({
 			position: 'absolute',
-			bottom: '-1em',
+			bottom: '-1rem',
 			width: '100%',
-			height: '1em'
+			height: '1rem'
 		});
 
 		$(this).after(meter);
@@ -1913,7 +1927,7 @@ window.waitFor = (objectName, callback, waitTime=25, retries=200) => {
 	}
 
 	if (typeof(window[objectName]) !== 'undefined') {
-		callback(window[objectName]);
+		setTimeout(() => callback(window[objectName]), 0); // Run each callback in its own task
 
 	} else if (retries > 0) {
 

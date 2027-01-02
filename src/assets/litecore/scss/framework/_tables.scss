@@ -14,13 +14,13 @@
 		border-bottom: var(--table-border-width) solid var(--table-border-color);
 		tr {
 			th {
-				padding: .75em 1em;
+				padding: .75rem 1rem;
 				vertical-align: bottom;
 				text-align: start;
 				font-weight: 500;
 				text-transform: uppercase;
 				letter-spacing: 0.06em;
-				font-size: .8em;
+				font-size: .8rem;
 			}
 
 			td {
@@ -39,7 +39,7 @@
 	}
 
 	td, th {
-		padding: .75em 1em;
+		padding: .75rem 1rem;
 
 		&:first-child {
 			padding-inline-start: var(--gutter-x);
@@ -71,7 +71,7 @@
 		}
 
 		td {
-			padding: 1em;
+			padding: 1rem;
 		}
 	}
 
@@ -93,7 +93,7 @@
 
 	&.data-table {
 		white-space: nowrap;
-		margin-bottom: .5em;
+		margin-bottom: .5rem;
 		display: inline-table;
 
 		thead {
@@ -137,7 +137,7 @@
 			&.link {
 				display: inline-block;
 				background: var(--table-link-background);
-				padding: .15em .75em;
+				padding: .15rem .75rem;
 				line-height: 1.5;
 				border-radius: var(--border-radius);
 				box-shadow: var(--table-link-shadow);
@@ -175,6 +175,6 @@
 
 .table {
 	:not(.btn-group) > .btn + .btn {
-		margin-inline-start: 1em;
+		margin-inline-start: 1rem;
 	}
 }

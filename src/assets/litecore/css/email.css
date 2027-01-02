@@ -1,8 +1,8 @@
 /*!
-	LiteCart v3.0.0 - Superfast, lightweight e-commerce platform built built with for simplicity.
-	Link: https://www.litecart.net/
+	LiteCore v1.0.0 - Lightweight website core framework built with PHP and HTML.
+	Link: https://www.litecore.dev/
 	License: CC-BY-ND-4.0
-	Author: T. Almroth, LiteCart AB
+	Author: T. Almroth
 */
 
 body {
@@ -45,13 +45,13 @@ table td {
 
 .content {
 	background: #fff;
-	border-radius: 0.5em;
+	border-radius: 0.5rem;
 	box-sizing: border-box;
 	display: block;
 	margin: 0 auto;
 	max-width: 640px;
 	padding: 15px;
-	box-shadow: 0 0 1em rgba(0, 0, 0, 0.1254901961);
+	box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1254901961);
 }
 
 .main {
@@ -129,7 +129,7 @@ a {
 	font-size: 14px;
 	font-weight: bold;
 	margin: 0;
-	padding: 0.5em 1em;
+	padding: 0.5rem 1rem;
 	text-decoration: none;
 	text-transform: capitalize;
 }

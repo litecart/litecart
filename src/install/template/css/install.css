@@ -31,7 +31,7 @@ body {
 }
 
 header {
-	margin: 2em 0;
+	margin: 2rem 0;
 }
 
 main {
@@ -39,14 +39,14 @@ main {
 }
 
 footer {
-	font-size: 0.8em;
+	font-size: 0.8rem;
 	color: #999;
 }
 
 #logotype {
 	max-width: 300px;
 	max-height: 100px;
-	margin-bottom: 2em;
+	margin-bottom: 2rem;
 }
 
 .glass-edges {
@@ -138,12 +138,12 @@ input[name=development_type] {
 }
 
 input[name=development_type] + div .type {
-	font-size: 1.5em;
+	font-size: 1.5rem;
 	line-height: 1.5em;
 }
 
 input[name=development_type] + div .title {
-	font-size: 1.25em;
+	font-size: 1.25rem;
 	font-weight: bold;
 }
 

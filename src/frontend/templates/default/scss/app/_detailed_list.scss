@@ -6,8 +6,8 @@
 	&-item {
 		display: flex;
 		align-items: center;
-		gap: .8em;
-		padding: .75em .9em;
+		gap: .8rem;
+		padding: .75rem .9rem;
 		background: var(--account-link-background);
 		border: 1px solid var(--account-link-border-color);
 		border-radius: var(--border-radius);
@@ -71,19 +71,19 @@
 	}
 
 	&-title {
-		font-size: .96em;
+		font-size: .96rem;
 		font-weight: 600;
 	}
 
 	&-description {
-		font-size: .82em;
+		font-size: .82rem;
 		line-height: 1.35;
 		color: var(--account-link-description-text-color);
 	}
 
 	&-chevron {
 		color: var(--account-link-chevron-color);
-		font-size: .85em;
+		font-size: .85rem;
 		transition: transform 125ms linear, color 125ms linear;
 	}
 }

@@ -1,11 +1,11 @@
 .empty {
-    padding: 4em 2em;
+    padding: 4rem 2rem;
     border-radius: var(--border-radius);
     background: var(--empty-background, #f7f8f9);
     color: var(--empty-text-color, #66758c);
 
-    .empty-icon { font-size: 2.5em; }
-    .empty-title { font-size: 1.25em; margin: .5em auto; }
-    .empty-description { margin: .5em auto; }
-    .empty-action { margin: .5em auto; }
+    .empty-icon { font-size: 2.5rem; }
+    .empty-title { font-size: 1.25rem; margin: .5rem auto; }
+    .empty-description { margin: .5rem auto; }
+    .empty-action { margin: .5rem auto; }
 }

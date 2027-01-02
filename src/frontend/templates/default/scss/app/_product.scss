@@ -18,9 +18,9 @@
 		flex: 0 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: .5em;
+		gap: .5rem;
 		width: 80px;
-		max-height: 30em;
+		max-height: 30rem;
 		overflow-y: auto;
 	}
 
@@ -31,7 +31,7 @@
 
 		.sticker {
 			color: var(--sticker-text-color);
-			top: 1em;
+			top: 1rem;
 			padding: 0.5rem 1rem;
 			position: absolute;
 			text-transform: uppercase;
@@ -76,11 +76,11 @@
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
-			font-size: 2em;
+			font-size: 2rem;
 			color: var(--sticker-text-color);
 			background-color: var(--overlay-dark);
 			border-radius: 50%;
-			padding: 0.25em;
+			padding: 0.25rem;
 			line-height: 1;
 
 			.video-icon:hover {
@@ -90,10 +90,10 @@
 	}
 
 	#price .price-tag {
-		font-size: 1.75em;
+		font-size: 1.75rem;
 
 		.regular-price {
-			font-size: 0.75em;
+			font-size: 0.75rem;
 		}
 
 		.final-price {
@@ -103,7 +103,11 @@
 
 	.tax {
 		color: var(--default-text-color);
-		opacity: 0.6;
+		opacity: 0.8;
+
+		.tax {
+			opacity: 1;
+		}
 	}
 
 	.stock-available {
@@ -125,13 +129,14 @@
 	}
 
 	.social-bookmarks {
-		font-size: .8em;
+		font-size: .8rem;
 		display: flex;
-		gap: 1em;
+		gap: 1rem;
 		flex-wrap: wrap;
 
 		.btn {
 			display: inline-flex;
+			gap: 0;
 			border-radius: var(--border-radius);
 			line-height: 1;
 			background: var(--social-button-background);
@@ -150,13 +155,13 @@
 			}
 
 			.icon {
-				padding: .5em 1em;
+				padding: .5rem 1rem;
 				width: auto;
 				height: auto;
 			}
 			.description {
-				background: #fff;
-				padding: .5em .75em;
+				background: var(--default-background);
+				padding: .5rem .75rem;
 				flex-grow: 1;
 			}
 		}
@@ -196,14 +201,14 @@
 		}
 
 		.form-group {
-			margin-bottom: .5em;
+			margin-bottom: .5rem;
 		}
 	}
 
 	.rate-now {
 		display: inline-flex;
 		flex-direction: row-reverse;
-		gap: .25em;
+		gap: .25rem;
 
 		input[name="rating"] { display: none; }
 
@@ -235,9 +240,9 @@
 		.card-subtitle {
 			display: flex;
 			align-items: center;
-			gap: .75em;
-			margin-top: .5em;
-			font-size: .9em;
+			gap: .75rem;
+			margin-top: .5rem;
+			font-size: .9rem;
 		}
 
 		.card-subtitle .rating {
@@ -251,14 +256,14 @@
 		.reviews {
 			display: flex;
 			flex-direction: column;
-			gap: 1em;
+			gap: 1rem;
 		}
 
 		.review {
 			display: grid;
 			grid-template-columns: var(--review-avatar-size) minmax(0, 1fr);
-			gap: .875em;
-			padding: 1.25em;
+			gap: .875rem;
+			padding: 1.25rem;
 			background: var(--review-background);
 			color: var(--review-text-color);
 			border: var(--review-border-width) solid var(--review-border-color);
@@ -275,7 +280,7 @@
 			color: var(--review-avatar-text-color);
 			border-radius: 50%;
 			font-weight: 500;
-			font-size: 1.125em;
+			font-size: 1.125rem;
 			user-select: none;
 		}
 
@@ -287,7 +292,7 @@
 			display: flex;
 			align-items: center;
 			flex-wrap: wrap;
-			gap: .5em .75em;
+			gap: .5rem .75rem;
 		}
 
 		.review .name {
@@ -301,13 +306,13 @@
 
 		.review .date {
 			color: var(--review-date-color);
-			font-size: .85em;
+			font-size: .85rem;
 		}
 
 		.review .title {
 			font-weight: 600;
-			font-size: 1.075em;
-			margin: .5em 0 .25em;
+			font-size: 1.075rem;
+			margin: .5rem 0 .25rem;
 		}
 
 		.review .description {
@@ -318,19 +323,19 @@
 
 		.review .vote {
 			display: flex;
-			gap: .5em;
-			margin-top: .875em;
+			gap: .5rem;
+			margin-top: .875rem;
 		}
 
 		.review .upvote,
 		.review .downvote {
 			display: inline-flex;
 			align-items: center;
-			gap: .375em;
-			padding: .25em .75em;
+			gap: .375rem;
+			padding: .25rem .75rem;
 			background: var(--review-vote-background);
 			border: var(--review-border-width) solid var(--review-vote-border-color);
-			border-radius: 2em;
+			border-radius: 2rem;
 			color: var(--review-vote-text-color);
 			text-decoration: none;
 			line-height: 1.5;
@@ -356,8 +361,8 @@
 		.review .attachments {
 			display: flex;
 			flex-wrap: wrap;
-			gap: .5em;
-			margin-top: .875em;
+			gap: .5rem;
+			margin-top: .875rem;
 		}
 
 		.review .attachment {
@@ -370,7 +375,7 @@
 			justify-content: center;
 			width: 5rem;
 			height: 5rem;
-			padding: .25em;
+			padding: .25rem;
 			background: var(--site-background);
 			border: var(--review-border-width) solid var(--review-border-color);
 			border-radius: calc(var(--review-radius) / 2);
@@ -389,8 +394,8 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			gap: .5em;
-			padding: 2.5em 1em;
+			gap: .5rem;
+			padding: 2.5rem 1rem;
 			text-align: center;
 			color: var(--review-date-color);
 
@@ -405,7 +410,7 @@
 		}
 
 		.reviews-pagination {
-			margin-top: 1.5em;
+			margin-top: 1.5rem;
 		}
 	}
 }

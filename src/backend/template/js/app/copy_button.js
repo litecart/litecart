@@ -33,7 +33,7 @@ waitFor('jQuery', ($) => {
 	function addNotice(text) {
 
 		// The server only renders the container when a notice is queued, so build it when missing
-		let $container = $('.notices');
+		let $container = $('.notices-floating');
 
 		if (!$container.length) {
 			$container = $('<div class="notices notices-floating" role="status" aria-live="polite"></div>').prependTo('#content');

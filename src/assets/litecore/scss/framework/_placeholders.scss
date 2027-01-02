@@ -9,3 +9,12 @@
 	color: var(--placeholder-text-color, #666);
 	background: var(--placeholder-background, transparent);
 }
+
+/* Reserve the height before Placeholder.js calculates it */
+.placeholder[data-aspect-ratio="3:1"] {
+	aspect-ratio: 3 / 1;
+}
+
+.placeholder[data-aspect-ratio="2:1"] {
+	aspect-ratio: 2 / 1;
+}

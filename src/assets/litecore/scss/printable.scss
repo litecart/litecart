@@ -1,5 +1,6 @@
 :root {
 	--page-margin: 10mm;
+	--swatch-border-color: #000;
 }
 
 /* Dark paper
@@ -12,6 +13,7 @@
 	--default-title-color: #fff;
 	--default-border-color: #ffffff26;
 	--table-border-color: #ffffff26;
+	--table-row-border-color: #ffffff26;
 	--table-header-background: transparent;
 	--table-header-text-color: #fff;
 	--table-body-background: transparent;
@@ -24,6 +26,8 @@
 	--button-default-background: #2f3644;
 	--button-default-background--hover: #39414f;
 	--button-default-background--active: #39414f;
+	--stamp-background: #2f3644;
+	--stamp-border-color: #ffffff40;
 
 	color: #fff;
 	background: #242934;
@@ -35,6 +39,15 @@
 	#fingerprint {
 		border-color: #ffffff40;
 	}
+
+	/* Template colours are chosen for white paper, so they are toned to suit dark paper */
+	.template-color,
+	.theme-color {
+		background: color-mix(in srgb, var(--template-color, #eee) 22%, #242934);
+	}
+	.border-color {
+		border-color: color-mix(in srgb, var(--template-color, #eee) 45%, #242934);
+	}
 }
 
 .page {
@@ -43,6 +56,7 @@
 	--default-title-color: #1d1d1f;
 	--default-border-color: rgb(0 0 0 / 10%);
 	--table-border-color: rgb(0 0 0 / 10%);
+	--table-row-border-color: #f5f5f5;
 	--table-header-background: transparent;
 	--table-header-text-color: #000;
 	--table-body-background: transparent;
@@ -56,6 +70,8 @@
 	--button-default-background: #ecf1f7;
 	--button-default-background--hover: #e3e9f1;
 	--button-default-background--active: #e3e9f1;
+	--stamp-background: #fff;
+	--stamp-border-color: #000;
 
 	position: relative;
 	display: flex;
@@ -120,7 +136,7 @@
 		flex: 0 1 auto;
 		padding: var(--page-margin);
 		padding-top: 0;
-		font-size: .85em;
+		font-size: .85rem;
 	}
 }
 
@@ -206,7 +222,7 @@ hr {
 		position: sticky;
 		top: var(--page-margin);
 		flex-direction: column;
-		font-size: 1em;
+		font-size: 1rem;
 
 		// The actions are in a column of their own, so they are read from the left
 		.form-label {
@@ -218,7 +234,7 @@ hr {
 	.actions-toggle-btn {
 		display: none;
 		position: fixed;
-		inset-block-start: 1em;
+		inset-block-start: 1rem;
 		inset-inline-end: 0;
 		z-index: 1002;
 	}
@@ -237,7 +253,7 @@ hr {
 			padding: var(--page-margin);
 			// The button that pulled the actions in stays in the corner, so the
 			// content starts below it
-			padding-top: 4.5em;
+			padding-top: 4.5rem;
 			background: var(--site-background);
 			box-shadow: 0 0 2rem rgb(0 0 0 / 20%);
 			transform: translateX(100%);
@@ -268,11 +284,10 @@ hr {
 		display: none;
 	}
 
-	/* The area around the document follows the theme */
+	/* The colour picker sits on the dark chrome, so its swatch ring uses the accent */
 	html[data-theme="dark"],
 	html.theme-dark {
-		--site-background: #1e222a;
-		--default-text-color: #acb6c2;
+		--swatch-border-color: var(--brand-400, #818cf8);
 	}
 
 	/* The paper of the document is dark in the dark theme */
@@ -283,8 +298,7 @@ hr {
 
 	@media (prefers-color-scheme: dark) {
 		html:not([data-theme="light"]):not(.theme-light) {
-			--site-background: #1e222a;
-			--default-text-color: #acb6c2;
+			--swatch-border-color: var(--brand-400, #818cf8);
 		}
 
 		html:not([data-theme="light"]):not(.theme-light) .page {

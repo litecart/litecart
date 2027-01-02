@@ -15,16 +15,16 @@
 	display: flex;
 	font-size: 12px;
 	justify-content: center;
-	margin: 1.5em 0;
+	margin: 1.5rem 0;
 	width: 100%;
 }
 
 .strikethrough-divider::before {
-	margin-inline-end: 1em;
+	margin-inline-end: 1rem;
 }
 
 .strikethrough-divider::after {
-	margin-inline-start: 1em;
+	margin-inline-start: 1rem;
 }
 
 .strikethrough-divider::after,

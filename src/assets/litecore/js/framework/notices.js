@@ -2,7 +2,7 @@ waitFor('jQuery', ($) => {
 
 	// Auto-dismiss after 20s, error notices stay until the user dismisses them
 	window._noticesTimeoutId = window.setTimeout(function() {
-		$('.notices').each(function() {
+		$('.notices:not(.notices-static)').each(function() {
 			const $bar = $(this);
 			const $dismiss = $bar.find('.notice:not(.notice-danger)');
 			// Nothing to dismiss, drop an empty bar

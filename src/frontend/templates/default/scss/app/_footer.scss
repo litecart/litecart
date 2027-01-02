@@ -5,7 +5,7 @@
 
 
 	clear: both;
-	margin-top: 1em;
+	margin-top: 1rem;
 	background: var(--footer-background);
 	color: var(--footer-text-color);
 	box-shadow: var(--footer-shadow);
@@ -16,20 +16,20 @@
 	}
 
 	> .container {
-		padding-top: 2em;
-		padding-bottom: 2em;
+		padding-top: 2rem;
+		padding-bottom: 2rem;
 	}
 }
 
 .footer-layout {
 	display: grid;
 	grid-template-columns: 1fr;
-	gap: 2.5em;
-	padding-bottom: 2em;
+	gap: 2.5rem;
+	padding-bottom: 2rem;
 
 	@media (min-width: 992px) {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-		gap: 3.5em;
+		gap: 3.5rem;
 	}
 }
 
@@ -41,23 +41,23 @@
 	.logotype {
 		display: inline-flex;
 		align-items: center;
-		margin-bottom: .85em;
+		margin-bottom: .85rem;
 
 		img {
 			display: block;
 			width: auto;
 			max-width: 100%;
 			height: auto;
-			max-height: 2.5em;
+			max-height: 2.5rem;
 		}
 	}
 
 	.tagline {
 		font-style: italic;
 		max-width: 34ch;
-		margin: 0 0 1.25em;
+		margin: 0 0 1.25rem;
 		color: var(--color-text-muted);
-		font-size: .95em;
+		font-size: .95rem;
 		line-height: 1.6;
 		&:before, &:after {
 			content: '“';
@@ -68,14 +68,14 @@
 .footer-columns {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: 1.75em 1.5em;
+	gap: 1.75rem 1.5rem;
 }
 
 .footer-column {
 
 	.title {
-		margin: 0 0 .85em 0;
-		font-size: .8em;
+		margin: 0 0 .85rem 0;
+		font-size: .8rem;
 		font-weight: 600;
 		letter-spacing: .09em;
 		text-transform: uppercase;
@@ -85,18 +85,18 @@
 	ul {
 		display: flex;
 		flex-direction: column;
-		gap: .55em;
+		gap: .55rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	li {
-		font-size: .95em;
+		font-size: .95rem;
 		line-height: 1.45;
 
 		[class^="icon-"], [class*=" icon-"] {
-			margin-inline-end: .35em;
+			margin-inline-end: .35rem;
 			opacity: .8;
 		}
 	}
@@ -112,7 +112,7 @@
 
 	.facility {
 		border-radius: var(--border-radius);
-		margin-bottom: 1.25em;
+		margin-bottom: 1.25rem;
 		overflow: hidden;
 		max-width: 100%;
 		align-self: stretch;
@@ -137,18 +137,18 @@
 .footer-social {
 	display: flex;
 	flex-wrap: wrap;
-	gap: .5em;
+	gap: .5rem;
 
 	a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 2.4em;
-		height: 2.4em;
+		width: 2.4rem;
+		height: 2.4rem;
 		border-radius: 999px;
 		background: rgb(255 255 255 / 6%);
 		color: var(--footer-text-color);
-		font-size: 1.05em;
+		font-size: 1.05rem;
 		transition: all 100ms linear;
 
 		&:hover {
@@ -163,15 +163,15 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: .5em;
-	padding-top: 1.75em;
-	margin-top: .5em;
+	gap: .5rem;
+	padding-top: 1.75rem;
+	margin-top: .5rem;
 	border-top: 1px solid rgb(255 255 255 / 10%);
 
 	.label {
-		margin-inline-end: .35em;
+		margin-inline-end: .35rem;
 		color: var(--color-text-muted);
-		font-size: .8em;
+		font-size: .8rem;
 		letter-spacing: .06em;
 		text-transform: uppercase;
 	}
@@ -193,9 +193,9 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: .5em 1.5em;
-		padding: 1em var(--gutter-x);
-		font-size: .75em;
+		gap: .5rem 1.5rem;
+		padding: 1rem var(--gutter-x);
+		font-size: .75rem;
 	}
 
 	a {
@@ -215,13 +215,13 @@
 /* Scroll to top */
 #scroll-up {
 	display: none;
-	bottom: 1em;
-	inset-inline-end: 1em;
-	width: 2em;
-	height: 2em;
+	bottom: 1rem;
+	inset-inline-end: 1rem;
+	width: 2rem;
+	height: 2rem;
 	opacity: 0.5;
 	position: fixed;
-	font-size: 1.5em;
+	font-size: 1.5rem;
 	transition: opacity 200ms linear;
 	color: var(--default-text-color) !important;
 	background: var(--card-background);

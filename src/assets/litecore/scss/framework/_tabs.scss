@@ -1,7 +1,7 @@
 .tabs {
 	background: var(--tab-bar-background);
 	border-bottom: var(--tab-bar-border-width) solid var(--tab-bar-border-color);
-	padding: 1em var(--gutter-x);
+	padding: 1rem var(--gutter-x);
 	padding-bottom: 0;
 	color: var(--tab-pane-text-color);
 
@@ -13,7 +13,7 @@
 		margin-bottom: -1px;
 		color: var(--tab-item-text-color);
 		border-radius: var(--border-radius) var(--border-radius) 0 0;
-		padding: .5em 1.25em;
+		padding: .5rem 1.25rem;
 
 		&:hover,
 		&:focus,
@@ -35,11 +35,11 @@
 }
 
 .tab-contents {
-	margin: .75em 0;
+	margin: .75rem 0;
 }
 
 .tab-contents-2 {
-	margin: 1.5em 0;
+	margin: 1.5rem 0;
 	background: var(--tab-content-background);
 	border-end-start-radius: var(--border-radius);
 	border-end-end-radius: var(--border-radius);

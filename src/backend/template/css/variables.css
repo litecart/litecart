@@ -33,7 +33,9 @@
 /* Light Theme */
 :root {
 	/* General */
-	--site-background: #f2f4f7;
+	font-size: 14px;
+	--theme-color: #87ced2;
+	--site-background: color-mix(in srgb, #f2f4f7, var(--theme-color) 5%);
 	--top-background: var(--card-background);
 	--top-text-color: var(--card-text-color);
 	--copyright-text-color: #444;
@@ -45,10 +47,14 @@
 	--sidebar-group-background: var(--site-background);
 	--sidebar-border: var(--default-border-color);
 	--sidebar-text-color: #444;
+	--sidebar-text-color--hover: #1f2937;
+	--sidebar-icon-color: #64748b;
 	--sidebar-bullet-color: #ccc;
-	--sidebar-width: 16rem;
+	--sidebar-width: 18rem;
 	--sidebar-app-border-size: 1px;
 	--sidebar-app-border-color: transparent;
+	--sidebar-app-background--hover: #f1f4f8;
+	--sidebar-doc-background--hover: #f4f6f9;
 	--app-icon-background: #edf0f9;
 	/* Toolbar */
 	--toolbar-background: #fff;
@@ -61,6 +67,7 @@
 	--navigation-text-color: #444;
 	--navigation-background: #f2f3f6;
 	--navigation-background--hover: #f2f3f6;
+	--navigation-toggle-background: #fff;
 	/* Framework */
 	--gutter-x: 12px; /* See additional for media queries */
 	--gutter-y: 12px; /* See additional for media queries */
@@ -82,15 +89,19 @@
 	--whitespace-color: #fff;
 	--default-text-font: Inter, Arial, 'Helvetica Neue', Helvetica, sans-serif;
 	--default-text-color: #222;
-	--default-text-size: 13px;
+	--default-text-size: 14px;
 	--default-line-height: 1.2;
 	--default-title-color: #333;
 	--default-border-color: #e3e3e4;
 	--default-shadow: 0 0 0 0 #0000, 0 0 0 0 #0000, 0 5px 8px -3px rgb(0 0 0 / 10%), 0 2px 3px -2px rgb(0 0 0 / 10%);
 	--link-text-color: #06b;
+	--accent-color: #1f7a94;
+	--text-muted-color: #5b6472;
+	--status-positive-color: #197649;
+	--status-negative-color: #b4233c;
 	/* Forms */
-	--input-padding-x: 1em;
-	--input-padding-y: .66em;
+	--input-padding-x: 1rem;
+	--input-padding-y: .66rem;
 	--input-background: #ededee;
 	--input-text-color: #000;
 	--input-border-color: transparent;
@@ -101,7 +112,7 @@
 	--input-shadow: none;
 	--input-addon-background: #dadbdf;
 	--input-checkbox-background: #e6e7eb;
-	--input-checkbox-background--active: #7152e5;
+	--input-checkbox-background--active: #4496b5;
 	--input-toggle-background: #fff;
 	--input-toggle-background--hover: #d2d3d6;
 	--input-code-background: #323d52;
@@ -122,8 +133,8 @@
 	--breadcrumb-item-background: transparent;
 	--breadcrumb-item-text-color: #3c3c3c;
 	/* Buttons */
-	--button-padding-x: 1em;
-	--button-padding-y: .625em;
+	--button-padding-x: 1rem;
+	--button-padding-y: .625rem;
 	--button-border-width: 1px;
 	--button-shadow: 0 1px 2px 0 rgb(37 44 97 / 15%), 0 1px 2px 0 rgb(93 100 148 / 20%);
 	--button-shadow--active: 0 1px 0px 0 rgb(37 44 97 / 15%), 0 0px 2px 0 rgb(93 100 148 / 20%);
@@ -171,14 +182,14 @@
 	/* Cards */
 	--card-background: #fff;
 	--card-text-color: #444;
-	--card-title-text-size: 1.35em;
+	--card-title-text-size: 1.25rem;
 	--card-title-text-weight: 600;
 	--card-border-color: #e3e3e4;
 	--card-border-width: 1px;
 	--card-shadow: 0 1px 3px rgb(0 0 0 / 8%);
 	--card-footer-background: #f9f9f9;
-	--card-padding: 1.6em;
-	--card-header-padding: 1.2em;
+	--card-padding: 1.6rem;
+	--card-header-padding: 1.2rem;
 	--carousel-shadow: 0 10px 20px rgb(0 0 0 / 15%);
 	/* Dropdowns */
 	--dropdown-background: #fff;
@@ -203,9 +214,9 @@
 	--notice-success-background: #98cc34;
 	--notice-success-text-color: #fff;
 	--notice-success-border-color: #fff;
-	--notice-warning-background: #fc6;
-	--notice-warning-text-color: #a00;
-	--notice-warning-border-color: #a00;
+	--notice-warning-background: #fef3c7;
+	--notice-warning-text-color: #92400e;
+	--notice-warning-border-color: #b45309;
 	--notice-danger-background: #d9534f;
 	--notice-danger-text-color: #fff;
 	--notice-danger-border-color: #fff;
@@ -219,7 +230,7 @@
 	/* Panels */
 	--panel-background: #fff;
 	--panel-text-color: #444;
-	--panel-title-text-size: 1em;
+	--panel-title-text-size: 1rem;
 	--panel-title-text-weight: 600;
 	--panel-border-color: #e0e0e0;
 	--panel-border-width: 1px;
@@ -296,6 +307,8 @@ html.dark-mode {
 	--sidebar-doc-background--active: #1a2133;
 	--sidebar-border: 1px solid #1d2431;
 	--sidebar-text-color: #acb6c2;
+	--sidebar-text-color--hover: #fff;
+	--sidebar-icon-color: #acb6c2;
 	--app-icon-background: #1b212d;
 	--navigation-background: #1a2133;
 	--navigation-background--hover: #262a33;
@@ -307,6 +320,10 @@ html.dark-mode {
 	--default-input-color: #fff;
 	--copyright-text-color: #acb6c2;
 	--link-text-color: #acb6c7;
+	--accent-color: #6cc0d8;
+	--text-muted-color: #9aa7b8;
+	--status-positive-color: #7ad48b;
+	--status-negative-color: #ff8a9b;
 	--whitespace-color: #1d2026;
 	--breadcrumbs-background: #242934;
 	--breadcrumbs-border-color: transparent;

@@ -24,9 +24,9 @@ a {
 }
 
 h1, h2, h3, h4 {
-	margin: .85em 0;
+	margin: .85rem 0;
 	color: var(--default-title-color);
-	font-weight: var(--default-title-weight, 600);
+	font-weight: var(--default-title-weight, 500);
 	letter-spacing: -0.01em;
 	line-height: 1.25;
 }
@@ -34,11 +34,11 @@ h1, h2, h3, h4 {
 h1 { font-size: 1.5rem; }
 h2 { font-size: 1.25rem; }
 h3 {font-size: 1.15rem; }
-h4 {font-size: 1rem; }
+h4 {font-size: var(--default-text-size); }
 
 p {
-	margin-top: .25em;
-	margin-bottom: 1em;
+	margin-top: .25rem;
+	margin-bottom: 1rem;
 	line-height: 1.5;
 }
 
@@ -57,8 +57,8 @@ input[type=checkbox], input[type=radio], legend {
 hr {
 	box-sizing: content-box;
 	height: 0;
-	margin: .5em 0;
-	padding: .5em 0;
+	margin: .5rem 0;
+	padding: .5rem 0;
 	border: 0;
 	border-top: 1px solid var(--default-border-color);
 }
@@ -66,7 +66,6 @@ hr {
 code, kbd, pre, samp {
 	tab-size: 2;
 	font-family: monospace;
-	font-size: 1em;
 }
 
 abbr[title] {
@@ -118,8 +117,8 @@ button, input[type=button], input[type=reset], input[type=submit] {
 }
 
 fieldset {
-	padding: 1em;
-	padding-top: .5em;
+	padding: 1rem;
+	padding-top: .5rem;
 	border: 1px solid var(--default-border-color);
 	border-radius: var(--border-radius);
 
@@ -131,7 +130,7 @@ fieldset {
 		display: table;
 		max-width: 100%;
 		font-weight: 500;
-		padding: 0 1em;
+		padding: 0 1rem;
 		white-space: normal;
 		color: inherit;
 	}

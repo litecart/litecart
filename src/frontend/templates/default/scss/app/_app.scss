@@ -3,7 +3,7 @@
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
-	padding-top: .5em;
+	padding-top: .5rem;
 
 	#main {
 		flex-grow: 1;
@@ -11,12 +11,12 @@
 }
 
 #important-notice {
-	padding: .75em 1.5em;
+	padding: .75rem 1.5rem;
 	background: var(--important-notice-background);
 	color: var(--important-notice-text-color);
 	border: var(--important-notice-border-size) solid var(--important-notice-border-color);
 	border-radius: var(--border-radius);
-	margin-bottom: 1em;
+	margin-bottom: 1rem;
 	text-align: center;
 }
 
@@ -35,8 +35,8 @@
 	}
 
 	.code {
-		font-size: 0.8em;
+		font-size: 0.8rem;
 		background: var(--code-background);
-		padding: 0.25em 1em;
+		padding: 0.25rem 1rem;
 	}
 }

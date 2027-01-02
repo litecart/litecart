@@ -1,6 +1,6 @@
 if (!localStorage.getItem('bot_challenge_passed')) {
 
-	(async () => {
+	const start = async () => {
 
 		const report = {
 			started: performance.now(),
@@ -213,6 +213,12 @@ if (!localStorage.getItem('bot_challenge_passed')) {
 		);
 
 		localStorage.setItem('bot_challenge_passed', '1');
+	};
 
-	})();
+	// Start the challenge once the page is loaded and the main thread is idle
+	if (document.readyState === 'complete') {
+		(window.requestIdleCallback || setTimeout)(start);
+	} else {
+		window.addEventListener('load', () => (window.requestIdleCallback || setTimeout)(start));
+	}
 }

@@ -1,25 +1,47 @@
 @use '../../../../assets/litecore/scss/framework/media' as *;
 
 @font-face {
-  font-display: swap;
+  font-display: optional;
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 400;
   src: url('../fonts/ibm-plex-sans-v23-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 @font-face {
-  font-display: swap;
+  font-display: optional;
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 500;
   src: url('../fonts/ibm-plex-sans-v23-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 @font-face {
-  font-display: swap;
+  font-display: optional;
   font-family: 'IBM Plex Sans';
   font-style: normal;
   font-weight: 600;
   src: url('../fonts/ibm-plex-sans-v23-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* Metric matched Arial fallback so the layout does not shift while IBM Plex loads */
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Arial');
+  size-adjust: 91.34%;
+  ascent-override: 97.44%;
+  descent-override: 24.09%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  font-style: normal;
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Arial');
+  size-adjust: 90.78%;
+  ascent-override: 98.04%;
+  descent-override: 24.23%;
+  line-gap-override: 0%;
 }
 
 /******************** Light Theme ********************/
@@ -75,7 +97,7 @@
 	--whitespace-color: #fff;
 
 	/* Defaults */
-	--default-text-font: 'IBM Plex Sans', Arial, 'Helvetica Neue', Helvetica, Sans-Serif;
+	--default-text-font: 'IBM Plex Sans', 'IBM Plex Sans Fallback', Arial, 'Helvetica Neue', Helvetica, Sans-Serif;
 	--default-text-color: #333;
 	--default-text-color-muted: #6b7280;
 	--default-text-color-subtle: #6b7280;
@@ -85,7 +107,7 @@
 	--default-title-weight: 600;
 	--default-border-color: #ececf1;
 	--default-shadow: 0 1px 3px rgb(0 0 0 / 8%);
-	--link-text-color: #5292b1;
+	--link-text-color: #2f6a88;
 	--color-accent: var(--link-text-color);
 
 	/* Motion */
@@ -135,8 +157,8 @@
 	--breadcrumb-item-border-color: #d6d6e1;
 
 	/* Buttons */
-	--button-padding-x: 1em;
-	--button-padding-y: .625em;
+	--button-padding-x: 1rem;
+	--button-padding-y: .625rem;
 	--button-border-width: 1px;
 	--button-border-color: transparent;
 	--button-border-radius: var(--border-radius);
@@ -164,18 +186,18 @@
 	--button-default-border-color--active: transparent;
 
 	/* Button: Success */
-	--button-success-background: #4caf50;
-	--button-success-background--hover: #43a047;
-	--button-success-background--active: #388e3c;
+	--button-success-background: #2e7d32;
+	--button-success-background--hover: #307f34;
+	--button-success-background--active: #256628;
 	--button-success-text-color: #fff;
-	--button-success-border-color: #388e3c;
-	--button-success-border-color--hover: #43a047;
-	--button-success-border-color--active: #388e3c;
+	--button-success-border-color: #256628;
+	--button-success-border-color--hover: #2e7d32;
+	--button-success-border-color--active: #256628;
 
 	/* Button: Danger */
-	--button-danger-background: #d9534f;
-	--button-danger-background--hover: #d9534f;
-	--button-danger-background--active: #db5d59;
+	--button-danger-background: #c9302c;
+	--button-danger-background--hover: #b52b27;
+	--button-danger-background--active: #a02622;
 	--button-danger-text-color: #fff;
 	--button-danger-border-color: rgb(0 0 0 / 10%);
 	--button-danger-border-color--hover: rgb(0 0 0 / 10%);
@@ -197,14 +219,14 @@
 	/* Cards */
 	--card-background: #fff;
 	--card-text-color: var(--default-text-color);
-	--card-title-text-size: 1.35em;
+	--card-title-text-size: 1.35rem;
 	--card-title-text-weight: 600;
 	--card-border-color: #e7e7e7;
 	--card-border-width: 1px;
 	--card-shadow: var(--default-shadow);
 	--card-footer-background: #fbfbfc;
-	--card-padding: 1.6em;
-	--card-header-padding: 1.2em;
+	--card-padding: 1.6rem;
+	--card-header-padding: 1.2rem;
 	--card-header-border-color: #f0f1f4;
 
 	/* Carousel */
@@ -221,13 +243,20 @@
 	--chip-border-radius: var(--border-radius);
 	--chip-focus-ring-color: var(--link-text-color);
 	--chip-focus-ring-width: 2px;
-	--chip-padding: .25em .75em;
+	--chip-padding: .25rem .75rem;
 	--chip-text-color: var(--default-text-color);
 	--chip-text-color--active: var(--default-text-color);
-	--chip-text-size: .85em;
+	--chip-text-size: .85rem;
 	--chip-text-weight: 500;
 	--chip-text-weight--active: 600;
-	--chips-gap: .5em;
+	--chips-gap: .5rem;
+
+	/* Catalog filter tokens */
+	--catalog-token-category-background: #cbe2b6;
+	--catalog-token-brand-background: #b6c2e2;
+	--catalog-token-attribute-background: #e2c6b6;
+	--catalog-token-price-background: #b6d8e2;
+	--catalog-token-query-background: #d6c9e2;
 
 	/* Dropdowns */
 	--dropdown-background: #fff;
@@ -248,8 +277,8 @@
 	--empty-text-color: #66758c;
 
 	/* Forms */
-	--input-padding-x: 1.25em;
-	--input-padding-y: .66em;
+	--input-padding-x: 1.25rem;
+	--input-padding-y: .66rem;
 
 	// --input-background: #f1f2f5;
 	--input-background: #eceff1;
@@ -399,8 +428,8 @@
 
 	/* Semantic Colors */
 	--color-sale-price: #c00;
-	--color-stock-available: #090;
-	--color-stock-partial: #f90;
+	--color-stock-available: #087508;
+	--color-stock-partial: #9a4e00;
 	--color-stock-unavailable: #c00;
 	--color-error: #f00;
 	--sticker-text-color: #fff;
@@ -449,7 +478,7 @@
 	--review-vote-border-color: var(--default-border-color);
 	--review-vote-text-color: #6b7280;
 	--review-vote-text-color--hover: var(--link-text-color);
-	--review-date-color: #8b93a3;
+	--review-date-color: #6b7280;
 }
 
 /******************** Dark Theme ********************/
@@ -520,9 +549,9 @@
 	--button-shadow--active: inset 0 1px 0 0 rgb(0 0 0 / 30%);
 
 	// Button: Primary
-	--button-primary-background: #4a83cc;
-	--button-primary-background--hover: #5b93d8;
-	--button-primary-background--active: #3a76bf;
+	--button-primary-background: #3b6fb5;
+	--button-primary-background--hover: #3f74bb;
+	--button-primary-background--active: #3565a5;
 	--button-primary-text-color: #fff;
 	--button-primary-border-color: transparent;
 	--button-primary-border-color--hover: transparent;
@@ -538,17 +567,17 @@
 	--button-default-border-color--active: transparent;
 
 	// Button: Success
-	--button-success-background: #43a047;
-	--button-success-background--hover: #4caf50;
-	--button-success-background--active: #388e3c;
+	--button-success-background: #2e7d32;
+	--button-success-background--hover: #307f34;
+	--button-success-background--active: #256628;
 	--button-success-text-color: #fff;
-	--button-success-border-color: #388e3c;
-	--button-success-border-color--hover: #43a047;
-	--button-success-border-color--active: #388e3c;
+	--button-success-border-color: #256628;
+	--button-success-border-color--hover: #2e7d32;
+	--button-success-border-color--active: #256628;
 
 	// Button: Danger
 	--button-danger-background: #c0392b;
-	--button-danger-background--hover: #d64541;
+	--button-danger-background--hover: #cf3a31;
 	--button-danger-background--active: #b53430;
 	--button-danger-text-color: #fff;
 	--button-danger-border-color: rgb(255 255 255 / 10%);
@@ -581,6 +610,13 @@
 	--chip-border-color: transparent;
 	--chip-border-color--hover: transparent;
 	--chip-border-color--active: transparent;
+
+	// Catalog filter tokens
+	--catalog-token-category-background: #2a3a24;
+	--catalog-token-brand-background: #25304a;
+	--catalog-token-attribute-background: #3a2c24;
+	--catalog-token-price-background: #1f3640;
+	--catalog-token-query-background: #332a40;
 
 	// Dropdowns
 	--dropdown-background: #1e222a;
@@ -655,7 +691,7 @@
 
 	// Placeholders
 	--placeholder-background: #262b36;
-	--placeholder-text-color: #8b93a3;
+	--placeholder-text-color: #a8b0c0;
 
 	// Account links
 	--account-link-background: #232733;
@@ -750,7 +786,7 @@
 	--review-vote-border-color: #333a4a;
 	--review-vote-text-color: #8b93a3;
 	--review-vote-text-color--hover: var(--link-text-color);
-	--review-date-color: #767e8f;
+	--review-date-color: #8b93a3;
 }
 
 /* An explicit choice, made by the visitor */

@@ -10,7 +10,7 @@ window.waitFor = (objectName, callback, waitTime=25, retries=200) => {
 	}
 
 	if (typeof(window[objectName]) !== 'undefined') {
-		callback(window[objectName]);
+		setTimeout(() => callback(window[objectName]), 0); // Run each callback in its own task
 
 	} else if (retries > 0) {
 

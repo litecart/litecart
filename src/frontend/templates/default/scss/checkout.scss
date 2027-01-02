@@ -33,7 +33,7 @@
 	}
 
 	.left-wrapper {
-		padding: 2em;
+		padding: 2rem;
 
 		.left {
 			max-width: 640px;
@@ -44,7 +44,7 @@
 	.right-wrapper {
 		background: var(--card-background);
 		box-shadow: var(--default-shadow);
-		padding: 2em;
+		padding: 2rem;
 
 		.right {
 			max-width: 640px;
@@ -54,7 +54,7 @@
 }
 
 .navigate-back {
-	margin-bottom: 2em
+	margin-bottom: 2rem
 }
 
 .strikethrough-divider {
@@ -62,7 +62,7 @@
 	text-align: center;
 	overflow: hidden;
 	white-space: nowrap;
-	margin: 2em 0;
+	margin: 2rem 0;
 }
 
 .strikethrough-divider > span {
@@ -82,12 +82,12 @@
 
 .strikethrough-divider > span::before {
 	inset-inline-end: 100%;
-	margin-inline-end: 1em;
+	margin-inline-end: 1rem;
 }
 
 .strikethrough-divider > span::after {
 	inset-inline-start: 100%;
-	margin-inline-start: 1em;
+	margin-inline-start: 1rem;
 }
 
 #express-checkout legend {
@@ -99,7 +99,7 @@
 }
 
 #express-checkout .option {
-	margin: 1em ;
+	margin: 1rem ;
 }
 
 #box-checkout-cart {
@@ -124,7 +124,7 @@
 	}
 
 	.subtotal {
-		font-size: 1.5em;
+		font-size: 1.5rem;
 	}
 }
 
@@ -135,8 +135,8 @@
 
 	.details {
 		box-sizing: border-box;
-		border-radius: 1em;
-		padding: 1em;
+		border-radius: 1rem;
+		padding: 1rem;
 		margin-bottom: var(--gutter-y);
 		background: var(--input-background);
 		box-shadow: inset 0 1px 1px rgb(0 0 0 / 7%);
@@ -158,7 +158,7 @@
 	.option {
 		display: block;
 		position: relative;
-		padding: .5em;
+		padding: .5rem;
 		background: var(--default-background);
 		border: 2px solid var(--default-border-color);
 		border-radius: var(--border-radius);
@@ -193,7 +193,7 @@
 			border-color: var(--default-title-color);
 
 			.thumbnail {
-				padding: .5em;
+				padding: .5rem;
 			}
 
 			.name {
@@ -208,13 +208,13 @@
 
 			&::after {
 				position: absolute;
-				top: .5em;
+				top: .5rem;
 				background: var(--default-title-color);
-				font-size: .8em;
+				font-size: .8rem;
 				text-align: center;
 				color: var(--card-background);
-				padding: .25em 2em;
-				padding-inline-end: 1.5em;
+				padding: .25rem 2rem;
+				padding-inline-end: 1.5rem;
 				inset-inline-end: 0;
 				border-start-start-radius: var(--border-radius);
 				border-end-start-radius: var(--border-radius);
@@ -226,11 +226,11 @@
 		}
 
 		+ .option {
-			margin-top: 1em;
+			margin-top: 1rem;
 		}
 
 		@media(min-width: $media-breakpoint-sm) {
-				padding: 1em;
+				padding: 1rem;
 		}
 	}
 }
@@ -253,7 +253,7 @@
 
 	@media(min-width: $media-breakpoint-md) {
 		position: sticky;
-		top: 3.5em;
+		top: 3.5rem;
 	}
 }
 
@@ -267,7 +267,7 @@
 
 .comments .remaining {
 	position: absolute;
-	bottom: .5em;
-	inset-inline-end: .5em;
+	bottom: .5rem;
+	inset-inline-end: .5rem;
 	color: var(--default-text-color);
 }

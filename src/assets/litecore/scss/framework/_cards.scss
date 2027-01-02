@@ -6,17 +6,17 @@
 	color: var(--card-text-color);
 	border: var(--card-border-width) solid var(--card-border-color);
 	box-shadow: var(--card-shadow);
-	margin-bottom: 1.5em;
+	margin-bottom: 1.5rem;
 	border-radius: var(--card-border-radius, var(--border-radius));
 
 	.card-filter,
 	.card-body,
 	.card-footer {
-		padding: var(--card-padding, 1.6em);
+		padding: var(--card-padding, 1rem);
 	}
 
 	.card-header {
-		padding: var(--card-header-padding, 1.2em) var(--card-padding, 1.6em);
+		padding: var(--card-header-padding, 1.2rem) var(--card-padding, 1.6rem);
 		border-bottom: 1px solid var(--card-header-border-color, var(--default-border-color));
 
 		.card-title {
@@ -29,7 +29,7 @@
 
 	.card-filter {
 		display: flex;
-		gap: 1em;
+		gap: 1rem;
 
 		.expandable {
 			flex: 1;
@@ -38,8 +38,8 @@
 
 	.card-action {
 		position: absolute;
-		top: var(--card-header-padding, 1.2em);
-		inset-inline-end: var(--card-padding, 1.6em);
+		top: var(--card-header-padding, 1.2rem);
+		inset-inline-end: var(--card-padding, 1.6rem);
 	}
 
 	> *[class*="card-"]:first-child {
@@ -54,7 +54,7 @@
 
 	> table,
 	> form > table {
-		margin: 1.5em 0;
+		margin: 1.5rem 0;
 	}
 
 	.card-footer {

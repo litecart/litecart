@@ -5,7 +5,7 @@
 	.pill-item {
 		display: block;
 		margin: 1px 0;
-		padding: .75em 1em;
+		padding: .75rem 1rem;
 		background: var(--pill-item-background);
 		color: var(--pill-item-text-color);
 		border: var(--pill-item-border-width) solid var(--pill-item-border-color);
@@ -47,13 +47,13 @@
 				padding: 0;
 
 				li {
-					padding-inline-start: 3em;
+					padding-inline-start: 3rem;
 
 					ul li {
-						padding-inline-start: 4.5em;
+						padding-inline-start: 4.5rem;
 
 						ul li {
-							padding-inline-start: 6em;
+							padding-inline-start: 6rem;
 						}
 					}
 				}

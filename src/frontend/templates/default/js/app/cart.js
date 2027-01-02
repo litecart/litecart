@@ -17,7 +17,7 @@ waitFor('jQuery', ($) => {
 			border: '1px rgba(0, 136, 204, 1) solid',
 			backgroundColor: 'rgba(0, 136, 204, .5)',
 			borderRadius: 'var(--border-radius)',
-			padding: '.5em',
+			padding: '.5rem',
 			zIndex: '999999',
 		});
 
@@ -62,7 +62,7 @@ waitFor('jQuery', ($) => {
 				border: '1px rgba(0, 136, 204, 1) solid',
 				backgroundColor: 'rgba(0, 136, 204, .5)',
 				borderRadius: 'var(--border-radius)',
-				padding: '.5em',
+				padding: '.5rem',
 				zIndex: '999999',
 			});
 

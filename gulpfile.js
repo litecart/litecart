@@ -1,6 +1,7 @@
 import gulp from 'gulp';
 import cleancss from '@sequencemedia/gulp-clean-css';
 import concat from 'gulp-concat';
+import path from 'node:path';
 import download from 'gulp-fetch';
 import header from 'gulp-header';
 import rename from 'gulp-rename';
@@ -63,23 +64,31 @@ const tabify = function() {
 	});
 }
 
+// Map Sass sources relative to the CSS directory
+const fixSassSources = function(cssDir) {
+	return sourcemaps.mapSources((source, file) => /\.scss$/i.test(source)
+		? path.relative(cssDir, path.resolve(file.base, decodeURIComponent(source))).replace(/\\/g, '/')
+		: source);
+};
+
 gulp.task('scss-framework', function() {
-	return gulp.src('src/assets/litecore/scss/{framework/main,email,printable}.scss', { allowEmpty: true })
-		.pipe(sourcemaps.init())
+	const regular = gulp.src('src/assets/litecore/scss/*.scss')
 		.pipe(sass(sassOptions).on('error', sass.logError))
-		.pipe(rename(function(path) {
-			if (path.dirname == 'framework' && path.basename == 'main') {
-				path.dirname = '';
-				path.basename = 'framework';
-			}
-		}))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify()) // Use tab indentation
-		.pipe(gulp.dest('src/assets/litecore/css/', { overwrite: true }))
+		.pipe(gulp.dest('src/assets/litecore/css/', { overwrite: true }));
+
+	const minified = gulp.src('src/assets/litecore/scss/*.scss')
+		.pipe(sourcemaps.init())
+		.pipe(sass(sassOptions).on('error', sass.logError))
+		.pipe(header(banner, { pkg: packageData }))
 		.pipe(cleancss())
+		.pipe(fixSassSources('src/assets/litecore/css'))
 		.pipe(rename({ extname: '.min.css' }))
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/assets/litecore/css/', { overwrite: true }));
+
+	return Promise.all([regular, minified]);
 });
 
 // Build and uglify JS files
@@ -111,14 +120,15 @@ gulp.task('scss-backend', function() {
 		.pipe(rename({ basename: 'app', extname: '.css' }))
 		.pipe(gulp.dest('src/backend/template/css/', { overwrite: true }));
 
-	// Minified app.min.css with sourcemap referencing app.scss
+	// Minified app.min.css with sourcemap referencing the SCSS sources
 	const minified = gulp.src(['src/backend/template/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sourcemaps.init())
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
-		.pipe(tabify()) // Use tab indentation
+		.pipe(rename({ basename: 'app' }))
 		.pipe(cleancss())
-		.pipe(rename({ basename: 'app', extname: '.min.css' }))
+		.pipe(fixSassSources('src/backend/template/css'))
+		.pipe(rename({ extname: '.min.css' }))
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/backend/template/css/', { overwrite: true }));
 
@@ -156,34 +166,54 @@ gulp.task('scss-frontend', function() {
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(tabify()) // Use tab indentation
+		.pipe(cleancss())
 		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
 
 	// Store-front application styles: scss/app/main.scss → css/app.css
-	const appStyles = gulp.src(['src/frontend/templates/default/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
-		.pipe(sourcemaps.init())
+	const appRegular = gulp.src(['src/frontend/templates/default/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(tabify()) // Use tab indentation
 		.pipe(rename({ basename: 'app', extname: '.css' }))
-		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }))
+		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
+
+	const appMinified = gulp.src(['src/frontend/templates/default/scss/app/[m]ain.scss']) // Glob dynamics to prevent error "File not found with singular glob"
+		.pipe(sourcemaps.init())
+		.pipe(sass(sassOptions).on('error', sass.logError))
 		.pipe(cleancss())
+		.pipe(fixSassSources('src/frontend/templates/default/css'))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(rename({ basename: 'app', extname: '.min.css' }))
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
 
-	// Page styles: scss/catalog.scss, scss/checkout.scss
-	const pageStyles = gulp.src(['src/frontend/templates/default/scss/*.scss', '!src/frontend/templates/default/scss/variables*.scss'])
+	// Critical styles: scss/critical.scss → css/critical.min.css (inlined in the document head)
+	const critical = gulp.src(['src/frontend/templates/default/scss/[c]ritical.scss']) // Glob dynamics to prevent error "File not found with singular glob"
 		.pipe(sourcemaps.init())
 		.pipe(sass(sassOptions).on('error', sass.logError))
-		.pipe(tabify()) // Use tab indentation
-		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }))
 		.pipe(cleancss())
+		.pipe(fixSassSources('src/frontend/templates/default/css'))
+		.pipe(rename({ basename: 'critical', extname: '.min.css' }))
+		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
+
+	// Page styles: scss/catalog.scss, scss/checkout.scss
+	const pagesSource = ['src/frontend/templates/default/scss/*.scss', '!src/frontend/templates/default/scss/variables*.scss', '!src/frontend/templates/default/scss/[c]ritical.scss'];
+
+	const pagesRegular = gulp.src(pagesSource)
+		.pipe(sass(sassOptions).on('error', sass.logError))
+		.pipe(tabify()) // Use tab indentation
+		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
+
+	const pagesMinified = gulp.src(pagesSource)
+		.pipe(sourcemaps.init())
+		.pipe(sass(sassOptions).on('error', sass.logError))
+		.pipe(cleancss())
+		.pipe(fixSassSources('src/frontend/templates/default/css'))
 		.pipe(header(banner, { pkg: packageData }))
 		.pipe(rename({ extname: '.min.css' }))
 		.pipe(sourcemaps.write('.', { includeContent: false }))
 		.pipe(gulp.dest('src/frontend/templates/default/css/', { overwrite: true }));
 
-	return Promise.all([variables, appStyles, pageStyles]);
+	return Promise.all([variables, appRegular, appMinified, critical, pagesRegular, pagesMinified]);
 });
 
 // Installer styles: scss/install.scss → css/install.css
@@ -237,7 +267,7 @@ gulp.task('iconly', function() {
 		.pipe(replace(/^\/\*\!.*?(?=\n.icon-)/gs, [
 			'',
 			'@font-face {',
-			'	font-display: auto;',
+			'	font-display: swap;',
 			'	font-family: "LiteCore";',
 			'	font-style: normal;',
 			'	font-weight: 400;',
@@ -252,14 +282,12 @@ gulp.task('iconly', function() {
 			'	font-variant: normal;',
 			'	text-rendering: auto;',
 			'	text-align: center;',
-			'	width: 1em;',
-			'	height: 1em;',
 			'	-moz-osx-font-smoothing: grayscale;',
 			'	-webkit-font-smoothing: antialiased;',
 			'}',
 			'',
 			'.icon-lg {',
-			'	font-size: 1.2em;',
+			'	font-size: 1.25rem;',
 			'}',
 		].join('\n')))
 		.pipe(replace(/(\.icon-[^:]+:before)\s*\{\s*([^}]+?)\s*\}\s*/g, '$1 { $2 }\n'))

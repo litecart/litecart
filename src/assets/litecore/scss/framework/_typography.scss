@@ -27,12 +27,20 @@
 	text-overflow: ellipsis;
 }
 
-.text-sm {
-	font-size: .875em;
+.text-xs {
+	font-size: .75rem;
 }
-
+.text-sm {
+	font-size: .875rem;
+}
 .text-lg {
-	font-size: 1.25em;
+	font-size: 1.25rem;
+}
+.text-xl {
+	font-size: 1.5rem;
+}
+.text-xxl {
+	font-size: 1.75rem;
 }
 
 .text-start { text-align: left !important; }
